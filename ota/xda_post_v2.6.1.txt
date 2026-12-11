@@ -24,4 +24,4 @@ Ultimate Kernel A50 (main/APatch, KernelSU, SukiSU) updated for Eye Comfort on O
 rammaster — testing and logs. sampple-korea — Dynamic Island. All testers.
 
 [URL=https://www.revenuerocketpro.com/rom][B]Download Ultimate ROM v2.6.1[/B][/URL]
-MD5: (after final build)
+MD5: b99334a7c58686b6893ae9359be846c1

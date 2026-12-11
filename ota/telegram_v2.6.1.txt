@@ -13,7 +13,7 @@
 💡 4G dropping? Flash the latest stock firmware with Odin once, then the ROM.
 
 📥 [Download Ultimate ROM v2.6.1](https://www.revenuerocketpro.com/rom)
-MD5: (after final build)
+MD5: b99334a7c58686b6893ae9359be846c1
 OTA via the Ultimate ROM app. Kernels updated too.
 
 Thanks rammaster and all testers 🙏 Dynamic Island by sampple-korea.
