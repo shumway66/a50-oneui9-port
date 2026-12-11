@@ -163,6 +163,17 @@ S26 FE hardware values left in system floating_feature.xml, now set for the A50 
 - Default animation scale 0.75 on first boot (ur_firstboot.sh).
 - v2.2: CSC DefLanguage automatic -> en_US. 'automatic' re-applied the SIM-country language on every boot (Persian user on XXV CSC + Irancell SIM was reset to English each reboot).
 
+## Next release (after 2.6.1)
+- **APN / Network operators / Preferred SIMs greyed out** (`telephony-common.jar`,
+  GsmCdmaPhone.isUiccApplicationsEnabled): the A50 radio HAL never answers
+  getUiccApplicationsEnablement, so mUiccApplicationsEnabled stays null and Android 17 returns false.
+  SubscriptionManager.semIsSubscriptionEnabled is then false for both SIMs and Samsung TelephonyUI
+  dims the menus (logcat `NU.AccessPointNamesPreference: isAllSubIdAvailable : false`,
+  `NU.NetworkOperatorsPreference: Because of isNetworkOperatorRestricted`). Patched: null -> true.
+  One byte, `dexpatch.py uiccapps` (after `telephony`). Jar md5 with both patches: e551e041f6968c68aa7e8ffc1c9112ef.
+  Tested by Gordon (single SIM) and a dual-SIM tester (Mobilis + Ooredoo): menus editable, data on both SIMs.
+  2.6.1 hotfix module: UR_SIM_fix_test.zip (same jar, /system/framework overlay).
+
 ## v2.6.1 (Dec 2026)
 Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in the script).
 - **Data SIM** (`telephony-common.jar`, RILUtils.convertHalPhoneCapability): the A50 RIL (radio.config 1.1)

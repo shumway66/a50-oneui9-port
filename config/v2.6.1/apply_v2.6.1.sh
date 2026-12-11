@@ -8,6 +8,8 @@ S=~/s26fe/sys17/system/system; W=~/rom/work/system_files/system; H=$(cd "$(dirna
 F=$S/framework
 # 1) data-SIM fix + hide hotspot "Support Wi-Fi 6"
 python3 $H/dexpatch.py telephony $F/telephony-common.jar /tmp/tc.jar && mv /tmp/tc.jar $F/telephony-common.jar
+# 1b) (next release) SIM enabled state: un-dims APN / Network operators / Preferred SIMs
+python3 $H/dexpatch.py uiccapps $F/telephony-common.jar /tmp/tc.jar && mv /tmp/tc.jar $F/telephony-common.jar
 python3 $H/dexpatch.py semwifi   $F/semwifi-service.jar  /tmp/sw.jar && mv /tmp/sw.jar $F/semwifi-service.jar
 # 2) Eye Comfort: use the A50 panel mDNIe (DDI) night mode, not the S26 FE ULTRA/AP paths
 sed -i 's#<SEC_FLOATING_FEATURE_LCD_CONFIG_NATURAL_MODE_TYPE>5<#<SEC_FLOATING_FEATURE_LCD_CONFIG_NATURAL_MODE_TYPE>0<#; s#<SEC_FLOATING_FEATURE_LCD_CONFIG_HW_MDNIE>SLSI<#<SEC_FLOATING_FEATURE_LCD_CONFIG_HW_MDNIE>DDI<#' $S/etc/floating_feature.xml

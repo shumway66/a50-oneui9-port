@@ -3,12 +3,17 @@
 
   python3 dexpatch.py telephony  <telephony-common.jar>  <out.jar>
   python3 dexpatch.py semwifi    <semwifi-service.jar>   <out.jar>
+  python3 dexpatch.py uiccapps   <telephony-common.jar>  <out.jar>
 
 telephony: RILUtils.convertHalPhoneCapability - maxActiveData := maxActiveInternetData
            (A50 RIL reports 2 data SIMs; Android 17 then never picks a data SIM:
             SIM 2 data, Mobile data tile and hotspot break). One byte.
 semwifi:   SemWifiApChipInfo.supportThisSoftApFeature(1) (Wi-Fi 6 / 11ax) returns false
            instead of a hard-coded true -> "Support Wi-Fi 6" hotspot switch hidden. One branch.
+uiccapps:  GsmCdmaPhone.isUiccApplicationsEnabled() returns true when the RIL never reported
+           the state (A50 radio HAL has no getUiccApplicationsEnablement). Otherwise Samsung
+           TelephonyUI sees both SIMs as "not enabled" and dims Preferred SIMs, APN and
+           Network operators. One byte. (Run on telephony-common.jar, after "telephony".)
 Fixes dex SHA-1/adler32, keeps classes.dex stored + 4-byte aligned like the original.
 """
 import sys, zipfile, zlib, struct, hashlib
@@ -17,6 +22,8 @@ PATCHES = {
     # pattern (unique in classes.dex), offset in pattern, new bytes
     "telephony": (bytes.fromhex("722077a37300d801010128f201210102282a209061013800"), 15, b"\x12"),
     "semwifi":   (bytes.fromhex("121032041a0012213214170012311202321403000f025534"), 4, b"\x05\x00"),
+    # GsmCdmaPhone.isUiccApplicationsEnabled: unknown (null) -> true instead of false
+    "uiccapps":  (bytes.fromhex("54001c0b3900040012000f00"), 9, b"\x10"),
 }
 
 def main():
