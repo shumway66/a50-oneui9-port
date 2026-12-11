@@ -7,8 +7,12 @@ One UI 9 / Android 17, ported from the Galaxy S26 FE.
 [*][B]Eye Comfort shield works[/B] — Custom and Adaptive, through the A50's own mDNIe (needs the included 2.6.1 kernels).
 [*][B]Sound quality and effects opens again:[/B] Dolby Atmos, equalizer and Adapt Sound work.
 [*][B]Samsung Video Player[/B] added.
+[*][B]Hotspot:[/B] the "Support Wi-Fi 6" switch is gone (the A50 has Wi-Fi 5).
 [*][B]Optional Dynamic Island[/B] in the installer (by sampple-korea, MIT). Needs Zygisk Next + Vector (LSPosed); enable it for System UI.
 [/LIST]
+
+[B]Known limits[/B]
+Hotspot "2.4 and 5 GHz" runs on one band, and with Wi-Fi sharing on, the hotspot uses the band of the Wi-Fi you are connected to. The A50 has a single Wi-Fi radio (same on stock).
 
 [B]Tip[/B]
 If 4G keeps dropping, flash the latest stock firmware with Odin once (updates modem/bootloader), then install the ROM.
@@ -20,4 +24,4 @@ Ultimate Kernel A50 (main/APatch, KernelSU, SukiSU) updated for Eye Comfort on O
 rammaster — testing and logs. sampple-korea — Dynamic Island. All testers.
 
 [URL=https://www.revenuerocketpro.com/rom][B]Download Ultimate ROM v2.6.1[/B][/URL]
-MD5: 8c0aac33b933d2fffe0b3615f8c36964
+MD5: (after final build)

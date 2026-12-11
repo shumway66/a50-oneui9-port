@@ -2,5 +2,6 @@ Mobile data: SIM 2 can now be used for data, the Mobile data quick tile works ag
 Eye Comfort shield works - Custom and Adaptive (needs the included 2.6.1 kernels).
 Sound quality and effects opens again: Dolby Atmos, equalizer and Adapt Sound work.
 Samsung Video Player added.
+Hotspot: removed the "Support Wi-Fi 6" switch (the A50 has Wi-Fi 5). Note: the "2.4 and 5 GHz" band runs on one band, and with Wi-Fi sharing on the hotspot follows the band of the Wi-Fi you are connected to - the A50 has a single Wi-Fi radio.
 Optional Dynamic Island (by sampple-korea, MIT) in the installer - needs Zygisk Next + Vector (LSPosed), enable it for System UI.
 Tip: if 4G keeps dropping, flash the latest stock firmware with Odin once first (updates modem/bootloader), then the ROM.

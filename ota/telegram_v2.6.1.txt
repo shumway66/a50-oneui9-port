@@ -5,12 +5,15 @@
 • Eye Comfort shield works (Custom + Adaptive)
 • Sound quality and effects opens: Dolby Atmos, EQ, Adapt Sound
 • Samsung Video Player added
+• Hotspot: "Support Wi-Fi 6" switch removed (A50 is Wi-Fi 5)
 • Optional Dynamic Island in the installer (needs Zygisk Next + Vector/LSPosed)
+
+ℹ️ Hotspot "2.4 and 5 GHz" runs on one band, and with Wi-Fi sharing it follows your Wi-Fi's band (A50 has one Wi-Fi radio).
 
 💡 4G dropping? Flash the latest stock firmware with Odin once, then the ROM.
 
 📥 [Download Ultimate ROM v2.6.1](https://www.revenuerocketpro.com/rom)
-MD5: 8c0aac33b933d2fffe0b3615f8c36964
+MD5: (after final build)
 OTA via the Ultimate ROM app. Kernels updated too.
 
 Thanks rammaster and all testers 🙏 Dynamic Island by sampple-korea.
