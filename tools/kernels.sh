@@ -4,6 +4,7 @@
 #   bash tools/kernels.sh build                  # builds all 3 (about 1 hour) -> ~/ukernels/out/
 #   bash tools/kernels.sh build ksu              # just one: main | ksu | sukisu
 #   bash tools/kernels.sh release ~/kchanges.txt # publish the built zips (app + download page)
+#   BRANCH=mglru-test bash tools/kernels.sh build main  # test build of another branch -> out/test_main.zip (never released)
 #
 # Each variant gets its own folder ~/ukernels/<branch> (shallow clone, updated on every build).
 set -e
@@ -20,6 +21,7 @@ case "$1" in
 build)
   ONLY=$2
   pick | while read -r s br id name; do
+    [ -n "$BRANCH" ] && { br=$BRANCH; s=test_$s; }
     echo; echo "===== building $s ($br) ====="
     W=$D/$br
     if [ -d "$W/.git" ]; then
