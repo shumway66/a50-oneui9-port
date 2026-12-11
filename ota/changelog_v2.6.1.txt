@@ -1,0 +1,6 @@
+Mobile data: SIM 2 can now be used for data, the Mobile data quick tile works again, and hotspot no longer refuses to start (Android 17 thought both SIMs could carry data at once).
+Eye Comfort shield works - Custom and Adaptive (needs the included 2.6.1 kernels).
+Sound quality and effects opens again: Dolby Atmos, equalizer and Adapt Sound work.
+Samsung Video Player added.
+Optional Dynamic Island (by sampple-korea, MIT) in the installer - needs Zygisk Next + Vector (LSPosed), enable it for System UI.
+Tip: if 4G keeps dropping, flash the latest stock firmware with Odin once first (updates modem/bootloader), then the ROM.

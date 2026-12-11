@@ -1,0 +1,23 @@
+[B]Ultimate ROM v2.6.1 — Galaxy A50 (SM-A505)[/B]
+One UI 9 / Android 17, ported from the Galaxy S26 FE.
+
+[B]Fixed / new[/B]
+[LIST]
+[*][B]Mobile data:[/B] SIM 2 can be used for data, the Mobile data quick tile works, and hotspot starts again. Android 17 was told by the A50 modem that both SIMs could carry data at once, so it never picked a data SIM.
+[*][B]Eye Comfort shield works[/B] — Custom and Adaptive, through the A50's own mDNIe (needs the included 2.6.1 kernels).
+[*][B]Sound quality and effects opens again:[/B] Dolby Atmos, equalizer and Adapt Sound work.
+[*][B]Samsung Video Player[/B] added.
+[*][B]Optional Dynamic Island[/B] in the installer (by sampple-korea, MIT). Needs Zygisk Next + Vector (LSPosed); enable it for System UI.
+[/LIST]
+
+[B]Tip[/B]
+If 4G keeps dropping, flash the latest stock firmware with Odin once (updates modem/bootloader), then install the ROM.
+
+[B]Kernels[/B]
+Ultimate Kernel A50 (main/APatch, KernelSU, SukiSU) updated for Eye Comfort on One UI 9.
+
+[B]Credits[/B]
+rammaster — testing and logs. sampple-korea — Dynamic Island. All testers.
+
+[URL=https://www.revenuerocketpro.com/rom][B]Download Ultimate ROM v2.6.1[/B][/URL]
+MD5: 8c0aac33b933d2fffe0b3615f8c36964

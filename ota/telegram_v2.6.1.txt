@@ -1,0 +1,16 @@
+🚀 Ultimate ROM v2.6.1 — Galaxy A50 (One UI 9 / Android 17)
+
+✨ Fixed / new
+• Mobile data: SIM 2 data, the Mobile data tile and hotspot all work again
+• Eye Comfort shield works (Custom + Adaptive)
+• Sound quality and effects opens: Dolby Atmos, EQ, Adapt Sound
+• Samsung Video Player added
+• Optional Dynamic Island in the installer (needs Zygisk Next + Vector/LSPosed)
+
+💡 4G dropping? Flash the latest stock firmware with Odin once, then the ROM.
+
+📥 [Download Ultimate ROM v2.6.1](https://www.revenuerocketpro.com/rom)
+MD5: 8c0aac33b933d2fffe0b3615f8c36964
+OTA via the Ultimate ROM app. Kernels updated too.
+
+Thanks rammaster and all testers 🙏 Dynamic Island by sampple-korea.
