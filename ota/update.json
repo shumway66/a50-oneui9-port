@@ -1,13 +1,13 @@
 {
-  "version": "2.6",
-  "versionCode": 26,
-  "date": "2026-12-10",
+  "version": "2.6.1",
+  "versionCode": 261,
+  "date": "2026-12-11",
   "security_patch": "2026-09-05",
-  "filename": "Ultimate_Rom_OneUI9_A50_v2.6.zip",
-  "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.6.zip/download",
-  "md5": "8c5c3af4661720ec193c116bf7adbec5",
-  "size": 4044299634,
-  "changelog": "Face unlock works! Add your face with a live camera preview and unlock from the lock screen, running on the A50's own face engine and secure TA. Works best in decent light - for dim rooms turn on Brighten screen in Face recognition settings. If you added a face on a test build, remove it and add it again. Camera: Portrait no longer crashes, and selfie Portrait works. Display size is back to A50 stock (420 dpi). Ultimate ROM app: fixed a crash at boot on Android 17, so OTA checks run again. Recovery tile pre-added to Quick Settings. Known issues: the Mobile data quick tile does nothing on tap - long-press it and toggle data there. Mobile data not connecting on some carriers, Dolby/EQ, Eye Comfort and screen-on time are being investigated.",
+  "filename": "Ultimate_Rom_OneUI9_A50_v2.6.1.zip",
+  "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.6.1.zip/download",
+  "md5": "b99334a7c58686b6893ae9359be846c1",
+  "size": 4059811867,
+  "changelog": "Mobile data: SIM 2 can now be used for data, the Mobile data quick tile works again, and hotspot no longer refuses to start (Android 17 thought both SIMs could carry data at once). Eye Comfort shield works - Custom and Adaptive (needs the included 2.6.1 kernels). Sound quality and effects opens again: Dolby Atmos, equalizer and Adapt Sound work. Samsung Video Player added. Hotspot: removed the \"Support Wi-Fi 6\" switch (the A50 has Wi-Fi 5). Note: the \"2.4 and 5 GHz\" band runs on one band, and with Wi-Fi sharing on the hotspot follows the band of the Wi-Fi you are connected to - the A50 has a single Wi-Fi radio. Optional Dynamic Island (by sampple-korea, MIT) in the installer - needs Zygisk Next + Vector (LSPosed), enable it for System UI. Tip: if 4G keeps dropping, flash the latest stock firmware with Odin once first (updates modem/bootloader), then the ROM.",
   "kernels": [
     {
       "id": "",
