@@ -162,3 +162,27 @@ S26 FE hardware values left in system floating_feature.xml, now set for the A50 
 - v2.3: cpusets background/system-background 0-7 -> 0-3, midground -> 0-5 (ur_perf.rc). Quick panel jank unchanged by: blur off, CPU min 1.456 GHz, cpusets, speed-compiled SystemUI, FRAME_SPLIT_COUNT 0 (worse/noise). Next: Perfetto trace of SystemUI main thread.
 - Default animation scale 0.75 on first boot (ur_firstboot.sh).
 - v2.2: CSC DefLanguage automatic -> en_US. 'automatic' re-applied the SIM-country language on every boot (Persian user on XXV CSC + Irancell SIM was reset to English each reboot).
+
+## v2.6.1 (Dec 2026)
+Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in the script).
+- **Data SIM** (`telephony-common.jar`, RILUtils.convertHalPhoneCapability): the A50 RIL (radio.config 1.1)
+  reports maxActiveData=2. Android 17 then runs DSDA logic, never picks an active data sub
+  (mActiveDataSubId=-1): no SIM 2 data, dead Mobile data tile, hotspot "no internet". Patched to use
+  maxActiveInternetData (=1). Verify: `dumpsys telephony.registry | grep mMaxActiveDataSubscriptions` = 1.
+- **Hotspot Wi-Fi 6 switch** (`semwifi-service.jar`, SemWifiApChipInfo.supportThisSoftApFeature):
+  feature 1 (11ax) was hard-coded true; now false. The "2.4 and 5 GHz" band is added by SecSettings
+  (signed, not patchable) whenever 5 GHz exists; it runs single-band on the A50 (BridgedSoftAp=false).
+  Wi-Fi sharing follows the connected band: single Wi-Fi radio (same on stock).
+- **Eye Comfort**: floating_feature LCD_CONFIG_NATURAL_MODE_TYPE 5->0 (else ULTRA colour-matrix path,
+  render intent 259 unknown to the A50 HWC) and LCD_CONFIG_HW_MDNIE SLSI->DDI (else AP/DisplayAiqe
+  path). Kernel side: mdnie night_mode_store accepts One UI 9 indexes (ultimate-a50/kernelsu/sukisu
+  commits "mdnie: accept One UI 9 night mode indexes" + "map ... adaptive ... by colour temperature").
+  Never test with `settings put secure night_display_activated 1`: AOSP Night Light blacks the screen.
+- **Sound quality and effects**: SoundAlive app was debloated -> DISPLAY_AUDIO_EFFECT_CONTROL_PANEL
+  unresolved (-91). Added SoundAlive_B2 + AdaptSound_B2 (+ privapp xml) and SamsungVideoPlayer from
+  official S731BXXU6BZDP. Dolby check: logcat `DlbDap2Process: process()` while playing.
+- **Dynamic Island** (sampple-korea, MIT): etc/preinst_opt, AROMA/vol-key choice `island` (default off).
+- netd SIGABRT at boot = `netd oneshot` in libnetd_updatable_init (4.14 lacks newer BPF); main netd
+  runs fine. uprobestats BPF fails the same way. Harmless.
+- Not adopted: SOVR Wi-Fi NAPI/GRO/low-latency + BLK_WBT (no measurable gain in ping tests). SOVR's
+  ARM64 crypto "silicon unlock" options were already enabled in Ultimate Kernel. MGLRU backport: 2.7.
