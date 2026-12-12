@@ -30,6 +30,9 @@ build)
       git clone -q --depth 1 -b "$br" "$REPO" "$W"
     fi
     git -C "$W" submodule update -q --init --recursive --depth 1
+    # KernelSU/SukiSU take their version number from the submodule's commit count: a shallow
+    # submodule gives version 10201 and the manager rejects the kernel. Fetch full history.
+    git -C "$W" submodule foreach -q --recursive 'git fetch -q --unshallow 2>/dev/null || true'
     rm -f "$W"/out/*.zip "$W"/out/boot.img
     ( cd "$W" && bash build_ultimate.sh > "$OUT/build_$s.log" 2>&1 ) || { echo "BUILD FAILED: $s - see $OUT/build_$s.log"; tail -15 "$OUT/build_$s.log"; exit 1; }
     Z=$(ls -t "$W"/out/*.zip | head -1); cp -f "$Z" "$OUT/$s.zip"
