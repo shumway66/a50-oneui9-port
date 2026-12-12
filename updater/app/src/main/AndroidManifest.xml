@@ -26,11 +26,19 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
+        <activity android:name=".PowerMenuActivity" android:exported="true" android:label="Reboot menu"
+            android:icon="@android:drawable/ic_lock_power_off" android:excludeFromRecents="true"
+            android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
         <provider android:name=".ApkProvider" android:authorities="com.ultimaterom.updater.apk"
             android:exported="false" android:grantUriPermissions="true"/>
         <service android:name=".DownloadService" android:exported="false" android:foregroundServiceType="dataSync"/>
-        <service android:name=".RecoveryTile" android:exported="true" android:label="Recovery"
-            android:icon="@android:drawable/ic_menu_rotate"
+        <service android:name=".RecoveryTile" android:exported="true" android:label="Reboot"
+            android:icon="@android:drawable/ic_lock_power_off"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
         </service>
