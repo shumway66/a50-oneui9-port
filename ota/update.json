@@ -1,13 +1,13 @@
 {
-  "version": "2.6.1",
-  "versionCode": 261,
-  "date": "2026-12-11",
+  "version": "2.6.2",
+  "versionCode": 262,
+  "date": "2026-12-12",
   "security_patch": "2026-09-05",
-  "filename": "Ultimate_Rom_OneUI9_A50_v2.6.1.zip",
-  "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.6.1.zip/download",
-  "md5": "b99334a7c58686b6893ae9359be846c1",
-  "size": 4059811867,
-  "changelog": "Mobile data: SIM 2 can now be used for data, the Mobile data quick tile works again, and hotspot no longer refuses to start (Android 17 thought both SIMs could carry data at once). Eye Comfort shield works - Custom and Adaptive (needs the included 2.6.1 kernels). Sound quality and effects opens again: Dolby Atmos, equalizer and Adapt Sound work. Samsung Video Player added. Hotspot: removed the \"Support Wi-Fi 6\" switch (the A50 has Wi-Fi 5). Note: the \"2.4 and 5 GHz\" band runs on one band, and with Wi-Fi sharing on the hotspot follows the band of the Wi-Fi you are connected to - the A50 has a single Wi-Fi radio. Optional Dynamic Island (by sampple-korea, MIT) in the installer - needs Zygisk Next + Vector (LSPosed), enable it for System UI. Tip: if 4G keeps dropping, flash the latest stock firmware with Odin once first (updates modem/bootloader), then the ROM.",
+  "filename": "Ultimate_Rom_OneUI9_A50_v2.6.2.zip",
+  "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.6.2.zip/download",
+  "md5": "65898d6ea0a532df3ae0f0d1b3ec5a91",
+  "size": 4068621852,
+  "changelog": "SIM settings: Access Point Names, Network operators and Preferred SIMs (calls, messages, mobile data) can be opened and changed again on one or two SIMs. Battery: usage history, screen-on time and per-hour battery graphs show again in Settings > Battery (Samsung Device Health service restored). Camera: Effects no longer closes the camera. New Network mode app: every 2G/3G/4G combination per SIM (2G, 3G, 4G only, 2G/3G, 2G/4G, 3G/4G, 2G/3G/4G). Needs root. New Reboot menu: quick settings tile and app with Restart, Power off, Recovery, Download mode and Restart SystemUI. Needs root. Memory: MGLRU is on (with the new 2.6.2 kernels) - apps stay open longer on 4 GB. Known: Motion smoothness is shown but has no effect - the A50 screen is 60 Hz.",
   "kernels": [
     {
       "id": "",
