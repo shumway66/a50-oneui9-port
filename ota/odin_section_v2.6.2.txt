@@ -1,0 +1,23 @@
+=== XDA (add under the download link) ===
+[B]Odin version (no recovery needed)[/B]
+One AP file per root choice — ROM, kernel and OrangeFox recovery in one flash:
+[LIST]
+[*][B]AP_..._ksu.tar.md5[/B] — KernelSU, root built in — MD5: e2ca94b435271f9c4a8c3b9c511e973a
+[*][B]AP_..._sukisu.tar.md5[/B] — SukiSU, root built in — MD5: 439082530a6f7fec6cefc796a19ca19d
+[*][B]AP_..._main.tar.md5[/B] — APatch (patch the boot image in the APatch app after first boot) — MD5: 1ae16ac32c6bb2a9d1705820a0e6c572
+[/LIST]
+[B]How to flash[/B]
+[LIST=1]
+[*]Bootloader must be unlocked. [B]Just unlocked and still on stock?[/B] Flash vbmeta.tar in [B]BL[/B] first (once, before the ROM's first boot).
+[*]Odin / Brokkr / odin4: put the tar in [B]AP[/B], leave BL/CP/CSC empty, Start.
+[*][B]Clean install[/B] (coming from stock or another ROM): when it restarts, hold Power + Volume Up for OrangeFox > Wipe > [B]Format Data[/B] > yes > Reboot.
+[/LIST]
+[B]Important:[/B] never flash a different vbmeta on a phone that is already set up — Android ties your data's encryption to it, and the phone will bootloop until you format data.
+No installer options with Odin: all apps are kept, OpenCamera included, no Dynamic Island. Use the zip for the full AROMA choices.
+
+=== Telegram (add under the download link) ===
+📦 Odin version (ROM + kernel + OrangeFox in one AP file): _ksu, _sukisu or _main (APatch)
+• Just unlocked? vbmeta.tar in BL first, once
+• Tar in AP → Start
+• Clean install: OrangeFox → Format Data after flashing
+⚠️ Never change vbmeta on a phone that's set up — it locks your data (bootloop until format)
