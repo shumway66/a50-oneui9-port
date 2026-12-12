@@ -33,7 +33,7 @@ cp $Z/up_param.bin $W/
 T=$OUT/AP_UltimateROM_OneUI9_A50_v$V.tar
 rm -f $T $T.md5
 ( cd $W && tar -H ustar -cf $T boot.img.lz4 dtb.img.lz4 system.img.lz4 vendor.img.lz4 product.img.lz4 up_param.bin )
-md5sum -t $T >> $T && mv $T $T.md5
+( cd $OUT && B=$(basename $T) && md5sum -t $B >> $B && mv $B $B.md5 )
 rm -rf $W
 echo; echo "===== DONE ====="; ls -la $T.md5; md5sum $T.md5
 echo "Odin: AP = $(basename $T.md5), leave BL/CP/CSC empty, Auto Reboot on."
