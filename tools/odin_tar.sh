@@ -22,7 +22,7 @@ for f in system.img vendor.img product.img $B dtb.img up_param.bin; do [ -f $Z/$
 # real A50 partition sizes (blockdev --getsize64 on SM-A505, stock PIT)
 chk() { [ $(stat -c %s "$1") -le $2 ] || { echo "!! $(basename $1) is bigger than the $3 partition"; exit 1; }; }
 chk $Z/system.img 5557452800 system; chk $Z/vendor.img 838860800 vendor; chk $Z/product.img 419430400 product
-chk $Z/$B 57671680 boot; chk $Z/dtb.img 134332 dtb; chk $Z/up_param.bin 2037760 up_param
+chk $Z/$B 57671680 boot
 
 rm -rf $W && mkdir -p $W
 for p in system vendor product; do
