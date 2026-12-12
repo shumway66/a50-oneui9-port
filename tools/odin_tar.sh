@@ -7,7 +7,6 @@
 # What's inside (one AP_*.tar.md5, flash in Odin's AP slot):
 #   system / vendor / product  -> Samsung sparse format, lz4 (like stock firmware)
 #   boot (chosen kernel), dtb, up_param (boot logo)
-#   vbmeta with verification disabled, so a phone that was only unlocked (still on stock) boots it
 # No AROMA choices: all apps kept, OpenCamera installed, no Dynamic Island,
 # setup wizard skipped (ur_firstboot.sh defaults when /data/ur_choices is missing).
 # Needs an unlocked bootloader. Coming from another ROM: factory reset in recovery afterwards.
@@ -33,21 +32,11 @@ done
 echo "lz4: boot ($B)"; lz4 -q -B6 --content-size $Z/$B $W/boot.img.lz4
 echo "lz4: dtb"; lz4 -q -B6 --content-size $Z/dtb.img $W/dtb.img.lz4
 cp $Z/up_param.bin $W/
-# empty vbmeta, flags 3 (verity + verification disabled) - same as avbtool make_vbmeta_image --flags 3
-python3 - $W/vbmeta.img <<'PY'
-import struct, sys
-h = bytearray(256)
-h[0:4] = b'AVB0'
-struct.pack_into('>II', h, 4, 1, 0)          # libavb 1.0
-struct.pack_into('>I', h, 120, 3)            # flags: HASHTREE_DISABLED | VERIFICATION_DISABLED
-h[128:128+14] = b'avbtool 1.1.0\0'
-open(sys.argv[1], 'wb').write(bytes(h) + bytes(4096 - 256))
-PY
-lz4 -q -B6 --content-size $W/vbmeta.img $W/vbmeta.img.lz4 && rm $W/vbmeta.img
+# NO vbmeta: a generated "flags 3" vbmeta bootloops the A50 (tested 2026-12-12). Keep the phone's own.
 
 T=$OUT/AP_UltimateROM_OneUI9_A50_v${V}_$K.tar
 rm -f $T $T.md5
-( cd $W && tar -H ustar -cf $T vbmeta.img.lz4 boot.img.lz4 dtb.img.lz4 system.img.lz4 vendor.img.lz4 product.img.lz4 up_param.bin )
+( cd $W && tar -H ustar -cf $T boot.img.lz4 dtb.img.lz4 system.img.lz4 vendor.img.lz4 product.img.lz4 up_param.bin )
 ( cd $OUT && B=$(basename $T) && md5sum -t $B >> $B && mv $B $B.md5 )
 rm -rf $W
 echo; echo "===== DONE ====="; ls -la $T.md5; md5sum $T.md5
