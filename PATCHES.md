@@ -173,6 +173,9 @@ S26 FE hardware values left in system floating_feature.xml, now set for the A50 
   One byte, `dexpatch.py uiccapps` (after `telephony`). Jar md5 with both patches: e551e041f6968c68aa7e8ffc1c9112ef.
   Tested by Gordon (single SIM) and a dual-SIM tester (Mobilis + Ooredoo): menus editable, data on both SIMs.
   2.6.1 hotfix module: UR_SIM_fix_test.zip (same jar, /system/framework overlay).
+- **MGLRU** (kernel branch `mglru-test`, from SOVR, GPL): system/bin/init.mglru.sh (run from
+  init.memory.rc) writes 0 to /sys/kernel/mm/lru_gen/enabled when MemTotal < 4 GB. A 4 GB A50 reads
+  as 3 GB, so the cutoff is changed to 3. Check: `cat /sys/kernel/mm/lru_gen/enabled` = 0x0007.
 
 ## v2.6.1 (Dec 2026)
 Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in the script).
