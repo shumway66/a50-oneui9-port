@@ -177,6 +177,15 @@ S26 FE hardware values left in system floating_feature.xml, now set for the A50 
   init.memory.rc) writes 0 to /sys/kernel/mm/lru_gen/enabled when MemTotal < 4 GB. A 4 GB A50 reads
   as 3 GB, so the cutoff is changed to 3. Check: `cat /sys/kernel/mm/lru_gen/enabled` = 0x0007.
 
+- **Battery usage history / screen-on time** (Settings > Battery was empty): SamsungDeviceHealthManagerService
+  (SDHMS) had been debloated. Restored from the S26 FE (S741B) firmware; the S25 FE copy fails with
+  "Signature mismatch for shared user android.uid.system". SDHMS then crash-looped in SIOP (A50 HyPer has
+  no NPU table 0x50001002) and showed "Fails to parse policy XML" (S26 FE GPU/CPU values not in A50
+  tables). Fixed in framework.jar SemDvfsManager: `config/next/sdhms_framework_patch.py` (smali/baksmali).
+  Tested jar md5 9d22d8c338e4d04ff743a3fdd191b575 (rebuilding with the script gives a different md5,
+  same code). SDHMS SIOP CPU/GPU limits stay inactive; kernel thermal throttling still applies.
+- **Reboot menu**: URUpdater 1.1 (Reboot tile + "Reboot menu" launcher entry), root needed.
+
 ## v2.6.1 (Dec 2026)
 Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in the script).
 - **Data SIM** (`telephony-common.jar`, RILUtils.convertHalPhoneCapability): the A50 RIL (radio.config 1.1)
