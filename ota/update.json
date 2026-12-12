@@ -28,13 +28,13 @@
     {
       "id": "KSU",
       "name": "Ultimate Kernel KernelSU",
-      "version": "20261211",
-      "date": "2026-12-11",
-      "filename": "Ultimate_Kernel_A50_KSU_20261211.zip",
-      "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_KSU_20261211.zip",
-      "md5": "7610c73199d463a0eae7cbb8f9d74183",
-      "size": 21526603,
-      "changelog": "Eye Comfort shield works on Ultimate ROM 2.6.1 (One UI 9): the mDNIe night mode now accepts One UI 9's level scale instead of rejecting it. Custom levels map directly to the A50's 11 warmth steps; Adaptive mode follows the colour temperature (4000K = warmest). Turning Eye Comfort off no longer fails."
+      "version": "20261212",
+      "date": "2026-12-12",
+      "filename": "Ultimate_Kernel_A50_KSU_20261212.zip",
+      "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_KSU_20261212.zip",
+      "md5": "9c7aad4133047e74e0be39a677143342",
+      "size": 21573376,
+      "changelog": "- MGLRU (multi-gen LRU) memory management: fewer app reloads on 4 GB (backport from SOVR kernel, GPL - thanks SOVR Technologies) - Upstream workingset/refault and zsmalloc fixes"
     },
     {
       "id": "SUKISU",
