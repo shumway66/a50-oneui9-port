@@ -184,6 +184,11 @@ S26 FE hardware values left in system floating_feature.xml, now set for the A50 
   tables). Fixed in framework.jar SemDvfsManager: `config/next/sdhms_framework_patch.py` (smali/baksmali).
   Tested jar md5 9d22d8c338e4d04ff743a3fdd191b575 (rebuilding with the script gives a different md5,
   same code). SDHMS SIOP CPU/GPU limits stay inactive; kernel thermal throttling still applies.
+- **Camera Effects crash**: the A50 libsecimaging_pdk.camera.samsung.so (kept with the A50 camera set) needs
+  MediaPlayer(const AttributionSourceState&); Android 17 libmedia only has the (…, audio_session_t) form, so
+  dlopen failed and the Effects live thumbnails crashed (SIGSEGV LiveThumbnailPr). `camera/shim`: libcamshim.so
+  forwards with AUDIO_SESSION_ALLOCATE; patchelf --add-needed libcamshim.so on the A50 lib. Tested working.
+  (Swapping in the S26 FE pdk instead crashes in A50 libMultiFrameProcessing10.)
 - **Reboot menu**: URUpdater 1.1 (Reboot tile + "Reboot menu" launcher entry), root needed.
 
 ## v2.6.1 (Dec 2026)
