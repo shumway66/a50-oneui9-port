@@ -32,9 +32,9 @@
       "date": "2026-12-12",
       "filename": "Ultimate_Kernel_A50_KSU_20261212.zip",
       "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_KSU_20261212.zip",
-      "md5": "9c7aad4133047e74e0be39a677143342",
-      "size": 21573376,
-      "changelog": "- MGLRU (multi-gen LRU) memory management: fewer app reloads on 4 GB (backport from SOVR kernel, GPL - thanks SOVR Technologies) - Upstream workingset/refault and zsmalloc fixes"
+      "md5": "206569a17c61fc092d38c83c767fd1e5",
+      "size": 21573357,
+      "changelog": "- MGLRU (multi-gen LRU) memory management: fewer app reloads on 4 GB (backport from SOVR kernel, GPL - thanks SOVR Technologies) - Upstream workingset/refault and zsmalloc fixes - KernelSU / SukiSU: fixed version number (managers rejected the kernel)"
     },
     {
       "id": "SUKISU",
