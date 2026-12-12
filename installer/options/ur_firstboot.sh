@@ -42,7 +42,17 @@ for a in /system/etc/preinst/*.apk; do echo "install $a: $(pm install -r --user 
 O=/system/etc/preinst_opt
 [ "$opencam" != 0 ] && echo "install OpenCamera: $(pm install -r --user 0 $O/OpenCamera.apk 2>&1)" >> $L
 # Google Contacts (needed for Google contact sync on this firmware); old installs/Odin: follows Google apps
-[ "${gcontacts:-${google:-1}}" != 0 ] && [ -f $O/GoogleContacts.apk ] && echo "install Google Contacts: $(pm install -r --user 0 $O/GoogleContacts.apk 2>&1)" >> $L
+# split app (folder of base.apk + config splits) -> one install session
+install_split() {
+  local d=$1 s f
+  s=$(pm install-create -r --user 0 | grep -o '[0-9][0-9]*' | head -1); [ -n "$s" ] || return 1
+  for f in $d/*.apk; do pm install-write -S $(stat -c %s $f) $s $(basename $f) $f >/dev/null || { pm install-abandon $s; return 1; }; done
+  pm install-commit $s
+}
+if [ "${gcontacts:-${google:-1}}" != 0 ]; then
+  if [ -d $O/GoogleContacts ]; then echo "install Google Contacts (split): $(install_split $O/GoogleContacts 2>&1)" >> $L
+  elif [ -f $O/GoogleContacts.apk ]; then echo "install Google Contacts: $(pm install -r --user 0 $O/GoogleContacts.apk 2>&1)" >> $L; fi
+fi
 [ "$island" = 1 ] && echo "install DynamicIsland: $(pm install -r --user 0 $O/DynamicIsland.apk 2>&1)" >> $L
 # root manager matching the kernel that is actually running (Odin installs have no AROMA choices)
 case "$(uname -r)" in
