@@ -22,7 +22,7 @@ if [ -f $C ]; then
 else
   echo "WARNING: no saved install choices (/data and /cache both empty) - keeping all apps" > /data/local/tmp/ur_firstboot.log
 fi
-echo "choices ($C): google=$google bixby=$bixby weather=$weather voice=$voice opencam=$opencam island=$island shelter=$shelter setupwiz=$setupwiz apatch=$apatch" >> $L
+echo "choices ($C): google=$google bixby=$bixby weather=$weather voice=$voice opencam=$opencam island=$island gcontacts=$gcontacts shelter=$shelter setupwiz=$setupwiz apatch=$apatch" >> $L
 rm_dir() {
   for d in "$@"; do
     for p in $(pm list packages -f | grep -F "/$d/" | sed 's/.*=//'); do
@@ -41,6 +41,8 @@ rm_dir() {
 for a in /system/etc/preinst/*.apk; do echo "install $a: $(pm install -r --user 0 $a 2>&1)" >> $L; done
 O=/system/etc/preinst_opt
 [ "$opencam" != 0 ] && echo "install OpenCamera: $(pm install -r --user 0 $O/OpenCamera.apk 2>&1)" >> $L
+# Google Contacts (needed for Google contact sync on this firmware); old installs/Odin: follows Google apps
+[ "${gcontacts:-${google:-1}}" != 0 ] && [ -f $O/GoogleContacts.apk ] && echo "install Google Contacts: $(pm install -r --user 0 $O/GoogleContacts.apk 2>&1)" >> $L
 [ "$island" = 1 ] && echo "install DynamicIsland: $(pm install -r --user 0 $O/DynamicIsland.apk 2>&1)" >> $L
 # root manager matching the kernel that is actually running (Odin installs have no AROMA choices)
 case "$(uname -r)" in

@@ -78,7 +78,7 @@ elif [ -f /tmp/aroma/ur.prop ]; then
     # Touch choices from AROMA-Next
     ui_print "  Install options picked in the touch installer"
     R=$(grep '^root=' /tmp/aroma/ur.prop | cut -d= -f2)
-    for k in gmail maps youtube photos bixby weather voice opencam island setupwiz; do
+    for k in gmail maps youtube photos gcontacts bixby weather voice opencam island setupwiz; do
         v=$(grep "^$k=" /tmp/aroma/ur.prop | cut -d= -f2); echo "$k=${v:-0}" >> /tmp/ur_choices
     done
     for k in apatch sukisu ksu; do

@@ -34,6 +34,7 @@ form(
       "maps",   "Google Maps",                  "",                              "check.checked",
       "youtube","YouTube",                      "",                              "check.checked",
       "photos", "Google Photos",                "",                              "check.checked",
+      "gcontacts","Google Contacts",            "Syncs Google contacts",         "check.checked",
     "samsung",  "Samsung & extras",             "",                              "group",
       "bixby",  "Bixby + Modes & Routines",     "",                              "check",
       "weather","Samsung Weather",              "",                              "check.checked",
