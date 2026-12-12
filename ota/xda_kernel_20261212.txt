@@ -1,0 +1,23 @@
+[B]Ultimate Kernel A50 — 20261212[/B]
+Galaxy A50 (SM-A505), Linux 4.14.357 (OpenELA). For Ultimate ROM One UI 9 / Android 17.
+
+[B]What's new[/B]
+[LIST]
+[*][B]MGLRU (multi-gen LRU) memory management[/B]: smarter choice of which memory to free, so apps stay open longer and reload less on 4 GB. Backported from the SOVR kernel (GPL) — thanks SOVR Technologies.
+[*]Upstream workingset/refault accounting fixes (better low-memory decisions) and zsmalloc fixes (zram).
+[/LIST]
+On Ultimate ROM 2.6.2 MGLRU switches on by itself. Check: [CODE]cat /sys/kernel/mm/lru_gen/enabled[/CODE] shows 0x0001 (the A50's CPU has no hardware access flag, so 0x0001 is the full setting).
+
+[B]Variants[/B]
+[LIST]
+[*]Main (patch with APatch) — MD5: MD5_MAIN
+[*]KernelSU — MD5: MD5_KSU
+[*]SukiSU — MD5: MD5_SUKISU
+[/LIST]
+APatch users: patch the new boot image again in the APatch app after flashing, or your modules won't load.
+
+[URL=https://www.revenuerocketpro.com/rom][B]Download Ultimate Kernel A50[/B][/URL]
+Also available as an update in the Ultimate ROM app.
+
+[B]Source[/B]
+[URL=https://github.com/shumway66/android_kernel_samsung_exynos9610_mint]github.com/shumway66/android_kernel_samsung_exynos9610_mint[/URL] (branches ultimate-a50, kernelsu, sukisu)
