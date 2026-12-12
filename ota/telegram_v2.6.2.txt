@@ -1,0 +1,18 @@
+🚀 Ultimate ROM v2.6.2 — Galaxy A50 (One UI 9 / Android 17)
+
+✨ Fixed / new
+• SIM settings: APN, Network operators and Preferred SIMs editable again
+• Battery usage history + screen-on time back in Settings > Battery
+• Camera: Effects no longer crashes
+• New Network mode app: every 2G/3G/4G combination, per SIM (root)
+• New Reboot menu: tile + app — Restart, Power off, Recovery, Download, SystemUI (root)
+• MGLRU memory management: apps stay open longer (new kernels)
+
+ℹ️ Motion smoothness shows but does nothing — the A50 screen is 60 Hz.
+ℹ️ If you installed the 2.6.1 SIM fix module, remove it before flashing.
+
+📥 [Download Ultimate ROM v2.6.2](https://www.revenuerocketpro.com/rom)
+MD5: MD5_HERE
+OTA via the Ultimate ROM app. Kernels updated too.
+
+Thanks rammaster, Ahmad Sharif and all testers 🙏 MGLRU backport from SOVR Technologies.

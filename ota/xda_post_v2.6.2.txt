@@ -1,0 +1,27 @@
+[B]Ultimate ROM v2.6.2 — Galaxy A50 (SM-A505)[/B]
+One UI 9 / Android 17, ported from the Galaxy S26 FE.
+
+[B]Fixed / new[/B]
+[LIST]
+[*][B]SIM settings:[/B] Access Point Names, Network operators and Preferred SIMs (calls, messages, mobile data) can be opened and changed again. The A50 radio never reports whether a SIM is "enabled", and Android 17 read that as disabled, so Samsung's SIM screens were greyed out.
+[*][B]Battery usage history is back:[/B] screen-on time, daily usage and per-hour graphs in Settings > Battery. Samsung's Device Health service is restored and adapted to the A50 (it expected the S26 FE's AI chip and CPU/GPU speeds).
+[*][B]Camera Effects[/B] no longer closes the camera (a small shim lets the A50 camera library run on Android 17).
+[*][B]New Network mode app:[/B] every 2G/3G/4G combination for each SIM — 2G, 3G, 4G only, 2G/3G, 2G/4G, 3G/4G, 2G/3G/4G. Samsung's menu only has a fixed list. Needs root.
+[*][B]New Reboot menu:[/B] quick settings tile and app with Restart, Power off, Recovery, Download mode and Restart SystemUI. Needs root. Tip: Side key > Double press > Open app > Reboot menu.
+[*][B]MGLRU memory management[/B] is on with the new kernels: fewer app reloads on 4 GB.
+[/LIST]
+
+[B]Known limits[/B]
+Motion smoothness is shown but has no effect: the A50 screen is 60 Hz, and the menu is part of the S26 FE Settings app, which can't be changed.
+
+[B]Upgrading[/B]
+If you installed the 2.6.1 SIM fix module (UR_SIM_fix_test.zip), remove it before flashing 2.6.2.
+
+[B]Kernels[/B]
+Ultimate Kernel A50 (main/APatch, KernelSU, SukiSU): MGLRU (multi-gen LRU) backported from the SOVR kernel (GPL), plus upstream workingset and zsmalloc fixes.
+
+[B]Credits[/B]
+rammaster and Ahmad Sharif — testing and logs. SOVR Technologies — MGLRU backport. All testers.
+
+[URL=https://www.revenuerocketpro.com/rom][B]Download Ultimate ROM v2.6.2[/B][/URL]
+MD5: MD5_HERE
