@@ -19,10 +19,10 @@ OUT=~/s26fe/odin; W=$OUT/work
 for t in img2simg lz4 tar md5sum; do command -v $t >/dev/null || { echo "missing $t - sudo apt install android-sdk-libsparse-utils lz4"; exit 1; }; done
 for f in system.img vendor.img product.img $B dtb.img up_param.bin; do [ -f $Z/$f ] || { echo "missing $Z/$f - run build_zip.sh first"; exit 1; }; done
 
-# A50 partition sizes (same limits the AROMA installer checks)
+# real A50 partition sizes (blockdev --getsize64 on SM-A505, stock PIT)
 chk() { [ $(stat -c %s "$1") -le $2 ] || { echo "!! $(basename $1) is bigger than the $3 partition"; exit 1; }; }
-chk $Z/system.img 2878001152 system; chk $Z/vendor.img 564760576 vendor
-chk $Z/$B 43907072 boot; chk $Z/dtb.img 134332 dtb; chk $Z/up_param.bin 2037760 up_param
+chk $Z/system.img 5557452800 system; chk $Z/vendor.img 838860800 vendor; chk $Z/product.img 419430400 product
+chk $Z/$B 57671680 boot; chk $Z/dtb.img 134332 dtb; chk $Z/up_param.bin 2037760 up_param
 
 rm -rf $W && mkdir -p $W
 for p in system vendor product; do
