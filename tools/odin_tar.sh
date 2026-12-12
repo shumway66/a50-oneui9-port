@@ -32,11 +32,17 @@ done
 echo "lz4: boot ($B)"; lz4 -q -B6 --content-size $Z/$B $W/boot.img.lz4
 echo "lz4: dtb"; lz4 -q -B6 --content-size $Z/dtb.img $W/dtb.img.lz4
 cp $Z/up_param.bin $W/
-# NO vbmeta: a generated "flags 3" vbmeta bootloops the A50 (tested 2026-12-12). Keep the phone's own.
+# vbmeta: the A50 bootloader needs a SIGNED vbmeta with verification disabled (flags 3).
+# A generated unsigned one bootloops (tested 2026-12-12). Uses the community A50 vbmeta.img
+# (from vbmeta.tar, normally flashed in BL) if it is at ~/s26fe/vbmeta.img, else leaves vbmeta out.
+VB=${VBMETA:-$HOME/s26fe/vbmeta.img}
+if [ -f "$VB" ] && [ "$(head -c4 "$VB")" = AVB0 ] && [ $(stat -c %s "$VB") -gt 4096 ]; then
+  echo "lz4: vbmeta ($VB)"; lz4 -q -B6 --content-size "$VB" $W/vbmeta.img.lz4; VBF=vbmeta.img.lz4
+else echo "no signed vbmeta at $VB - not included (users flash vbmeta.tar in BL)"; VBF=; fi
 
 T=$OUT/AP_UltimateROM_OneUI9_A50_v${V}_$K.tar
 rm -f $T $T.md5
-( cd $W && tar -H ustar -cf $T boot.img.lz4 dtb.img.lz4 system.img.lz4 vendor.img.lz4 product.img.lz4 up_param.bin )
+( cd $W && tar -H ustar -cf $T $VBF boot.img.lz4 dtb.img.lz4 system.img.lz4 vendor.img.lz4 product.img.lz4 up_param.bin )
 ( cd $OUT && B=$(basename $T) && md5sum -t $B >> $B && mv $B $B.md5 )
 rm -rf $W
 echo; echo "===== DONE ====="; ls -la $T.md5; md5sum $T.md5
