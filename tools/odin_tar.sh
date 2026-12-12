@@ -32,13 +32,11 @@ done
 echo "lz4: boot ($B)"; lz4 -q -B6 --content-size $Z/$B $W/boot.img.lz4
 echo "lz4: dtb"; lz4 -q -B6 --content-size $Z/dtb.img $W/dtb.img.lz4
 cp $Z/up_param.bin $W/
-# vbmeta: the A50 bootloader needs a SIGNED vbmeta with verification disabled (flags 3).
-# A generated unsigned one bootloops (tested 2026-12-12). Uses the community A50 vbmeta.img
-# (from vbmeta.tar, normally flashed in BL) if it is at ~/s26fe/vbmeta.img, else leaves vbmeta out.
-VB=${VBMETA:-$HOME/s26fe/vbmeta.img}
-if [ -f "$VB" ] && [ "$(head -c4 "$VB")" = AVB0 ] && [ $(stat -c %s "$VB") -gt 4096 ]; then
-  echo "lz4: vbmeta ($VB)"; lz4 -q -B6 --content-size "$VB" $W/vbmeta.img.lz4; VBF=vbmeta.img.lz4
-else echo "no signed vbmeta at $VB - not included (users flash vbmeta.tar in BL)"; VBF=; fi
+# NEVER put vbmeta in this tar. Changing vbmeta changes the verified-boot identity the keystore binds
+# /data's encryption keys to: an existing install then can't decrypt its data ("Failed to decrypt blob",
+# system_server loop) until the original vbmeta is restored (2026-12-12, Gordon's A50).
+# Users who only just unlocked flash the usual vbmeta.tar in BL themselves, BEFORE their first ROM boot.
+VBF=
 
 T=$OUT/AP_UltimateROM_OneUI9_A50_v${V}_$K.tar
 rm -f $T $T.md5

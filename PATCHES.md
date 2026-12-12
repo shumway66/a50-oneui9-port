@@ -189,6 +189,9 @@ S26 FE hardware values left in system floating_feature.xml, now set for the A50 
   dlopen failed and the Effects live thumbnails crashed (SIGSEGV LiveThumbnailPr). `camera/shim`: libcamshim.so
   forwards with AUDIO_SESSION_ALLOCATE; patchelf --add-needed libcamshim.so on the A50 lib. Tested working.
   (Swapping in the S26 FE pdk instead crashes in A50 libMultiFrameProcessing10.)
+- **Odin tar (tools/odin_tar.sh)**: never include vbmeta. A changed vbmeta changes the root of trust the
+  keystore binds /data keys to -> "Failed to decrypt blob" in SyntheticPasswordManager, system_server loop,
+  until the original vbmeta is back (or a data format). Fresh-unlock users: vbmeta.tar in BL before first boot.
 - **Reboot menu**: URUpdater 1.1 (Reboot tile + "Reboot menu" launcher entry), root needed.
 
 ## v2.6.1 (Dec 2026)
