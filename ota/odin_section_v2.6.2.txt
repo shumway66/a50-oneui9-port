@@ -2,22 +2,24 @@
 [B]Odin version (no recovery needed)[/B]
 One AP file per root choice — ROM, kernel and OrangeFox recovery in one flash:
 [LIST]
-[*][B]AP_..._ksu.tar.md5[/B] — KernelSU, root built in — MD5: e2ca94b435271f9c4a8c3b9c511e973a
-[*][B]AP_..._sukisu.tar.md5[/B] — SukiSU, root built in — MD5: 439082530a6f7fec6cefc796a19ca19d
-[*][B]AP_..._main.tar.md5[/B] — APatch (patch the boot image in the APatch app after first boot) — MD5: 1ae16ac32c6bb2a9d1705820a0e6c572
+[*][B]AP_..._ksu.tar.md5[/B] — KernelSU, root built in — MD5: cfb5d8cc72dccab4faabdce5a67b43ba
+[*][B]AP_..._sukisu.tar.md5[/B] — SukiSU, root built in — MD5: bfb51b09d4448bc9e6e0fc3ca9a347ce
+[*][B]AP_..._ksu_wipe.tar.md5[/B] — KernelSU + [B]formats data[/B] (clean install in one flash) — MD5: b6ce6aac71ccc9ff510bc9ec13aba0f7
+[*][B]AP_..._main.tar.md5[/B] — APatch (patch the boot image in the APatch app after first boot) — MD5: 86bd082541695d96f686f3f226bde6ce
 [/LIST]
 [B]How to flash[/B]
 [LIST=1]
 [*]Bootloader must be unlocked. [B]Just unlocked and still on stock?[/B] Flash vbmeta.tar in [B]BL[/B] first (once, before the ROM's first boot).
 [*]Odin / Brokkr / odin4: put the tar in [B]AP[/B], leave BL/CP/CSC empty, Start.
-[*][B]Clean install[/B] (coming from stock or another ROM): when it restarts, hold Power + Volume Up for OrangeFox > Wipe > [B]Format Data[/B] > yes > Reboot.
+[*][B]Clean install[/B] (coming from stock or another ROM): use the _ksu_wipe file, or after flashing hold Power + Volume Up for OrangeFox > Wipe > [B]Format Data[/B] > yes > Reboot.
+[*]If the flash tool times out at the very end ("Reset") and the phone shows "An error has occurred while updating", flash vbmeta.tar in BL once — that finishes the flash.
 [/LIST]
 [B]Important:[/B] never flash a different vbmeta on a phone that is already set up — Android ties your data's encryption to it, and the phone will bootloop until you format data.
-No installer options with Odin: all apps are kept, OpenCamera included, no Dynamic Island. Use the zip for the full AROMA choices.
+No installer options with Odin: all apps are kept (Google Contacts and OpenCamera included), no Dynamic Island. The root manager for your kernel (KernelSU / SukiSU / APatch) is installed on first boot. Use the zip for the full AROMA choices.
 
 === Telegram (add under the download link) ===
-📦 Odin version (ROM + kernel + OrangeFox in one AP file): _ksu, _sukisu or _main (APatch)
+📦 Odin version (ROM + kernel + OrangeFox in one AP file): _ksu, _sukisu, _main (APatch) or _ksu_wipe (clean install, formats data)
 • Just unlocked? vbmeta.tar in BL first, once
 • Tar in AP → Start
-• Clean install: OrangeFox → Format Data after flashing
+• Clean install: _ksu_wipe, or OrangeFox → Format Data after flashing
 ⚠️ Never change vbmeta on a phone that's set up — it locks your data (bootloop until format)
