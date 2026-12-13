@@ -163,6 +163,12 @@ S26 FE hardware values left in system floating_feature.xml, now set for the A50 
 - Default animation scale 0.75 on first boot (ur_firstboot.sh).
 - v2.2: CSC DefLanguage automatic -> en_US. 'automatic' re-applied the SIM-country language on every boot (Persian user on XXV CSC + Irancell SIM was reset to English each reboot).
 
+## TODO next release
+- **New boot logo by rammaster** ("Ultimate ROM - Performance Reloaded"): replace ~/s26fe/zipdir/up_param.bin with
+  up_param_custom.bin from Ultimate_ROM_Performance_Reloaded_TWRP.zip (2693120 bytes, md5 of zip image tar: see
+  the zip; up_param partition is 8 MB). Ask rammaster OK + credit him. Also replaces the unlocked warning screens.
+  Standalone flashable (plain update-binary, any recovery): Ultimate_ROM_Performance_Reloaded_logo.zip.
+
 ## Next release (after 2.6.1)
 - **APN / Network operators / Preferred SIMs greyed out** (`telephony-common.jar`,
   GsmCdmaPhone.isUiccApplicationsEnabled): the A50 radio HAL never answers
