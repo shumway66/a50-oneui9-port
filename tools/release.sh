@@ -32,7 +32,7 @@ j = {"version": v, "versionCode": int(c), "date": datetime.date.today().isoforma
      "changelog": " ".join(l.strip() for l in open(log) if l.strip())}
 try:
     old = json.load(open("ota/update.json"))
-    for k in ("kernels", "recoveries", "managers"):   # keep kernel and recovery entries
+    for k in ("kernels", "recoveries", "managers", "odin", "odin_vbmeta"):   # keep kernel and recovery entries
         if k in old: j[k] = old[k]
 except Exception: pass
 json.dump(j, open("ota/update.json", "w"), indent=2); open("ota/update.json", "a").write("\n")
