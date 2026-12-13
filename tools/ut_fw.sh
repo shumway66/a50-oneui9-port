@@ -12,10 +12,12 @@ tar -xf "$AP" -C "$T" vendor.img.lz4
 lz4 -dq "$T/vendor.img.lz4" "$T/vendor.simg"; rm "$T/vendor.img.lz4"
 simg2img "$T/vendor.simg" "$T/vendor.img" 2>/dev/null || mv "$T/vendor.simg" "$T/vendor.img"
 for f in calliope_sram.bin calliope_dram.bin calliope_iva.bin Tfa9872.cnt; do
-  p=
-  for d in /firmware /etc/firmware; do debugfs -R "stat $d/$f" "$T/vendor.img" >/dev/null 2>&1 && p=$d/$f && break; done
-  [ -n "$p" ] || { echo "NOT FOUND: $f"; continue; }
-  debugfs -R "dump $p $OUT/$f" "$T/vendor.img" >/dev/null 2>&1
-  echo "OK $f  $(stat -c %s "$OUT/$f") bytes  ($p)"
+  rm -f "$OUT/$f"
+  for d in /firmware /etc/firmware; do
+    debugfs -R "dump $d/$f $OUT/$f" "$T/vendor.img" >/dev/null 2>&1
+    [ -s "$OUT/$f" ] && { echo "OK $f  $(stat -c %s "$OUT/$f") bytes  (vendor$d)"; break; }
+    rm -f "$OUT/$f"
+  done
+  [ -s "$OUT/$f" ] || echo "NOT FOUND: $f"
 done
 ls "$OUT"
