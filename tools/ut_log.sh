@@ -20,12 +20,12 @@ WantedBy=multi-user.target
 EOF
   S=/data/system-data/etc/systemd/system
   adb shell "mkdir -p $S/multi-user.target.wants"
-  adb push -q /tmp/$SVC $S/$SVC
+  adb push /tmp/$SVC $S/$SVC
   adb shell "chmod 644 $S/$SVC; ln -sf ../$SVC $S/multi-user.target.wants/$SVC; ls -l $S/multi-user.target.wants/$SVC"
   echo "OK - now reboot to Ubuntu Touch, wait 2 minutes, reboot to recovery, run: bash tools/ut_log.sh get" ;;
 get)
   adb shell "mount /data 2>/dev/null; true"
-  rm -rf ~/ut_live; adb pull -q /data/live ~/ut_live || { echo "no /data/live - did UT boot after 'on'?"; exit 1; }
+  rm -rf ~/ut_live; adb pull /data/live ~/ut_live || { echo "no /data/live - did UT boot after 'on'?"; exit 1; }
   ls -la ~/ut_live
   echo "=== journal: apparmor / app launch / lomiri errors ==="
   grep -iE 'apparmor|denied|click|app-launch|ubuntu-app|lomiri.*(error|fail|crit)|segfault|core dump' ~/ut_live/journal.txt | grep -v 'audit: backlog' | cut -c1-220 | tail -40
