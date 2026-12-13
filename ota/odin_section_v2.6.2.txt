@@ -9,17 +9,17 @@ One AP file per root choice — ROM, kernel and OrangeFox recovery in one flash:
 [/LIST]
 [B]How to flash[/B]
 [LIST=1]
-[*]Bootloader must be unlocked. [B]Just unlocked and still on stock?[/B] Flash vbmeta.tar in [B]BL[/B] first (once, before the ROM's first boot).
+[*]Bootloader must be unlocked. [B]Just unlocked and still on stock?[/B] Flash [B]vbmeta_A50_disabled.tar[/B] in [B]BL[/B] together with the ROM in AP (once, before the ROM's first boot). MD5: 412aa0b419e1cf1cbda8b593ce77a3eb
 [*]Odin / Brokkr / odin4: put the tar in [B]AP[/B], leave BL/CP/CSC empty, Start.
 [*][B]Clean install[/B] (coming from stock or another ROM): use the _ksu_wipe file, or after flashing hold Power + Volume Up for OrangeFox > Wipe > [B]Format Data[/B] > yes > Reboot.
-[*]If the flash tool times out at the very end ("Reset") and the phone shows "An error has occurred while updating", flash vbmeta.tar in BL once — that finishes the flash.
+[*]If the flash tool times out at the very end ("Reset") and the phone shows "An error has occurred while updating", flash vbmeta_A50_disabled.tar in BL once — that finishes the flash.
 [/LIST]
 [B]Important:[/B] never flash a different vbmeta on a phone that is already set up — Android ties your data's encryption to it, and the phone will bootloop until you format data.
 No installer options with Odin: all apps are kept (Google Contacts and OpenCamera included), no Dynamic Island. The root manager for your kernel (KernelSU / SukiSU / APatch) is installed on first boot. Use the zip for the full AROMA choices.
 
 === Telegram (add under the download link) ===
 📦 Odin version (ROM + kernel + OrangeFox in one AP file): _ksu, _sukisu, _main (APatch) or _ksu_wipe (clean install, formats data)
-• Just unlocked? vbmeta.tar in BL first, once
+• Just unlocked? vbmeta_A50_disabled.tar in BL (with the ROM in AP), once
 • Tar in AP → Start
 • Clean install: _ksu_wipe, or OrangeFox → Format Data after flashing
 ⚠️ Never change vbmeta on a phone that's set up — it locks your data (bootloop until format)
