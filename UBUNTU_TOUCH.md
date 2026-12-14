@@ -18,8 +18,16 @@ nespaces deviceinfo (/etc/deviceinfo/devices/halium.yaml) only names SM-A505FN, 
 generic desktop settings (GridUnit 8, landscape) -> tiny UI, edge swipes nearly impossible.
 tools/ut_deviceinfo.sh writes the A50 entry: all A505 models + halium_arm64, phone, GridUnit 21, portrait.
 
+## Mic (needed in our release)
+nespaces only wired the speaker. Main mic = stock "dev-main-mic" + route-uaif0-to-nsrc0, capture on
+hw:0,9 (WDMA1); gains IN3 Boost 65%, STO1 ADC Boost 0%, STO1 ADC Capture 80% (peak ~1/3 FS talking).
+tools/ut_mic_install.sh installs /userdata/ut-mic-route.sh + ut-mic-route.service and phablet user
+service ut-mic-source (PulseAudio source.mic, default). Verified: video recording has sound.
+Note: repeated arecord tests can wedge WDMA1 (read I/O error) until reboot.
+
 ## Debug tools
 tools/ut_log.sh on|get (live journal/dmesg to /data/live), tools/ut_log.sh ssh (key-only root sshd).
 
 ## Next (Phase 2)
-Calls/SMS/data with a working SIM, camera/video, offline charging.
+Done: camera photo + video (with mic), offline charging, sound, Bluetooth, rotation.
+Left: calls (in/out, in-call audio), SMS, mobile data - needs the working SIM from the S23.
