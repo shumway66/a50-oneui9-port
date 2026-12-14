@@ -72,7 +72,11 @@ tx, st = pcm_start("hw:0,10", True); print("Voice Call TX hw:0,10:", st)
 # incall-handset/-speaker also route the CP downlink UAIF4 -> NSRC2 -> WDMA3 (hw:0,11): keep that DMA running too
 extra = os.environ.get("UT_EXTRA_CAP", "hw:0,11")
 dl = None
-if extra:
+rec = int(os.environ.get("UT_REC", "0") or 0)        # >0: record the CP downlink for N s to /tmp/dl.wav instead
+if extra and rec:
+    recp = subprocess.Popen(["arecord", "-q", "-D", extra, "-f", "S16_LE", "-r", "48000", "-c", "2", "-d", str(rec), "/tmp/dl.wav"])
+    print("recording downlink %s for %d s -> /tmp/dl.wav" % (extra, rec))
+elif extra:
     dl, st = pcm_start(extra, True); print("downlink capture %s:" % extra, st)
 
 # modem, as the audio HAL user
