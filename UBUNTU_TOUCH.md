@@ -26,7 +26,13 @@ service ut-mic-source (PulseAudio source.mic, default). Verified: video recordin
 Note: repeated arecord tests can wedge WDMA1 (read I/O error) until reboot.
 
 ## Calls (in progress, 2026-12-13)
-Status (2026-12-14, later): CALLS CLEAR + AUTOMATIC. Real crackle cause: the ABOX voice parameter files
+Status (2026-12-14, end of day): calls automatic, both ways audible, but the earpiece downlink CRACKLES ON
+MOST CALLS (some calls clear, both directions, no pattern found). Ruled out: missing voice params (now built
+in, load OK), RX buffer handling (silence/plain/none/zeros), pulse sink+source paused, start timing/delay,
+SetAudioMode/clock sync, wb/nb, vol 4-6, proximity/screen off, codec mono clock, ABOX ASRC (all on),
+incoming vs outgoing. Next: capture modem->ABOX unsol notifications at call connect (RegisterUnsolicited-
+Handler / onUnsolSoundNoti in the HAL) and compare clear vs crackly calls; or run the vendor audio HAL.
+Earlier claim: CALLS CLEAR + AUTOMATIC. Real crackle cause: the ABOX voice parameter files
 (AP_AUDIO_SLSI.bin, APBargeIn_AUDIO_SLSI.bin, APBiBF_AUDIO_SLSI.bin, tfadsp.bin) are request_firmware'd at
 ABOX probe, before /vendor exists on UT -> 'request failed', VSS ran unconfigured. Now built into the kernel
 (ultimate-touch c8000a5b8, build_ultimate.sh + tools/ut_fw.sh). Call audio: callaudio/ut-callaudiod (oFono
@@ -65,6 +71,12 @@ so Samsung's own code sets up calls.
 - SMS: works both ways. Sending to a 10-digit number (2509755110) is accepted by the network but TELUS
   replies "incorrect/incomplete number"; +1XXXXXXXXXX works. TODO: normalise numbers (default country +1).
 - Old chatr/Rogers SIM in slot 2 (ril_1) is 'denied' - ignore. Phone clock is 1 h behind - TODO time zone.
+
+## Release
+ut-release/build.py <nespaces alpha zip> <our boot.img> <ver> -> ultimate-touch-a50-<ver>.zip (v0.1-test1 built
+2026-12-14, md5 939fbbbde225ed4faa71beffdb1ac320; clean install verified: services up after first boot).
+PRIVATE until nespaces agree (their installer/firstboot/overlay have no license). Missing: TELUS/carrier APN,
++1 number normalisation, speakerphone (voicecall card on hw:0,1 rebooted the phone - do not).
 
 ## Debug tools
 tools/ut_log.sh on|get (live journal/dmesg to /data/live), tools/ut_log.sh ssh (key-only root sshd).
