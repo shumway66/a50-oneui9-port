@@ -1,0 +1,10 @@
+[Unit]
+Description=Ultimate Touch A50: main mic route
+After=sound.target local-fs.target halium-audio-route.service
+Before=lomiri.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /userdata/ut-mic-route.sh
+[Install]
+WantedBy=multi-user.target

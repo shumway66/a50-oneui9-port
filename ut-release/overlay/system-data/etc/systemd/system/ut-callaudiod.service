@@ -1,0 +1,10 @@
+[Unit]
+Description=Ultimate Touch A50: CP call audio on/off with oFono calls
+After=ofono.service lxc-android-config.service
+Wants=ofono.service
+[Service]
+ExecStart=/usr/bin/python3 /userdata/ut-callaudio/ut-callaudiod.py
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

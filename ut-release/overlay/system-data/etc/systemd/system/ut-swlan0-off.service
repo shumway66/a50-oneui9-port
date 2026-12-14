@@ -1,0 +1,10 @@
+[Unit]
+Description=Ultimate Touch A50: NetworkManager must not use swlan0
+After=NetworkManager.service
+Wants=NetworkManager.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'for i in $(seq 1 60); do ip link show swlan0 >/dev/null 2>&1 && break; sleep 1; done; nmcli device disconnect swlan0 2>/dev/null; nmcli device set swlan0 managed no; nmcli device set wlan0 autoconnect yes; nmcli device connect wlan0 || true'
+[Install]
+WantedBy=multi-user.target

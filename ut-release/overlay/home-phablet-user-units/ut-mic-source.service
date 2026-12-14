@@ -1,0 +1,10 @@
+[Unit]
+Description=Ultimate Touch A50: ALSA main mic source for PulseAudio
+After=pulseaudio.service halium-alsa-sink.service
+Requires=pulseaudio.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c "pactl list short sources | grep -q source.mic || pactl load-module module-alsa-source device=hw:0,9 source_name=source.mic rate=48000 channels=2 format=s16le tsched=0 fragments=32 fragment_size=2048; pactl set-default-source source.mic"
+[Install]
+WantedBy=default.target

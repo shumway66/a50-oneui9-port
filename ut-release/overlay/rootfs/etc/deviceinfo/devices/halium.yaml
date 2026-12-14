@@ -1,0 +1,25 @@
+a50:
+  Names:
+    - a50
+    - halium_arm64
+    - SM-A505FN
+    - SM-A505F
+    - SM-A505G
+    - SM-A505GN
+    - SM-A505GT
+    - SM-A505FM
+    - SM-A505YN
+    - SM-A505W
+    - SM-A505U
+    - SM-A505U1
+  PrettyName: Samsung Galaxy A50
+  DeviceType: phone
+  GridUnit: 21
+  WebkitDpr: 2.5
+  SupportedOrientations:
+    - Portrait
+    - InvertedPortrait
+    - Landscape
+    - InvertedLandscape
+  PrimaryOrientation: Portrait
+  OfonoPlugin: binder
