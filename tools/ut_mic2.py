@@ -1,6 +1,8 @@
 # Ultimate Touch: main mic on UAIF0 -> NSRC0 -> WDMA1 (hw:0,9), with gain turned up.
-#   ssh root@<ip> python3 - < tools/ut_mic2.py     (talk normally for 4 s, then it plays it back)
-import re, subprocess, struct
+#   ssh root@<ip> python3 - [in3_boost% sto1_boost% sto1_adc%] < tools/ut_mic2.py   (talk 4 s, it plays it back)
+#   defaults 50 0 70
+import re, subprocess, struct, sys
+A = (sys.argv[1:] + ["50", "0", "70"][len(sys.argv[1:]):])[:3]
 
 X = open("/vendor/etc/mixer_paths.xml").read()
 
@@ -28,7 +30,8 @@ gain = [n for n in names if re.search(r"(IN3 Boost|BST3|STO1 ADC.*(Capture|Boost
         and "Switch" not in n]
 print("gain controls:", gain)
 for n in gain:
-    print("  %-40s %s" % (n, "set 80%" if cset(n, "80%") else "failed"))
+    v = A[0] if n.startswith("IN3") else A[1] if "Boost" in n else A[2]
+    print("  %-40s %s%% %s" % (n, v, "ok" if cset(n, v + "%") else "failed"))
 
 subprocess.run(["arecord", "-q", "-D", "hw:0,9", "-f", "S16_LE", "-r", "48000", "-c", "2", "-d", "4", "/tmp/mic.wav"])
 d = open("/tmp/mic.wav", "rb").read()[44:]
