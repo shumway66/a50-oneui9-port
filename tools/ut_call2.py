@@ -3,7 +3,7 @@
 #     "exec -a /vendor/bin/hw/android.hardware.audio.service python3 - [speaker|handset] [wb|nb] [secs] [modem volume, default 4] [clock]"' < tools/ut_call2.py
 # rild only accepts its whitelisted audio HAL (uid 1041 + that cmdline, seen from Android's pid namespace).
 # Steps (from libaudioproxy proxy_start_voice_call + libaudio-ril):
-#  1. mixer: voice_call_<band>, incall_<band>-<dev>, incall_<band>-<dev>-mic
+#  1. mixer: incall_<band>-<dev>(-mic) from mixer_paths.xml + gain-incall_<band>-<dev>(-mic) from mixer_gains.xml
 #  2. open+start "Voice Call RX" playback hw:0,4 and "Voice Call TX" capture hw:0,10
 #     (2ch 48 kHz S16, period 480 x4) and keep them running
 #  3. modem: SetCallClockSync(start), SetCallAudioPath, SetCallVolume, SetMute(off)
@@ -14,7 +14,7 @@ band = sys.argv[2] if len(sys.argv) > 2 else "wb"
 secs = int(sys.argv[3]) if len(sys.argv) > 3 else 60
 vol = int(sys.argv[4]) if len(sys.argv) > 4 else 4
 clock = len(sys.argv) > 5 and sys.argv[5] == "clock"   # Samsung's HAL never calls SetCallClockSync
-X = open("/vendor/etc/mixer_paths.xml").read()
+X = open("/vendor/etc/mixer_paths.xml").read() + open("/vendor/etc/mixer_gains.xml").read()   # gains: gain-incall_*
 
 
 def path(name):
@@ -27,7 +27,8 @@ def path(name):
     return out + re.findall(r'<ctl name="([^"]+)" (?:id="\d+" )?value="([^"]*)"', m.group(1))
 
 
-for p in ("voice_call_%s" % band, "incall_%s-%s" % (band, dev), "incall_%s-%s-mic" % (band, dev)):
+for p in ("incall_%s-%s" % (band, dev), "incall_%s-%s-mic" % (band, dev),
+          "gain-incall_%s-%s" % (band, dev), "gain-incall_%s-%s-mic" % (band, dev)):
     c = path(p)
     bad = [n for n, v in (c or []) if subprocess.run(["amixer", "-c0", "-q", "cset", "name=" + n, v], capture_output=True).returncode]
     print("mixer %-26s %s" % (p, "missing" if c is None else "%d ctls, failed: %s" % (len(c), bad or "none")))
