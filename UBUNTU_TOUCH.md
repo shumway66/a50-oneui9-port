@@ -25,6 +25,25 @@ tools/ut_mic_install.sh installs /userdata/ut-mic-route.sh + ut-mic-route.servic
 service ut-mic-source (PulseAudio source.mic, default). Verified: video recording has sound.
 Note: repeated arecord tests can wedge WDMA1 (read I/O error) until reboot.
 
+## Calls (in progress, 2026-12-13)
+Status: calls connect; uplink audio works; downlink audible in earpiece but crackly/unintelligible.
+How Samsung does it (reversed from vendor libs):
+- audio.primary.exynos9610.so (32-bit) -> libaudioproxy.so proxy_start_voice_call: opens+starts
+  "Voice Call RX" playback hw:0,4 and "Voice Call TX" capture hw:0,10 (2ch 48k S16, period 480 x4,
+  start 480, stop_threshold max), never reads/writes them. ABOX firmware moves the audio.
+- modem via libaudio-ril.so -> libsecril-client: SetAudioMode, SetCallAudioPath, SetCallVolume,
+  SetRealCallStatus, SetWbamr ... the HAL never calls SetCallClockSync.
+- rild @VND_Multiclient (abstract socket) only accepts libsec-ril allowedProcess table:
+  uid 1041 + /proc/<pid>/cmdline starting /vendor/bin/hw/android.hardware.audio.service, looked up
+  in Android's pid namespace -> run client via nsenter -t <rild pid> -p + exec -a (tools/ut_call2.sh).
+- mixer: incall_<wb|nb>-<dev> + -mic. RDMA4 (voice RX) -> SPUS OUT4 -> SIFS0 -> UAIF0 (codec/earpiece);
+  speaker = UAIF2 <- SIFS1 <- SPUS OUT7.
+Tools: tools/ut_call2.sh <ip> [speaker|handset] [wb|nb] [secs] [vol] [clock], ut_mix.sh, ut_syms.py.
+Tried for crackle (no change): volume 4-6, wb/nb, exact PCM config, pulse sink suspended, no clock sync.
+Next idea: the stock audio HAL service is not running ("ignored duplicate definition of service
+'vendor.audio-hal'" - Halium overrides it). Start the real HAL and drive it (setMode IN_CALL + routing)
+so Samsung's own code sets up calls.
+
 ## Debug tools
 tools/ut_log.sh on|get (live journal/dmesg to /data/live), tools/ut_log.sh ssh (key-only root sshd).
 
