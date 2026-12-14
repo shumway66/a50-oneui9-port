@@ -62,6 +62,10 @@ rx = pcm_start("hw:0,4", False)
 tx = pcm_start("hw:0,10", True)
 log("dev=%s band=%s slot=%d rx=%s tx=%s" % (dev, band, slot, bool(rx), bool(tx)))
 
+try:    # read the relay library while still root; loaded from a memfd later (/userdata is noexec)
+    UNSOL_SO = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "libutunsol.so"), "rb").read()
+except OSError as e:
+    UNSOL_SO = None; log("relay library:", e)
 os.setgroups([1005, 1001, 3003]); os.setgid(1005); os.setuid(1041)
 lib = (glob.glob("/usr/lib/aarch64-linux-gnu/libhybris-common.so*") + glob.glob("/usr/lib/libhybris-common.so*"))[0]
 hy = ctypes.CDLL(lib)
@@ -97,7 +101,7 @@ rfd = None
 try:
     # /userdata is mounted noexec, so dlopen() of the file fails: load it from a memfd instead
     mfd = os.memfd_create("libutunsol")
-    os.write(mfd, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "libutunsol.so"), "rb").read())
+    os.write(mfd, UNSOL_SO)
     un = ctypes.CDLL("/proc/self/fd/%d" % mfd)
     rfd, wfd = os.pipe()
     ctypes.c_int.in_dll(un, "ut_unsol_fd").value = wfd
