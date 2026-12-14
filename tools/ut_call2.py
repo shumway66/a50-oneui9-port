@@ -97,6 +97,10 @@ P, I = ctypes.c_void_p, ctypes.c_int
 F = lambda n, r, *a: ctypes.CFUNCTYPE(r, *a)(hy.android_dlsym(h, n.encode()))
 cli = F("OpenClient_RILD", P)()
 print("modem connect", F("Connect_RILD", I, P)(cli), "connected", F("isConnected_RILD", I, P)(cli))
+am = os.environ.get("UT_AUDIOMODE", "2,0")   # HAL: voice_set_audio_mode -> SecRilSetAudioMode(Android mode, flag); 2 = IN_CALL
+if am:
+    m, f = (int(x) for x in am.split(","))
+    print("audio mode %d,%d:" % (m, f), F("SetAudioMode", I, P, I, I)(cli, m, f))
 if clock:
     print("clock sync", F("SetCallClockSync", I, P, I)(cli, 1))
 print("path", F("SetCallAudioPath", I, P, I, I)(cli, {"handset": 0, "speaker": 2}[dev], 0),
