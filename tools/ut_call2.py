@@ -77,7 +77,16 @@ if loop:
     subprocess.Popen(["timeout", str(secs + 8), "sh", "-c", "sleep 3; arecord -D hw:0,10 %s | aplay -D hw:0,4 %s" % (A, A)])
     rx = tx = None; print("software loop hw:0,10 -> hw:0,4 running")
 else:
-    rx, st = pcm_start("hw:0,4", False); print("Voice Call RX hw:0,4:", st)
+    rxmode = os.environ.get("UT_RX", "silence")   # silence | none | zeros (aplay writes real zero samples)
+    if rxmode == "none":
+        rx = None; print("Voice Call RX hw:0,4: not opened")
+    elif rxmode == "zeros":
+        rx = None
+        subprocess.Popen(["timeout", str(secs + 8), "aplay", "-q", "-D", "hw:0,4", "-f", "S16_LE", "-r", "48000", "-c", "2",
+                          "--period-size=480", "--buffer-size=1920", "-t", "raw", "/dev/zero"])
+        print("Voice Call RX hw:0,4: fed with zeros by aplay")
+    else:
+        rx, st = pcm_start("hw:0,4", False); print("Voice Call RX hw:0,4:", st)
     tx, st = pcm_start("hw:0,10", True); print("Voice Call TX hw:0,10:", st)
 # incall-handset/-speaker also route the CP downlink UAIF4 -> NSRC2 -> WDMA3 (hw:0,11): keep that DMA running too
 extra = os.environ.get("UT_EXTRA_CAP", "")   # the HAL does not open hw:0,11 (WDMA3/UAIF4); opening it reconfigures UAIF4
