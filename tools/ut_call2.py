@@ -69,6 +69,11 @@ def pcm_start(name, capture):
 
 rx, st = pcm_start("hw:0,4", False); print("Voice Call RX hw:0,4:", st)
 tx, st = pcm_start("hw:0,10", True); print("Voice Call TX hw:0,10:", st)
+# incall-handset/-speaker also route the CP downlink UAIF4 -> NSRC2 -> WDMA3 (hw:0,11): keep that DMA running too
+extra = os.environ.get("UT_EXTRA_CAP", "hw:0,11")
+dl = None
+if extra:
+    dl, st = pcm_start(extra, True); print("downlink capture %s:" % extra, st)
 
 # modem, as the audio HAL user
 os.setgroups([1005, 1001, 3003]); os.setgid(1005); os.setuid(1041)
@@ -91,6 +96,6 @@ print("call audio should be on now - talk for %d s" % secs)
 time.sleep(secs)
 clock and F("SetCallClockSync", I, P, I)(cli, 0)
 F("Disconnect_RILD", I, P)(cli); F("CloseClient_RILD", I, P)(cli)
-for p in (rx, tx):
+for p in (rx, tx, dl):
     p and asound.snd_pcm_close(p)
 print("stopped")
