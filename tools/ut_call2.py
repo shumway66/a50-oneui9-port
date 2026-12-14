@@ -42,13 +42,23 @@ def pcm_start(name, capture):
     r = asound.snd_pcm_open(ctypes.byref(pcm), name.encode(), 1 if capture else 0, 0)
     if r < 0:
         return None, "open %d" % r
-    r = asound.snd_pcm_set_params(pcm, 2, 3, 2, 48000, 0, 40000)      # S16_LE, RW_INTERLEAVED, 2ch, 48k, 40 ms
-    if r < 0:
-        return None, "params %d" % r
+    # exactly the HAL's pcm_config: 2ch 48 kHz S16_LE, period 480 frames x 4
+    hw = VP(); asound.snd_pcm_hw_params_malloc(ctypes.byref(hw)); asound.snd_pcm_hw_params_any(pcm, hw)
+    U = ctypes.c_uint; UL = ctypes.c_ulong
+    steps = [("access", asound.snd_pcm_hw_params_set_access(pcm, hw, 3)),
+             ("format", asound.snd_pcm_hw_params_set_format(pcm, hw, 2)),
+             ("channels", asound.snd_pcm_hw_params_set_channels(pcm, hw, 2)),
+             ("rate", asound.snd_pcm_hw_params_set_rate(pcm, hw, 48000, 0)),
+             ("period", asound.snd_pcm_hw_params_set_period_size(pcm, hw, UL(480), 0)),
+             ("periods", asound.snd_pcm_hw_params_set_periods(pcm, hw, 4, 0)),
+             ("apply", asound.snd_pcm_hw_params(pcm, hw))]
+    bad = [n for n, r in steps if r < 0]
+    if bad:
+        return None, "hw params failed: %s" % bad
     sw = VP(); asound.snd_pcm_sw_params_malloc(ctypes.byref(sw)); asound.snd_pcm_sw_params_current(pcm, sw)
     bnd = ctypes.c_ulong(); asound.snd_pcm_sw_params_get_boundary(sw, ctypes.byref(bnd))
     asound.snd_pcm_sw_params_set_stop_threshold(pcm, sw, bnd)
-    asound.snd_pcm_sw_params_set_start_threshold(pcm, sw, ctypes.c_ulong(1))
+    asound.snd_pcm_sw_params_set_start_threshold(pcm, sw, ctypes.c_ulong(480))
     asound.snd_pcm_sw_params(pcm, sw)
     asound.snd_pcm_prepare(pcm)
     r = asound.snd_pcm_start(pcm)
