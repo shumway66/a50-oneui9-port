@@ -34,22 +34,30 @@ def start(modem):
     cmd = ["nsenter", "-t", rild[-1], "-p", "--", "bash", "-c",
            'exec -a %s python3 %s handset wb %d' % (HAL, HELPER, slot)]
     log("call audio ON (slot %d)" % slot)
-    return subprocess.Popen(cmd)
+    # own process group: nsenter forks, so the helper is a grandchild - signal the whole group
+    return subprocess.Popen(cmd, start_new_session=True)
 
 
 def stop(p):
     log("call audio OFF")
-    p.send_signal(signal.SIGTERM)
     try:
+        os.killpg(p.pid, signal.SIGTERM)
         p.wait(5)
-    except subprocess.TimeoutExpired:
-        p.kill()
+    except (subprocess.TimeoutExpired, ProcessLookupError):
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    time.sleep(0.3)
     # back to media routing: speaker (nespaces) + mic (ut-mic-route)
     for s in ("/userdata/halium-audio-route.sh", "/userdata/ut-mic-route.sh"):
         if os.path.exists(s):
             subprocess.run(["sh", s], capture_output=True)
 
 
+# leftovers from a previous daemon run would hold the voice PCMs
+subprocess.run(["pkill", "-f", "ut-callaudio.py handset"], capture_output=True)
+subprocess.run(["pkill", "-f", "ut-callaudio.py speaker"], capture_output=True)
 proc = None
 while True:
     c = calls()
