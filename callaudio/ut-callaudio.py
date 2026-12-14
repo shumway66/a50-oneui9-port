@@ -95,7 +95,10 @@ signal.signal(signal.SIGTERM, stop); signal.signal(signal.SIGINT, stop)
 import select, time
 rfd = None
 try:
-    un = ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)), "libutunsol.so"))
+    # /userdata is mounted noexec, so dlopen() of the file fails: load it from a memfd instead
+    mfd = os.memfd_create("libutunsol")
+    os.write(mfd, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "libutunsol.so"), "rb").read())
+    un = ctypes.CDLL("/proc/self/fd/%d" % mfd)
     rfd, wfd = os.pipe()
     ctypes.c_int.in_dll(un, "ut_unsol_fd").value = wfd
     cbp = ctypes.cast(un.ut_unsol_cb, VP)
