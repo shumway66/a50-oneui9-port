@@ -26,7 +26,13 @@ service ut-mic-source (PulseAudio source.mic, default). Verified: video recordin
 Note: repeated arecord tests can wedge WDMA1 (read I/O error) until reboot.
 
 ## Calls (in progress, 2026-12-13)
-Status: calls connect; uplink audio works; downlink audible in earpiece but crackly/unintelligible.
+Status (2026-12-14): CALL AUDIO WORKS both ways, clear, in the earpiece (handset wb, vol 4) via tools/ut_call2.sh.
+Crackle cause: the idle Voice RX playback (hw:0,4, started but never written) replayed stale buffer data;
+fix = sw_params silence_threshold 0 + silence_size = boundary (ALSA zero-fills it). Also applied:
+mixer_gains.xml gain-incall_* and SetAudioMode(2 = IN_CALL). hw:0,10 = TX (mic -> CP via SIFM1),
+CP downlink = UAIF4 -> NSRC2 -> SIFM2 -> WDMA3 (hw:0,11, not opened by the HAL).
+TODO: run it automatically on call start/end (oFono VoiceCallManager), speaker/headset, ringtone route.
+Old status: calls connect; uplink audio works; downlink audible in earpiece but crackly/unintelligible.
 How Samsung does it (reversed from vendor libs):
 - audio.primary.exynos9610.so (32-bit) -> libaudioproxy.so proxy_start_voice_call: opens+starts
   "Voice Call RX" playback hw:0,4 and "Voice Call TX" capture hw:0,10 (2ch 48k S16, period 480 x4,
