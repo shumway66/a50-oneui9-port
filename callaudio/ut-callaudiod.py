@@ -6,7 +6,7 @@ import dbus
 
 HAL = "/vendor/bin/hw/android.hardware.audio.service"
 HELPER = "/userdata/ut-callaudio/ut-callaudio.py"
-ON = {"dialing", "alerting", "active", "held"}
+ON = {"active", "held"}   # not dialing/alerting: set up only once the call is connected (as in the clear manual test)
 log = lambda *a: print("ut-callaudiod:", *a, flush=True)
 bus = dbus.SystemBus()
 
