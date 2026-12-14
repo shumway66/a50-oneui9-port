@@ -30,7 +30,7 @@ Status (2026-12-14, end of day): calls automatic, both ways audible, but the ear
 MOST CALLS (some calls clear, both directions, no pattern found). Ruled out: missing voice params (now built
 in, load OK), RX buffer handling (silence/plain/none/zeros), pulse sink+source paused, start timing/delay,
 SetAudioMode/clock sync, wb/nb, vol 4-6, proximity/screen off, codec mono clock, ABOX ASRC (all on),
-incoming vs outgoing. 2026-12-14 12:2x: call to a different phone (sister) was garbled BOTH ways
+incoming vs outgoing. 2026-12-14 12:2x: call to a different phone (sister, Bell) was garbled BOTH ways
 (uplink too, first time) -> suspect the ABOX VSS <-> modem (UAIF4/CP) link timing/clock, not the earpiece. Next: capture modem->ABOX unsol notifications at call connect (RegisterUnsolicited-
 Handler / onUnsolSoundNoti in the HAL) and compare clear vs crackly calls; or run the vendor audio HAL.
 Earlier claim: CALLS CLEAR + AUTOMATIC. Real crackle cause: the ABOX voice parameter files
