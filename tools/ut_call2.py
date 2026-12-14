@@ -30,13 +30,32 @@ for p in ("voice_call_%s" % band, "incall_%s-%s" % (band, dev), "incall_%s-%s-mi
     bad = [n for n, v in (c or []) if subprocess.run(["amixer", "-c0", "-q", "cset", "name=" + n, v], capture_output=True).returncode]
     print("mixer %-26s %s" % (p, "missing" if c is None else "%d ctls, failed: %s" % (len(c), bad or "none")))
 
-# voice RX / TX streams (started as root, before dropping to the HAL uid)
-A = ["-f", "S16_LE", "-r", "48000", "-c", "2", "--period-size=480", "--buffer-size=1920", "-q"]
-rx = subprocess.Popen(["aplay", "-D", "hw:0,4", "-t", "raw"] + A + ["/dev/zero"], stderr=subprocess.PIPE)
-tx = subprocess.Popen(["arecord", "-D", "hw:0,10", "-t", "raw"] + A + ["/dev/null"], stderr=subprocess.PIPE)
-time.sleep(1)
-for n, p in (("RX hw:0,4", rx), ("TX hw:0,10", tx)):
-    print(n, "running" if p.poll() is None else "FAILED: " + p.stderr.read().decode()[:120])
+# voice RX / TX streams: opened and started but never written/read, exactly like the HAL
+# (stop_threshold = boundary so ALSA does not stop them on under/overrun). Opened as root.
+asound = ctypes.CDLL("libasound.so.2")
+VP = ctypes.c_void_p
+
+
+def pcm_start(name, capture):
+    pcm = VP()
+    r = asound.snd_pcm_open(ctypes.byref(pcm), name.encode(), 1 if capture else 0, 0)
+    if r < 0:
+        return None, "open %d" % r
+    r = asound.snd_pcm_set_params(pcm, 2, 3, 2, 48000, 0, 40000)      # S16_LE, RW_INTERLEAVED, 2ch, 48k, 40 ms
+    if r < 0:
+        return None, "params %d" % r
+    sw = VP(); asound.snd_pcm_sw_params_malloc(ctypes.byref(sw)); asound.snd_pcm_sw_params_current(pcm, sw)
+    bnd = ctypes.c_ulong(); asound.snd_pcm_sw_params_get_boundary(sw, ctypes.byref(bnd))
+    asound.snd_pcm_sw_params_set_stop_threshold(pcm, sw, bnd)
+    asound.snd_pcm_sw_params_set_start_threshold(pcm, sw, ctypes.c_ulong(1))
+    asound.snd_pcm_sw_params(pcm, sw)
+    asound.snd_pcm_prepare(pcm)
+    r = asound.snd_pcm_start(pcm)
+    return pcm, "started" if r == 0 else "start %d" % r
+
+
+rx, st = pcm_start("hw:0,4", False); print("Voice Call RX hw:0,4:", st)
+tx, st = pcm_start("hw:0,10", True); print("Voice Call TX hw:0,10:", st)
 
 # modem, as the audio HAL user
 os.setgroups([1005, 1001, 3003]); os.setgid(1005); os.setuid(1041)
@@ -56,7 +75,8 @@ print("clock sync", F("SetCallClockSync", I, P, I)(cli, 1),
 
 print("call audio should be on now - talk for %d s" % secs)
 time.sleep(secs)
-rx.terminate(); tx.terminate()
 F("SetCallClockSync", I, P, I)(cli, 0)
 F("Disconnect_RILD", I, P)(cli); F("CloseClient_RILD", I, P)(cli)
+for p in (rx, tx):
+    p and asound.snd_pcm_close(p)
 print("stopped")
