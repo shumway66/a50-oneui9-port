@@ -26,7 +26,12 @@ service ut-mic-source (PulseAudio source.mic, default). Verified: video recordin
 Note: repeated arecord tests can wedge WDMA1 (read I/O error) until reboot.
 
 ## Calls (in progress, 2026-12-13)
-Status (2026-12-14): CALL AUDIO WORKS both ways, clear, in the earpiece (handset wb, vol 4) via tools/ut_call2.sh.
+Status (2026-12-14, later): CALLS CLEAR + AUTOMATIC. Real crackle cause: the ABOX voice parameter files
+(AP_AUDIO_SLSI.bin, APBargeIn_AUDIO_SLSI.bin, APBiBF_AUDIO_SLSI.bin, tfadsp.bin) are request_firmware'd at
+ABOX probe, before /vendor exists on UT -> 'request failed', VSS ran unconfigured. Now built into the kernel
+(ultimate-touch c8000a5b8, build_ultimate.sh + tools/ut_fw.sh). Call audio: callaudio/ut-callaudiod (oFono
+watcher) + ut-callaudio.py, installed by tools/ut_callaudio_install.sh. Earpiece only so far.
+Earlier note: CALL AUDIO WORKS both ways, clear, in the earpiece (handset wb, vol 4) via tools/ut_call2.sh.
 Crackle cause: the idle Voice RX playback (hw:0,4, started but never written) replayed stale buffer data;
 fix = sw_params silence_threshold 0 + silence_size = boundary (ALSA zero-fills it). Also applied:
 mixer_gains.xml gain-incall_* and SetAudioMode(2 = IN_CALL). hw:0,10 = TX (mic -> CP via SIFM1),
