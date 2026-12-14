@@ -1,5 +1,5 @@
 # Ultimate Touch: tell the modem to start call audio (what Samsung's audio HAL does), DURING a call.
-#   ssh root@<ip> python3 - [speaker|handset] < tools/ut_ril_audio.py
+#   ssh root@<ip> python3 - [speaker|handset] [uid] < tools/ut_ril_audio.py   (uid: 1041 audio, 1001 radio)
 # Uses the vendor libsecril-client.so through libhybris (no Android audio HAL needed), applies the
 # stock in-call mixer route, then measures whether call audio arrives on the ABOX capture PCMs.
 import ctypes, glob, re, struct, subprocess, sys
@@ -40,12 +40,21 @@ def fn(name, *args):
 
 
 P, I = ctypes.c_void_p, ctypes.c_int
+import os
+if len(sys.argv) > 2:      # rild only accepts some callers: run the RIL part as that Android uid
+    u = int(sys.argv[2])
+    os.setgroups([1001, 1005, 1041, 3003, 1000]); os.setgid(u); os.setuid(u)
+    print("running RIL calls as uid", os.getuid())
+for sp in ("/dev/socket/Multiclient", "/dev/socket/rild-oem", "/dev/socket/rild"):
+    if os.path.exists(sp):
+        st = os.stat(sp); print("socket %s uid %d gid %d mode %o" % (sp, st.st_uid, st.st_gid, st.st_mode & 0o777))
 cli = fn("OpenClient_RILD")()
 print("OpenClient_RILD:", hex(cli or 0))
 r = fn("Connect_RILD", P)(cli); print("Connect_RILD:", r, "(0 = ok)")
 print("isConnected_RILD:", fn("isConnected_RILD", P)(cli))
 AUDIO_PATH = {"handset": 0, "speaker": 2}[dev]        # SOUND_AUDIO_PATH_*
 VOL_TYPE = {"handset": 0x01, "speaker": 0x11}[dev]    # SOUND_TYPE_VOICE / SOUND_TYPE_SPEAKER
+print("codes: 0 ok, 1 again, 2 init, 3 inval, 4 connect, 5 io, 6 response, 7 unknown")
 print("SetCallClockSync(START):", fn("SetCallClockSync", P, I)(cli, 1))
 print("SetCallAudioPath(%d):" % AUDIO_PATH, fn("SetCallAudioPath", P, I, I)(cli, AUDIO_PATH, 0))
 print("SetCallVolume(%#x, 4):" % VOL_TYPE, fn("SetCallVolume", P, I, I)(cli, VOL_TYPE, 4))
