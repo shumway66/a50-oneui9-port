@@ -71,7 +71,7 @@ loop = os.environ.get("UT_LOOP") == "1"
 if loop:
     # software copy like the HAL's voice thread: CP downlink capture hw:0,10 -> earpiece playback hw:0,4
     A = "-f S16_LE -r 48000 -c 2 --period-size=480 --buffer-size=1920 -t raw -q"
-    subprocess.Popen(["timeout", str(secs + 8), "sh", "-c", "arecord -D hw:0,10 %s | aplay -D hw:0,4 %s" % (A, A)])
+    subprocess.Popen(["timeout", str(secs + 8), "sh", "-c", "sleep 3; arecord -D hw:0,10 %s | aplay -D hw:0,4 %s" % (A, A)])
     rx = tx = None; print("software loop hw:0,10 -> hw:0,4 running")
 else:
     rx, st = pcm_start("hw:0,4", False); print("Voice Call RX hw:0,4:", st)
