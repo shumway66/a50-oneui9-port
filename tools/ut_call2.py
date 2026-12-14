@@ -1,6 +1,6 @@
 # Ultimate Touch: CP voice call audio the way Samsung's audio HAL does it. Run DURING a call:
 #   ssh root@<ip> 'nsenter -t $(pidof rild | cut -d" " -f1) -p -- bash -c \
-#     "exec -a /vendor/bin/hw/android.hardware.audio.service python3 - [speaker|handset] [wb|nb] [secs]"' < tools/ut_call2.py
+#     "exec -a /vendor/bin/hw/android.hardware.audio.service python3 - [speaker|handset] [wb|nb] [secs] [modem volume, default 4]"' < tools/ut_call2.py
 # rild only accepts its whitelisted audio HAL (uid 1041 + that cmdline, seen from Android's pid namespace).
 # Steps (from libaudioproxy proxy_start_voice_call + libaudio-ril):
 #  1. mixer: voice_call_<band>, incall_<band>-<dev>, incall_<band>-<dev>-mic
@@ -12,6 +12,7 @@ import ctypes, glob, os, re, subprocess, sys, time
 dev = sys.argv[1] if len(sys.argv) > 1 else "speaker"
 band = sys.argv[2] if len(sys.argv) > 2 else "wb"
 secs = int(sys.argv[3]) if len(sys.argv) > 3 else 60
+vol = int(sys.argv[4]) if len(sys.argv) > 4 else 4
 X = open("/vendor/etc/mixer_paths.xml").read()
 
 
@@ -70,7 +71,7 @@ cli = F("OpenClient_RILD", P)()
 print("modem connect", F("Connect_RILD", I, P)(cli), "connected", F("isConnected_RILD", I, P)(cli))
 print("clock sync", F("SetCallClockSync", I, P, I)(cli, 1),
       "path", F("SetCallAudioPath", I, P, I, I)(cli, {"handset": 0, "speaker": 2}[dev], 0),
-      "volume", F("SetCallVolume", I, P, I, I)(cli, {"handset": 0x01, "speaker": 0x11}[dev], 4),
+      "volume", F("SetCallVolume", I, P, I, I)(cli, {"handset": 0x01, "speaker": 0x11}[dev], vol),
       "unmute", F("SetMute", I, P, I)(cli, 0), "(0 = ok)")
 
 print("call audio should be on now - talk for %d s" % secs)
