@@ -1,0 +1,6 @@
+id=ur_mobile_data_fix
+name=Ultimate ROM - mobile data fix
+version=v1
+versionCode=1
+author=shumway66
+description=A50: retry empty data-registration answers from the Samsung RIL (telephony-common.jar) so mobile data stays up
