@@ -60,7 +60,7 @@ def pcm_start(name, capture):
     sw = VP(); asound.snd_pcm_sw_params_malloc(ctypes.byref(sw)); asound.snd_pcm_sw_params_current(pcm, sw)
     bnd = ctypes.c_ulong(); asound.snd_pcm_sw_params_get_boundary(sw, ctypes.byref(bnd))
     asound.snd_pcm_sw_params_set_stop_threshold(pcm, sw, bnd)
-    if not capture:    # never written to: let ALSA keep zero-filling it, so stale buffer data is not played (crackle)
+    if not capture and os.environ.get("UT_RX", "silence") == "silence":   # ALSA zero-fills the never-written RX buffer
         asound.snd_pcm_sw_params_set_silence_threshold(pcm, sw, ctypes.c_ulong(0))
         asound.snd_pcm_sw_params_set_silence_size(pcm, sw, bnd)
     asound.snd_pcm_sw_params_set_start_threshold(pcm, sw, ctypes.c_ulong(480))
@@ -77,7 +77,7 @@ if loop:
     subprocess.Popen(["timeout", str(secs + 8), "sh", "-c", "sleep 3; arecord -D hw:0,10 %s | aplay -D hw:0,4 %s" % (A, A)])
     rx = tx = None; print("software loop hw:0,10 -> hw:0,4 running")
 else:
-    rxmode = os.environ.get("UT_RX", "silence")   # silence | none | zeros (aplay writes real zero samples)
+    rxmode = os.environ.get("UT_RX", "silence")   # silence | plain (no zero-fill, exactly the HAL) | none | zeros
     if rxmode == "none":
         rx = None; print("Voice Call RX hw:0,4: not opened")
     elif rxmode == "zeros":
