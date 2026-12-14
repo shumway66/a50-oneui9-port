@@ -1,0 +1,37 @@
+#!/sbin/sh
+# Ultimate ROM (A50): mobile data fix - telephony-common.jar retries empty data-registration
+# answers from the Samsung RIL instead of dropping the data connection. Replaces ONE file.
+# Plain recovery script: works in TWRP, OrangeFox, PitchBlack, SHRP.
+OUTFD=/proc/self/fd/$2; ZIP="$3"
+ui_print() { echo "ui_print $1" > $OUTFD; echo "ui_print" > $OUTFD; }
+abort() { ui_print "ERROR: $1"; umount $M 2>/dev/null; exit 1; }
+ui_print " "
+ui_print "Ultimate ROM - mobile data fix (telephony-common.jar)"
+B=/dev/block/by-name/system
+[ -e "$B" ] || B=$(ls /dev/block/platform/*/by-name/system /dev/block/platform/*/*/by-name/system 2>/dev/null | head -1)
+[ -e "$B" ] || abort "system partition not found"
+for m in /system_root /system; do umount $m 2>/dev/null; done
+M=/tmp/ur_sys; mkdir -p $M
+mount -t ext4 -o rw "$B" $M 2>/dev/null || mount -o rw "$B" $M || abort "cannot mount system read-write"
+F=$M/system/framework
+[ -f $F/telephony-common.jar ] || F=$M/framework
+[ -f $F/telephony-common.jar ] || abort "telephony-common.jar not found - is Ultimate ROM installed?"
+grep -q "S741B\|Ultimate" $M/system/build.prop $M/build.prop 2>/dev/null || ui_print "(warning: Ultimate ROM build.prop not detected)"
+BK=/sdcard/UR_backup; mkdir -p $BK 2>/dev/null
+if [ -d $BK ]; then
+  cp -f $F/telephony-common.jar $BK/telephony-common.jar.orig && ui_print "Backup: /sdcard/UR_backup/telephony-common.jar.orig"
+else
+  ui_print "(backup skipped - internal storage not mounted)"
+fi
+unzip -o -p "$ZIP" telephony-common.jar > /tmp/tc.jar || abort "could not extract jar"
+[ "$(wc -c < /tmp/tc.jar)" -gt 5000000 ] || abort "jar missing or damaged"
+cp -f /tmp/tc.jar $F/telephony-common.jar || abort "copy failed"
+chmod 0644 $F/telephony-common.jar; chown 0:0 $F/telephony-common.jar
+chcon u:object_r:system_file:s0 $F/telephony-common.jar 2>/dev/null
+# stale precompiled code for the old jar
+for o in $F/oat/arm64/telephony-common.odex $F/oat/arm64/telephony-common.vdex $F/oat/arm64/telephony-common.art; do
+  [ -f $o ] && { [ -d $BK ] && cp -f $o $BK/ 2>/dev/null; rm -f $o; ui_print "removed $(basename $o)"; }
+done
+sync; umount $M; rm -f /tmp/tc.jar
+ui_print "Done. Reboot. First boot can take a little longer."
+exit 0
