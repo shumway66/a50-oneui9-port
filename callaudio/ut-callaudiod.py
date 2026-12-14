@@ -58,14 +58,22 @@ def stop(p):
 # leftovers from a previous daemon run would hold the voice PCMs
 subprocess.run(["pkill", "-f", "ut-callaudio.py handset"], capture_output=True)
 subprocess.run(["pkill", "-f", "ut-callaudio.py speaker"], capture_output=True)
+DELAY = float(os.environ.get("UT_CALL_DELAY", "3"))
+since = None
 proc = None
 while True:
     c = calls()
     want = [m for m, s in c if s in ON]
     if want and proc is None:
-        proc = start(want[0])
+        # the manual test that was clear started a few seconds after answering: the modem finishes
+        # setting up the call's voice codec (NB/WB) after "active"; start once it has settled
+        since = since or time.time()
+        if time.time() - since >= DELAY:
+            proc = start(want[0])
     elif not want and proc is not None:
         stop(proc); proc = None
+    if not want:
+        since = None
     elif proc is not None and proc.poll() is not None:
         log("helper exited (%s), restarting" % proc.returncode); proc = None
     time.sleep(0.5)
