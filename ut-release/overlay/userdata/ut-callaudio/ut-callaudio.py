@@ -88,5 +88,30 @@ def stop(*_):
 
 
 signal.signal(signal.SIGTERM, stop); signal.signal(signal.SIGINT, stop)
+
+# modem -> audio HAL notifications (OEM unsol 11079 = 0x2b47, "onUnsolSoundNoti" in the vendor HAL:
+# "Received ABOX State" -> HAL writes "ABOX VSS State"). Relayed through a tiny no-libc .so because
+# the callback runs on a bionic thread. For now: log every packet (step 1 of the crackle hunt).
+import select, time
+rfd = None
+try:
+    un = ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)), "libutunsol.so"))
+    rfd, wfd = os.pipe()
+    ctypes.c_int.in_dll(un, "ut_unsol_fd").value = wfd
+    cbp = ctypes.cast(un.ut_unsol_cb, VP)
+    log("unsol register 11079:", F("RegisterUnsolicitedHandler", I, P, ctypes.c_uint, P)(cli, 0x2b47, cbp))
+except Exception as e:
+    log("unsol relay not available:", e)
+t0 = time.time()
 while True:
-    signal.pause()
+    if rfd is None:
+        signal.pause(); continue
+    try:
+        r, _, _ = select.select([rfd], [], [], 5)
+    except InterruptedError:
+        continue
+    if not r:
+        continue
+    n = int.from_bytes(os.read(rfd, 4), "little")
+    d = os.read(rfd, n) if n else b""
+    log("unsol +%.1fs len=%d %s" % (time.time() - t0, n, d.hex()))
