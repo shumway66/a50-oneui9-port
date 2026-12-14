@@ -44,6 +44,17 @@ Next idea: the stock audio HAL service is not running ("ignored duplicate defini
 'vendor.audio-hal'" - Halium overrides it). Start the real HAL and drive it (setMode IN_CALL + routing)
 so Samsung's own code sets up calls.
 
+## Wi-Fi, mobile data, SMS (2026-12-14)
+- Wi-Fi: NetworkManager sometimes joins on swlan0 (Samsung 2nd/hotspot iface) -> "connected", no traffic.
+  tools/ut_wifi_fix.sh installs ut-swlan0-off.service (swlan0 unmanaged, use wlan0). Fixed.
+- Mobile data (TELUS, slot 1 = ril_0): context APN was empty -> DNS 0.0.0.0, NM 'ip-config-unavailable'.
+  The UT APN editor would not save; set over D-Bus: nmcli device disconnect ril_0; ConnectionContext
+  SetProperty AccessPointName sp.telus.com; nmcli device connect ril_0. Works (TELUS DNS, browsing).
+  TODO: check it survives reboot; ship correct APNs for Canadian carriers.
+- SMS: works both ways. Sending to a 10-digit number (2509755110) is accepted by the network but TELUS
+  replies "incorrect/incomplete number"; +1XXXXXXXXXX works. TODO: normalise numbers (default country +1).
+- Old chatr/Rogers SIM in slot 2 (ril_1) is 'denied' - ignore. Phone clock is 1 h behind - TODO time zone.
+
 ## Debug tools
 tools/ut_log.sh on|get (live journal/dmesg to /data/live), tools/ut_log.sh ssh (key-only root sshd).
 
