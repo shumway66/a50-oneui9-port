@@ -19,6 +19,17 @@ for k in "$HOME/ukernels/out/main.boot.img:boot.img" "$HOME/ukernels/out/ksu.boo
   s=${k%%:*}; d=$Z/${k##*:}
   [ -f "$s" ] && [ "$s" -nt "$d" ] && cp -f "$s" "$d" && echo "kernel: $(basename $d) <- $s"
 done
+# boot logo (up_param): rammaster's "Ultimate ROM - Performance Reloaded" logo, kept in ~/s26fe/logo/
+LOGO=~/s26fe/logo/up_param_ur.bin
+if [ ! -f "$LOGO" ]; then
+  L=$(find ~ -name "Ultimate_ROM_Performance_Reloaded*.zip" 2>/dev/null | head -1)
+  [ -n "$L" ] && mkdir -p ~/s26fe/logo && unzip -o -p "$L" up_param_custom.bin > "$LOGO"
+fi
+if [ "$(stat -c %s "$LOGO" 2>/dev/null || echo 0)" -gt 1000000 ]; then
+  cmp -s "$LOGO" $Z/up_param.bin || { cp -f "$LOGO" $Z/up_param.bin; echo "logo: up_param.bin <- $LOGO"; }
+else
+  echo "!! boot logo $LOGO missing - keeping the existing up_param.bin"
+fi
 # installer files (updater-script, aroma-config, ur_firstboot.sh)
 bash "$R/tools/sync_installer.sh" > /dev/null
 # stray backup files in the tree break the image build (no fs_config entry)
