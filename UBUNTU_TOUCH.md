@@ -31,7 +31,13 @@ MOST CALLS (some calls clear, both directions, no pattern found). Ruled out: mis
 in, load OK), RX buffer handling (silence/plain/none/zeros), pulse sink+source paused, start timing/delay,
 SetAudioMode/clock sync, wb/nb, vol 4-6, proximity/screen off, codec mono clock, ABOX ASRC (all on),
 incoming vs outgoing. 2026-12-14 12:2x: call to a different phone (sister, Bell) was garbled BOTH ways
-(uplink too, first time) -> suspect the ABOX VSS <-> modem (UAIF4/CP) link timing/clock, not the earpiece. Next: capture modem->ABOX unsol notifications at call connect (RegisterUnsolicited-
+(uplink too, first time) -> suspect the ABOX VSS <-> modem (UAIF4/CP) link timing/clock, not the earpiece. Sister (Bell): "normal and garbled at the same time" -> two copies mixed (live + stale buffer data), not a bad
+setting. Vendor has /vendor/lib/libsamsungDiamondVoice.so; the HAL has "diamondvoice read/write" paths, i.e. Samsung
+runs an AP-side read->process->write loop on the voice buffers during calls; we only start them. OEM unsol 11079 now
+received by ut-callaudio (libutunsol.so relay) but the modem sends none during calls.
+PARKED as known issue (2026-12-14): fixing needs Samsung's 32-bit audio code running (vendor audio HAL service or
+DiamondVoice loop) - separate project.
+Old next idea: capture modem->ABOX unsol notifications at call connect (RegisterUnsolicited-
 Handler / onUnsolSoundNoti in the HAL) and compare clear vs crackly calls; or run the vendor audio HAL.
 Earlier claim: CALLS CLEAR + AUTOMATIC. Real crackle cause: the ABOX voice parameter files
 (AP_AUDIO_SLSI.bin, APBargeIn_AUDIO_SLSI.bin, APBiBF_AUDIO_SLSI.bin, tfadsp.bin) are request_firmware'd at
