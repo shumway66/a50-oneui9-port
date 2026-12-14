@@ -11,7 +11,7 @@ echo "AP: $(basename "$AP")"
 tar -xf "$AP" -C "$T" vendor.img.lz4
 lz4 -dq "$T/vendor.img.lz4" "$T/vendor.simg"; rm "$T/vendor.img.lz4"
 simg2img "$T/vendor.simg" "$T/vendor.img" 2>/dev/null || mv "$T/vendor.simg" "$T/vendor.img"
-for f in calliope_sram.bin calliope_dram.bin calliope_iva.bin Tfa9872.cnt; do
+for f in calliope_sram.bin calliope_dram.bin calliope_iva.bin Tfa9872.cnt AP_AUDIO_SLSI.bin APBargeIn_AUDIO_SLSI.bin APBiBF_AUDIO_SLSI.bin tfadsp.bin; do
   rm -f "$OUT/$f"
   for d in /firmware /etc/firmware; do
     debugfs -R "dump $d/$f $OUT/$f" "$T/vendor.img" >/dev/null 2>&1
