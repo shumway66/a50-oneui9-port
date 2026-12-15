@@ -81,14 +81,26 @@ setprop ctl.restart lmkd
 sleep 4
 apply_vm
 
+# Something sets /sys/kernel/tracing to 0666 (no x bit) ~2 min after boot. Then non-root
+# processes can't reach trace_marker and webview_zygote aborts ("Failed open(.../trace_marker)")
+# -> every WebView / module WebUI goes black. Put it back to 0755 (what init sets).
+fix_trace() {
+  for t in /sys/kernel/tracing /sys/kernel/debug/tracing; do
+    m=$(stat -c %a $t 2>/dev/null) || continue
+    [ "$m" = 755 ] || { chmod 755 $t 2>/dev/null && echo "tracing: $t $m -> 755"; }
+  done
+}
+
 # --- guard window: Samsung init re-applies its own vm values for ~2-3 min after boot ---
 echo "[+] guard window (3 min)"
 n=0
 while [ "$n" -lt 6 ]; do
   sleep 30
   vm swappiness $SW; vm extra_free_kbytes $EXTRAFREE; vm watermark_scale_factor $WMSF; vm min_free_kbytes $MINFREE
+  fix_trace
   n=$((n+1))
 done
+fix_trace
 
 echo "=== check ==="
 echo "variant ${RAMV}GB  swappiness $(cat /proc/sys/vm/swappiness)  max_cached $(getprop sys.config.max_cached_processes)"
