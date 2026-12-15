@@ -228,6 +228,10 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - **Camera Effects crash**: `system/cameradata/camera-feature.xml` `SUPPORT_MY_FILTER` -> `false`.
   My Filter thumbnail rendering crashed Samsung Camera in the A50's Mali GLES driver / GraphicBuffer
   (random SIGSEGV/Scudo aborts). Built-in filters + Face still work. Test flags live: `tools/camfeat.sh`.
+- **Known issue (camera Face tab)**: first tap on Effects -> Face can close the camera; reopen and it works.
+  Cause: libcamera_effect_processor_jni -> eglDestroyContext -> A50 Mali GLES driver overruns a heap block,
+  Scudo aborts ("corrupted chunk header"). Closed vendor driver; SKIN_COLOR/BRIGHTEN flags don't help.
+  Only full fix found: SUPPORT_LIVE_BEAUTY_IN_AUTO_MODE/SMART_BEAUTY_GLOBAL off (removes Face) - not taken.
 - **WebView / Google sign-in on KernelSU**: something sets `/sys/kernel/tracing` to 0666 ~2 min after boot
   -> webview_zygote can't open trace_marker and aborts. `ur_mem.sh` guard restores 0755 (cause not found yet).
 - Removed leftover debug `voldprobe.sh` + `voldprobe.rc` from the system tree.
