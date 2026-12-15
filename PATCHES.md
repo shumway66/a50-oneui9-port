@@ -223,3 +223,12 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
   runs fine. uprobestats BPF fails the same way. Harmless.
 - Not adopted: SOVR Wi-Fi NAPI/GRO/low-latency + BLK_WBT (no measurable gain in ping tests). SOVR's
   ARM64 crypto "silicon unlock" options were already enabled in Ultimate Kernel. MGLRU backport: 2.7.
+
+## 2.6.3 fixes (Dec 15)
+- **Camera Effects crash**: `system/cameradata/camera-feature.xml` `SUPPORT_MY_FILTER` -> `false`.
+  My Filter thumbnail rendering crashed Samsung Camera in the A50's Mali GLES driver / GraphicBuffer
+  (random SIGSEGV/Scudo aborts). Built-in filters + Face still work. Test flags live: `tools/camfeat.sh`.
+- **WebView / Google sign-in on KernelSU**: something sets `/sys/kernel/tracing` to 0666 ~2 min after boot
+  -> webview_zygote can't open trace_marker and aborts. `ur_mem.sh` guard restores 0755 (cause not found yet).
+- Removed leftover debug `voldprobe.sh` + `voldprobe.rc` from the system tree.
+- SuSFS v2.4.0 in KernelSU (`kernelsu` branch, KernelSU `legacy-4.14-susfs`) and SukiSU (`sukisu` branch).
