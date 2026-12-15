@@ -28,13 +28,13 @@
     {
       "id": "KSU",
       "name": "Ultimate Kernel KernelSU",
-      "version": "20261212",
-      "date": "2026-12-12",
-      "filename": "Ultimate_Kernel_A50_KSU_20261212.zip",
-      "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_KSU_20261212.zip",
-      "md5": "206569a17c61fc092d38c83c767fd1e5",
-      "size": 21573357,
-      "changelog": "- MGLRU (multi-gen LRU) memory management: fewer app reloads on 4 GB (backport from SOVR kernel, GPL - thanks SOVR Technologies) - Upstream workingset/refault and zsmalloc fixes - KernelSU / SukiSU: fixed version number (managers rejected the kernel)"
+      "version": "20261215",
+      "date": "2026-12-15",
+      "filename": "Ultimate_Kernel_A50_KSU_20261215.zip",
+      "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_KSU_20261215.zip",
+      "md5": "99e9854ff8d959068f2ae1083152a180",
+      "size": 21597127,
+      "changelog": "Ultimate Kernel A50 - Dec 15 2026 - SuSFS v2.4.0 added to the KernelSU and SukiSU kernels (simonpunk's susfs4ksu, 4.14 backport by JackA1ltman) - all features: sus_path, sus_mount, sus_kstat, spoof uname/cmdline, open_redirect, sus_map, hide ksu/susfs symbols, log - works with sidex15's SuSFS module (WebUI included) - KernelSU: SuSFS support added to legacy KernelSU 4.14 - SukiSU: Nova fix for SuSFS builds - APatch kernel unchanged (APatch can't use SuSFS - pick KernelSU or SukiSU)"
     },
     {
       "id": "SUKISU",
