@@ -236,3 +236,4 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
   -> webview_zygote can't open trace_marker and aborts. `ur_mem.sh` guard restores 0755 (cause not found yet).
 - Removed leftover debug `voldprobe.sh` + `voldprobe.rc` from the system tree.
 - SuSFS v2.4.0 in KernelSU (`kernelsu` branch, KernelSU `legacy-4.14-susfs`) and SukiSU (`sukisu` branch).
+- **App icon**: Ultimate ROM app (URUpdater 1.3) uses the Performance Reloaded emblem from rammaster's boot logo (square + round icons committed under updater/app/src/main/res/mipmap-*).
