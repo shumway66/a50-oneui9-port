@@ -68,10 +68,14 @@ public class Ota {
 
     /** Running kernel from uname: "... Ultimate Kernel A50 [TAG ]20261126". null if not an Ultimate Kernel. */
     private static final java.util.regex.Pattern KREL =
-        java.util.regex.Pattern.compile("Ultimate Kernel A50 (?:([A-Za-z0-9_]+) )?(\\d{8})");
+        java.util.regex.Pattern.compile("Ultimate Kernel A50 (?:([A-Za-z0-9_-]+) )?(\\d{8})");
+    /** Variant tag; a feature suffix like "-SUSFS" (KSU-SUSFS, SUKISU-SUSFS) belongs to the same variant. */
     public static String runningKernelId() {
         java.util.regex.Matcher m = KREL.matcher(String.valueOf(System.getProperty("os.version")));
-        return m.find() ? (m.group(1) == null ? "" : m.group(1)) : null;
+        if (!m.find()) return null;
+        String t = m.group(1) == null ? "" : m.group(1);
+        int dash = t.indexOf('-');
+        return dash > 0 ? t.substring(0, dash) : t;
     }
     public static int runningKernelDate() {
         java.util.regex.Matcher m = KREL.matcher(String.valueOf(System.getProperty("os.version")));
