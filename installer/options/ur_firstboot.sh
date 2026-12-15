@@ -55,8 +55,9 @@ if [ "${gcontacts:-${google:-1}}" != 0 ]; then
 fi
 [ "$island" = 1 ] && echo "install DynamicIsland: $(pm install -r --user 0 $O/DynamicIsland.apk 2>&1)" >> $L
 # root manager matching the kernel that is actually running (Odin installs have no AROMA choices)
-case "$(uname -r)" in
-  *SukiSU*) for a in $O/SukiSU.apk; do [ -f "$a" ] && echo "install SukiSU manager: $(pm install -r --user 0 $a 2>&1)" >> $L; done ;;
+# kernel tag is upper case (SUKISU / SUKISU-SUSFS / KSU) - compare case-insensitively, SukiSU first
+case "$(uname -r | tr '[:lower:]' '[:upper:]')" in
+  *SUKISU*) for a in $O/SukiSU.apk; do [ -f "$a" ] && echo "install SukiSU manager: $(pm install -r --user 0 $a 2>&1)" >> $L; done ;;
   *KSU*)    for a in $O/KernelSU.apk; do [ -f "$a" ] && echo "install KernelSU manager: $(pm install -r --user 0 $a 2>&1)" >> $L; done ;;
   *)        [ "$apatch" != 0 ] && echo "install APatch: $(pm install -r --user 0 $O/APatch.apk 2>&1)" >> $L ;;
 esac
