@@ -47,6 +47,10 @@ release)
   cd "$(dirname "$0")/.." && git pull -q
   pick | while read -r s br id name; do
     [ -f "$OUT/$s.zip" ] || { echo "skip $s (not built)"; continue; }
+    # skip a kernel that is already published unchanged (same md5) - don't re-post it with new notes
+    M=$(md5sum "$OUT/$s.zip" | cut -d' ' -f1)
+    if python3 -c "import json,sys;d=json.load(open('ota/update.json'));sys.exit(0 if any(k.get('id','')=='$id' and k.get('md5')=='$M' for k in d.get('kernels',[])) else 1)"; then
+      echo "skip $s (unchanged, already released)"; continue; fi
     bash tools/release_kernel.sh "$id" "${name//_/ }" "$OUT/$s.zip" "$L"
   done ;;
 *) sed -n 2,7p "$0"; exit 1 ;;
