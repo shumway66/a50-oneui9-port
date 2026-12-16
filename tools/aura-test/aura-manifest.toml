@@ -1,0 +1,88 @@
+schema_version = 2
+id = "com.ultimaterom.a50.installer_demo"
+name = "Ultimate ROM A50 (AURA demo)"
+version = "2.6.3-demo"
+author = "Gordon (shumway66)"
+description = "Demo of the Ultimate ROM installer pages in AURA. Dry-run only - this package contains no ROM."
+package_kind = "custom-rom"
+default_theme = "g100"
+
+[compat]
+min_api = 30
+allowed_devices = ["a50"]
+allowed_abis = ["arm64-v8a"]
+requires_root = false
+requires_recovery = true
+
+[[pages]]
+id = "kernel"
+kind = "checklist"
+title = "Kernel & Root"
+subtitle = "Choose the root that comes with your kernel"
+primary_action = "Next"
+
+[[pages.items]]
+id = "k_apatch"
+title = "APatch (main kernel)"
+subtitle = "Default. No SuSFS"
+badge = "RADIO"
+selected = true
+radio_group = "kernel"
+
+[[pages.items]]
+id = "k_ksu"
+title = "KernelSU + SuSFS v2.4.0"
+subtitle = "Legacy KernelSU 4.14 with full SuSFS"
+badge = "RADIO"
+selected = false
+radio_group = "kernel"
+
+[[pages.items]]
+id = "k_sukisu"
+title = "SukiSU + SuSFS v2.4.0"
+subtitle = "SukiSU-Nova with SuSFS inline hooks"
+badge = "RADIO"
+selected = false
+radio_group = "kernel"
+
+[[pages]]
+id = "options"
+kind = "checklist"
+title = "Ultimate ROM Options"
+subtitle = "Extras installed with the ROM"
+primary_action = "Review"
+
+[[pages.items]]
+id = "o_gcontacts"
+title = "Google Contacts"
+subtitle = "Sync Google contacts with Samsung Contacts"
+badge = "APP"
+selected = true
+
+[[pages.items]]
+id = "o_logo"
+title = "Performance Reloaded boot logo"
+subtitle = "Boot logo by rammaster"
+badge = "LOGO"
+selected = true
+
+[[pages.items]]
+id = "o_wipe"
+title = "Wipe Dalvik / ART cache"
+subtitle = "Recommended after flashing"
+badge = "CLEAN"
+selected = true
+
+[[pages]]
+id = "install"
+kind = "install"
+title = "Installing Ultimate ROM"
+subtitle = "Demo - nothing is written"
+phases = [
+  "Check device (SM-A505 / a50)",
+  "Flash system (S26 FE One UI 9)",
+  "Flash kernel & root choice",
+  "Flash boot logo",
+  "Apply options & wipe cache",
+]
+primary_action = "Finish"
