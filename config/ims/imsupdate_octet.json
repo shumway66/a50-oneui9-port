@@ -1,0 +1,12 @@
+{
+  "imsprofile_update": {
+    "profile": [
+      {
+        "name": "TLS VoLTE",
+        "mnoname": "Telus_CA",
+        "enable_evs_codec": false,
+        "audio_codec": "AMR-WB,AMR,DTMFWB,DTMF"
+      }
+    ]
+  }
+}
