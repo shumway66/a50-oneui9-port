@@ -1,0 +1,11 @@
+{
+  "imsprofile_update": {
+    "profile": [
+      {
+        "name": "TLS VoLTE",
+        "mnoname": "Telus_CA",
+        "use_precondition": false
+      }
+    ]
+  }
+}
