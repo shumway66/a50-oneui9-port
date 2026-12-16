@@ -237,3 +237,14 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - Removed leftover debug `voldprobe.sh` + `voldprobe.rc` from the system tree.
 - SuSFS v2.4.0 in KernelSU (`kernelsu` branch, KernelSU `legacy-4.14-susfs`) and SukiSU (`sukisu` branch).
 - **App icon**: Ultimate ROM app (URUpdater 1.3) uses the Performance Reloaded emblem from rammaster's boot logo (square + round icons committed under updater/app/src/main/res/mipmap-*).
+- **Known issue (VoLTE / USSD)**: VoLTE never registers (TELUS confirmed; Ahmad Telenor/Warid same). USSD then
+  falls back to 2G/3G (CSFB), which is expected without IMS. Evidence (Dec 16): IMS PDN on the `ims` APN
+  connects (rmnet1, IPv6) but vendor RIL (radio@1.4 HIDL, A51 vendor) returns `pcscf=[]`; S26 imsd reads
+  P-CSCF only from LinkProperties -> `regi failed due to empty p-cscf` (701) every 5 min. APNs are fine
+  (ims entries exist for TELUS/Rogers/Telenor PK/Jazz), SIM MNO detected (Telus_CA, CSC GTO), profileId=2.
+  Vendor also exposes `vendor.samsung.hardware.radio.channel@2.0::ISehChannel/imsd` (old IMS<->RIL IPC);
+  likely how the A51's own IMS got P-CSCF. Fix ideas (2.6.4): bridge ISehChannel/imsd P-CSCF into the data
+  call/LinkProperties, or per-carrier static P-CSCF in the IMS profile if supported.
+- **Known issue (boot time)**: ~100 s extra at boot: S26 KnoxGuard (KG30) asks the TEE for its TA state,
+  the A50/A51 TEE lacks that TA -> 4x 25 s `TimeoutException: getTAStateResponse`. KnoxGuard is not
+  modified/spoofed (project rule). Same on all root options.
