@@ -242,7 +242,7 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
   AP-assist is on (always on Android 14+). The A51 vendor RIL checks `profile==2`, so it skipped P-CSCF
   (`pcscf=[]`, `regi failed due to empty p-cscf` 701) and IMS PDN setup (`ImsSetPdnIp Error 32769`).
   With the fix IMS registers (TELUS: 200 OK, smsip+mmtel), calls work both ways on EVS after reboot.
-  Jar also keeps the earlier data/APN patch. USSD no longer needs to drop to 2G once IMS is up.
+  Jar also keeps the earlier data/APN patch. USSD-to-2G with IMS up: not tested yet.
   The AMR-WB `config/ims/imsupdate.json` override was tested and is NOT needed (silent downlink seen once
   was IMS settling after repeated re-registers). Test tools: `tools/volte_test.sh`, `tools/ims_noevs.sh`.
 - **Known issue (boot time)**: ~100 s extra at boot: S26 KnoxGuard (KG30) asks the TEE for its TA state,
