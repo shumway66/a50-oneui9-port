@@ -237,14 +237,16 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - Removed leftover debug `voldprobe.sh` + `voldprobe.rc` from the system tree.
 - SuSFS v2.4.0 in KernelSU (`kernelsu` branch, KernelSU `legacy-4.14-susfs`) and SukiSU (`sukisu` branch).
 - **App icon**: Ultimate ROM app (URUpdater 1.3) uses the Performance Reloaded emblem from rammaster's boot logo (square + round icons committed under updater/app/src/main/res/mipmap-*).
-- **VoLTE fixed** (`telephony-common.jar`, md5 39a9e85a): `RILUtils.IsApAssistSupported()` -> `return false`.
-  S26 telephony packs the cid into the data profileId (`cid<<11`, IMS profile 2 + cid 3 -> 6146) when
-  AP-assist is on (always on Android 14+). The A51 vendor RIL checks `profile==2`, so it skipped P-CSCF
-  (`pcscf=[]`, `regi failed due to empty p-cscf` 701) and IMS PDN setup (`ImsSetPdnIp Error 32769`).
-  With the fix IMS registers (TELUS: 200 OK, smsip+mmtel), calls work both ways on EVS after reboot.
-  Jar also keeps the earlier data/APN patch. USSD-to-2G with IMS up: not tested yet.
-  The AMR-WB `config/ims/imsupdate.json` override was tested and is NOT needed (silent downlink seen once
-  was IMS settling after repeated re-registers). Test tools: `tools/volte_test.sh`, `tools/ims_noevs.sh`.
+- **VoLTE fixed** (two parts):
+  1. `telephony-common.jar` (md5 39a9e85a): `RILUtils.IsApAssistSupported()` -> `return false`. S26 telephony
+     packs the cid into the data profileId (`cid<<11`, IMS profile 2 + cid 3 -> 6146) when AP-assist is on
+     (always on Android 14+). The A51 vendor RIL checks `profile==2`, so it skipped P-CSCF (`pcscf=[]`,
+     `regi failed due to empty p-cscf` 701) and IMS PDN setup (`ImsSetPdnIp Error 32769`). Now IMS registers.
+  2. Removed `vendor/firmware/CP_AUDIO_SLSI_SEA.bin` + `_SWA.bin` (A51 modem voice tuning; A50 stock has none).
+     The A51 libsec-ril loads them into the A50's modem, which then played no downlink audio for HD calls
+     (AMR-WB / EVS) - narrowband (611, voicemail) still worked. Without them EVS-SWB works both ways.
+  Found via decrypted IMS capture (`tools/sipcap.sh`, ROM has tcpdump; keys from `ip xfrm state`).
+  `config/ims/imsupdate*.json` overrides were test-only and are NOT shipped. USSD with IMS up: not tested yet.
 - **Known issue (boot time)**: ~100 s extra at boot: S26 KnoxGuard (KG30) asks the TEE for its TA state,
   the A50/A51 TEE lacks that TA -> 4x 25 s `TimeoutException: getTAStateResponse`. KnoxGuard is not
   modified/spoofed (project rule). Same on all root options.
