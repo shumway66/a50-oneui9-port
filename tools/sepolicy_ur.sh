@@ -10,14 +10,20 @@ adb shell su -c "'ls /system/bin/secilc'" >/dev/null 2>&1 || { echo "connect the
 if grep -q "Ultimate ROM additions" $SE/plat_sepolicy.cil; then echo "policy already patched"; else
   T=$(mktemp -d); cp $SE/plat_sepolicy.cil $T/plat.cil; cat $H/config/sepolicy/ur.cil >> $T/plat.cil
   VER=$(cat $V/etc/selinux/plat_sepolicy_vers.txt)
-  G=$(ls $SE/plat_sepolicy_genfs_*.cil 2>/dev/null | tail -1)
   echo "test compile on the phone (vendor policy $VER)..."
   D=/data/local/tmp/sepol; adb shell "rm -rf $D; mkdir -p $D" >/dev/null
-  F="$T/plat.cil $SE/mapping/$VER.cil $G $V/etc/selinux/plat_pub_versioned.cil $V/etc/selinux/vendor_sepolicy.cil"
-  [ -f $SE/mapping/$VER.compat.cil ] && F="$F $SE/mapping/$VER.compat.cil"
-  L=""; for f in $F; do adb push "$f" $D/ >/dev/null; L="$L $D/$(basename $f)"; done
-  adb shell su -c "'/system/bin/secilc -m -M true -G -N -c 30 -o $D/out -f /dev/null $L'" > $T/log 2>&1 && grep -q . <(adb shell "ls -s $D/out 2>/dev/null") \
-    || { tail -5 $T/log; echo "COMPILE FAILED - nothing changed"; rm -rf $T; adb shell "rm -rf $D"; exit 1; }
+  cp $SE/plat_sepolicy.cil $T/stock.cil
+  for f in $T/stock.cil $T/plat.cil $SE/mapping/$VER.cil $SE/mapping/$VER.compat.cil $SE/plat_sepolicy_genfs_*.cil \
+           $V/etc/selinux/plat_pub_versioned.cil $V/etc/selinux/vendor_sepolicy.cil; do
+    [ -f "$f" ] && adb push "$f" $D/ >/dev/null; done
+  COMMON="$D/$VER.cil $([ -f $SE/mapping/$VER.compat.cil ] && echo $D/$VER.compat.cil) $D/plat_pub_versioned.cil $D/vendor_sepolicy.cil"
+  comp(){ adb shell su -c "'rm -f $D/out; /system/bin/secilc -m -M true -G -N -c 30 -o $D/out -f /dev/null $1 $COMMON >$D/log 2>&1; ls $D/out >/dev/null 2>&1 && echo OK'" | grep -q OK; }
+  # baseline: stock policy with no genfs file, then each genfs file - first that compiles is what init uses
+  G=none; for g in "" $(cd $SE && ls plat_sepolicy_genfs_*.cil 2>/dev/null); do
+    comp "$D/stock.cil ${g:+$D/$g}" && { G=${g:-""}; break; }; done
+  [ "$G" = none ] && { adb shell su -c "'tail -4 $D/log'"; echo "stock policy itself won't compile - nothing changed"; rm -rf $T; exit 1; }
+  echo "baseline OK (genfs: ${G:-none needed})"
+  comp "$D/plat.cil ${G:+$D/$G}" || { adb shell su -c "'tail -5 $D/log'"; echo "COMPILE FAILED with our additions - nothing changed"; rm -rf $T; adb shell "rm -rf $D"; exit 1; }
   adb shell "rm -rf $D"
   echo "compile OK"
   B=~/s26fe/removed/sepolicy_bak_$(date +%Y%m%d_%H%M); mkdir -p $B
