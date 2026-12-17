@@ -91,13 +91,23 @@ fix_trace() {
   done
 }
 
+# I/O scheduler: SIO beat CFQ on the A50 UFS (tools/iosched_bench.sh, 2 runs: small-file reads
+# ~12-15% faster, best big-file reads). Only if the kernel has it; leaves others alone.
+set_iosched() {
+  for q in /sys/block/sd*/queue/scheduler; do
+    grep -qw sio $q 2>/dev/null || continue
+    grep -q '\[sio\]' $q || echo sio > $q 2>/dev/null
+  done
+}
+set_iosched
+
 # --- guard window: Samsung init re-applies its own vm values for ~2-3 min after boot ---
 echo "[+] guard window (3 min)"
 n=0
 while [ "$n" -lt 6 ]; do
   sleep 30
   vm swappiness $SW; vm extra_free_kbytes $EXTRAFREE; vm watermark_scale_factor $WMSF; vm min_free_kbytes $MINFREE
-  fix_trace
+  fix_trace; set_iosched
   n=$((n+1))
 done
 fix_trace
@@ -106,5 +116,6 @@ echo "=== check ==="
 echo "variant ${RAMV}GB  swappiness $(cat /proc/sys/vm/swappiness)  max_cached $(getprop sys.config.max_cached_processes)"
 echo "min_free $(cat /proc/sys/vm/min_free_kbytes)  extra_free $(cat /proc/sys/vm/extra_free_kbytes)  wmsf $(cat /proc/sys/vm/watermark_scale_factor)"
 echo "dha cached/empty $(getprop ro.slmk.dha_cached_max)/$(getprop ro.slmk.dha_empty_max)  chimera $(getprop ro.slmk.chimera_strategy_4gb)"
+echo "iosched $(cat /sys/block/sda/queue/scheduler 2>/dev/null)"
 echo "zram $(cat /sys/block/zram0/disksize 2>/dev/null) bytes  swaps:"; cat /proc/swaps
 echo "=== done ==="
