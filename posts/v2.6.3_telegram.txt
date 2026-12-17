@@ -17,6 +17,7 @@ md5 b3d2dbeae276b0c2f39ffd3be448e7f4
 • APatch: <MAIN TAR LINK>  md5 7ddaae8bb9172de42aa2d7f3dc9e8af5
 • KernelSU: <KSU TAR LINK>  md5 e0d5d1d52166165cd69de97225c9fea4
 • SukiSU: <SUKISU TAR LINK>  md5 2f024771d5fe53df80410827af90e41d
+• KernelSU + clean install (⚠️ formats data): <KSU WIPE TAR LINK>  md5 995398b9861b777e747511faaab5be63
 
 In-app update (Ultimate ROM app) follows once SourceForge uploads are back.
 Thanks to rammaster, Easy Send, Ahmad and all the testers 🙏

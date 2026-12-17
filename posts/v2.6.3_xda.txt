@@ -33,6 +33,7 @@ md5: b3d2dbeae276b0c2f39ffd3be448e7f4
 [*]APatch: [URL=<MAIN TAR LINK>]AP_UltimateROM_OneUI9_A50_v2.6.3_main.tar.md5[/URL] (md5 7ddaae8bb9172de42aa2d7f3dc9e8af5)
 [*]KernelSU: [URL=<KSU TAR LINK>]AP_UltimateROM_OneUI9_A50_v2.6.3_ksu.tar.md5[/URL] (md5 e0d5d1d52166165cd69de97225c9fea4)
 [*]SukiSU: [URL=<SUKISU TAR LINK>]AP_UltimateROM_OneUI9_A50_v2.6.3_sukisu.tar.md5[/URL] (md5 2f024771d5fe53df80410827af90e41d)
+[*]KernelSU + clean install ([B]formats data, everything on the phone is erased[/B]): [URL=<KSU WIPE TAR LINK>]AP_UltimateROM_OneUI9_A50_v2.6.3_ksu_wipe.tar.md5[/URL] (md5 995398b9861b777e747511faaab5be63)
 [/LIST]
 The in-app update (Ultimate ROM app) follows once SourceForge uploads are back online.
 
