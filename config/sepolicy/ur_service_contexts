@@ -1,0 +1,3 @@
+# Ultimate ROM: S26 services missing a label (see config/sepolicy/ur.cil)
+npu                                       u:object_r:ur_npu_service:s0
+media.codeclist.generator                 u:object_r:mediaserver_service:s0
