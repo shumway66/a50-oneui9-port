@@ -249,7 +249,7 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
      The A51 libsec-ril loads them into the A50's modem, which then played no downlink audio for HD calls
      (AMR-WB / EVS) - narrowband (611, voicemail) still worked. Without them EVS-SWB works both ways.
   Found via decrypted IMS capture (`tools/sipcap.sh`, ROM has tcpdump; keys from `ip xfrm state`).
-  `config/ims/imsupdate*.json` overrides were test-only and are NOT shipped. USSD with IMS up: not tested yet.
+  `config/ims/imsupdate*.json` overrides were test-only and are NOT shipped. USSD with IMS up: tested OK (stays on LTE). Confirmed on TELUS (CA), Mobilis (DZ) and a Pakistani network; Wi-Fi calling works too. After a dirty flash, a SIM may need Reset network settings before VoLTE shows.
 - **Known issue (boot time)**: ~100 s extra at boot: S26 KnoxGuard (KG30) asks the TEE for its TA state,
   the A50/A51 TEE lacks that TA -> 4x 25 s `TimeoutException: getTAStateResponse`. KnoxGuard is not
   modified/spoofed (project rule). Same on all root options.
