@@ -15,6 +15,7 @@
 (allow ur_script setupwizard_mode_prop (property_service (set)))
 (allow ur_script system_prop (property_service (set)))
 (allow ur_script odsign_prop (property_service (set)))
+(allow ur_script bootanim_system_prop (property_service (set)))
 (allow ur_script settings_service (service_manager (find)))
 (allow ur_script package_service (service_manager (find)))
 (allow ur_script device_config_service (service_manager (find)))
