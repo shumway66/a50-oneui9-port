@@ -225,6 +225,9 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
   ARM64 crypto "silicon unlock" options were already enabled in Ultimate Kernel. MGLRU backport: 2.7.
 
 ## 2.6.3 fixes (Dec 15)
+- **I/O scheduler SIO** instead of CFQ on UFS (set by `ur_mem.sh` at boot, every kernel option). `tools/iosched_bench.sh`
+  (2 runs, forward + reverse): CFQ slowest on small-file reads (~1420 ms vs ~1250 SIO), SIO best big-file reads
+  (183 MB/s vs 169-180). App cold launch within noise. MQ schedulers (mq-deadline/kyber) need UFS on blk-mq - not yet.
 - **Camera Effects crash**: `system/cameradata/camera-feature.xml` `SUPPORT_MY_FILTER` -> `false`.
   My Filter thumbnail rendering crashed Samsung Camera in the A50's Mali GLES driver / GraphicBuffer
   (random SIGSEGV/Scudo aborts). Built-in filters + Face still work. Test flags live: `tools/camfeat.sh`.
