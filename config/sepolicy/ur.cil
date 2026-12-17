@@ -10,13 +10,21 @@
 (allow init ur_script (process (transition siginh rlimitinh noatsecure)))
 (allow ur_script shell_exec (file (entrypoint read execute open getattr map)))
 (allow ur_script ur_script (process (fork sigchld)))
+; seen in avc_capture (2.6.4-test1): props our scripts set, services pm/settings/cmd use
+(allow ur_script system_lmk_prop (property_service (set)))
+(allow ur_script setupwizard_mode_prop (property_service (set)))
+(allow ur_script system_prop (property_service (set)))
+(allow ur_script odsign_prop (property_service (set)))
+(allow ur_script settings_service (service_manager (find)))
+(allow ur_script package_service (service_manager (find)))
+(allow ur_script device_config_service (service_manager (find)))
 
 ; S26 services whose labels lived in the S26 vendor policy (we ship the A51 vendor)
-(type ur_npu_service)
-(typeattributeset service_manager_type (ur_npu_service))
-(typeattributeset system_server_service (ur_npu_service))
-(typeattributeset app_api_service (ur_npu_service))
-(allow system_server ur_npu_service (service_manager (add find)))
+(type ur_system_service)
+(typeattributeset service_manager_type (ur_system_service))
+(typeattributeset system_server_service (ur_system_service))
+(typeattributeset app_api_service (ur_system_service))
+(allow system_server ur_system_service (service_manager (add find)))
 
 ; A51 vendor init scripts set these; the S26 platform policy doesn't let vendor_init do it
 (allow vendor_init radio_prop (property_service (set)))
