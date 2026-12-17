@@ -1,0 +1,22 @@
+🚀 Ultimate ROM v2.6.3 is out! (One UI 9 / Android 17 for Galaxy A50)
+
+📞 VoLTE is FIXED: HD+ (EVS) calls, Wi-Fi calling, and USSD no longer drops you to 2G. Confirmed on TELUS 🇨🇦, Mobilis 🇩🇿 and Pakistan 🇵🇰.
+📷 Camera Effects crash fixed
+🌐 KernelSU: WebView / Google sign-in / module WebUIs fixed
+🛡 SuSFS v2.4.0 in the KernelSU and SukiSU kernels
+⚡ Faster storage: SIO I/O scheduler instead of CFQ
+🎨 New boot logo + app icon by rammaster
+
+⚠️ Known: first tap on Camera > Effects > Face may close the camera (reopen = works). Boot is ~100 s longer than it should be (harmless).
+💡 No VoLTE after a dirty flash? Reset network settings.
+
+📦 Recovery zip: <ZIP LINK>
+md5 b3d2dbeae276b0c2f39ffd3be448e7f4
+
+🔧 Odin (AP slot only, BL/CP/CSC empty):
+• APatch: <MAIN TAR LINK>  md5 7ddaae8bb9172de42aa2d7f3dc9e8af5
+• KernelSU: <KSU TAR LINK>  md5 e0d5d1d52166165cd69de97225c9fea4
+• SukiSU: <SUKISU TAR LINK>  md5 2f024771d5fe53df80410827af90e41d
+
+In-app update (Ultimate ROM app) follows once SourceForge uploads are back.
+Thanks to rammaster, Easy Send, Ahmad and all the testers 🙏

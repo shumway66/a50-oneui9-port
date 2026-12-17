@@ -1,0 +1,17 @@
+Ultimate ROM v2.6.3 (One UI 9 / Android 17, S26 FE port for Galaxy A50)
+
+- VoLTE fixed: IMS now registers and calls work with HD+ (EVS) voice. Wi-Fi calling works. USSD codes no longer drop the network to 2G.
+- Camera: Effects no longer crashes Samsung Camera (My Filter removed; built-in filters and Face still work).
+- KernelSU: WebView, Google sign-in and module WebUIs no longer go black/fail after ~2 minutes.
+- SuSFS v2.4.0 built into the KernelSU and SukiSU kernels.
+- Storage: I/O scheduler switched from CFQ to SIO (faster small-file reads in testing).
+- New boot logo and Ultimate ROM app icon by rammaster. Ultimate ROM app 1.3.1 detects every kernel option.
+- Removed leftover debug tools.
+
+Known issues:
+- Camera: the first tap on Effects > Face can close the camera. Reopen it and it works.
+- Boot takes about 100 s longer than it should (KnoxGuard waits on a secure component the A50 lacks). Harmless.
+
+Tips:
+- Dirty flash and no VoLTE icon on a SIM? Settings > General management > Reset > Reset network settings (also forgets Wi-Fi and Bluetooth pairings).
+- Quick Share stuck on the permission screen? Update Google Play Services. If you clear its data, you may need to remove and re-add your Google account for the Play Store to sign in again.

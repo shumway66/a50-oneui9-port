@@ -1,0 +1,39 @@
+[CENTER][SIZE=6][B]Ultimate ROM v2.6.3[/B][/SIZE]
+[SIZE=4]One UI 9 / Android 17 (S26 FE port) for Galaxy A50[/SIZE][/CENTER]
+
+[SIZE=5][B]What's new[/B][/SIZE]
+[LIST]
+[*][B]VoLTE fixed[/B]: IMS registers and calls work with HD+ (EVS) voice. Wi-Fi calling works. USSD no longer drops the network to 2G. Confirmed on TELUS (Canada), Mobilis (Algeria) and in Pakistan.
+[*][B]Camera[/B]: Effects no longer crashes Samsung Camera (My Filter removed; built-in filters and Face still work).
+[*][B]KernelSU[/B]: WebView, Google sign-in and module WebUIs no longer fail after ~2 minutes.
+[*][B]SuSFS v2.4.0[/B] built into the KernelSU and SukiSU kernels.
+[*][B]Storage[/B]: I/O scheduler switched from CFQ to SIO (faster small-file reads in benchmarks).
+[*]New boot logo and Ultimate ROM app icon by rammaster. Ultimate ROM app 1.3.1 detects every kernel option.
+[*]Removed leftover debug tools.
+[/LIST]
+
+[SIZE=5][B]Known issues[/B][/SIZE]
+[LIST]
+[*]Camera: the first tap on Effects > Face can close the camera. Reopen it and it works.
+[*]Boot takes about 100 s longer than it should (KnoxGuard waits on a secure component the A50 doesn't have). Harmless.
+[/LIST]
+
+[SIZE=5][B]Tips[/B][/SIZE]
+[LIST]
+[*]Dirty flash and no VoLTE icon on a SIM? Settings > General management > Reset > Reset network settings (this also forgets Wi-Fi networks and Bluetooth pairings).
+[*]Quick Share stuck on the permission screen? Update Google Play Services. If you clear its data, you may need to remove and re-add your Google account for the Play Store to sign in.
+[/LIST]
+
+[SIZE=5][B]Downloads[/B][/SIZE]
+[B]Recovery zip[/B]: [URL=<ZIP LINK>]Ultimate_Rom_OneUI9_A50_v2.6.3.zip[/URL]
+md5: b3d2dbeae276b0c2f39ffd3be448e7f4
+
+[B]Odin tars[/B] (AP slot only, leave BL/CP/CSC empty, Auto Reboot on):
+[LIST]
+[*]APatch: [URL=<MAIN TAR LINK>]AP_UltimateROM_OneUI9_A50_v2.6.3_main.tar.md5[/URL] (md5 7ddaae8bb9172de42aa2d7f3dc9e8af5)
+[*]KernelSU: [URL=<KSU TAR LINK>]AP_UltimateROM_OneUI9_A50_v2.6.3_ksu.tar.md5[/URL] (md5 e0d5d1d52166165cd69de97225c9fea4)
+[*]SukiSU: [URL=<SUKISU TAR LINK>]AP_UltimateROM_OneUI9_A50_v2.6.3_sukisu.tar.md5[/URL] (md5 2f024771d5fe53df80410827af90e41d)
+[/LIST]
+The in-app update (Ultimate ROM app) follows once SourceForge uploads are back online.
+
+[B]Thanks[/B]: rammaster (boot logo and icon), Easy Send, Ahmad and every tester who sent logs.
