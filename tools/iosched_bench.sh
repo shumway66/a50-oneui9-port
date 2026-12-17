@@ -1,4 +1,5 @@
 #!/bin/bash
+# Usage: bash tools/iosched_bench.sh [rev]   (rev = test in reverse order)
 # Benchmark the I/O schedulers available on the A50's UFS (needs root). ~4 min. Restores cfq at the end.
 # Per scheduler: cold app launch (ms, avg of 3 rounds x 3 apps), big-file read (MB/s), many small files (ms).
 cat > /tmp/iob_dev.sh <<'DEV'
@@ -12,6 +13,9 @@ done
 BIG=$(ls -S /system/priv-app/*/*.apk | head -3)
 BIGMB=$(du -cm $BIG | tail -1 | cut -f1)
 SCHEDS=$(cat /sys/block/sda/queue/scheduler | tr -d '[]')
+[ "$1" = rev ] && SCHEDS=$(for x in $SCHEDS; do echo $x; done | tac)
+# warm-up round (not counted) so the first scheduler isn't penalised
+for p in $APPS; do am force-stop $p; am start -W -n $(cmd package resolve-activity --brief $p | tail -1) >/dev/null 2>&1; am force-stop $p; done
 printf "%-9s %8s %8s %9s\n" sched app_ms big_MBs small_ms
 for s in $SCHEDS; do
   setq $s
@@ -28,4 +32,4 @@ for s in $SCHEDS; do
 done
 setq cfq; echo "restored: $(cat /sys/block/sda/queue/scheduler)"
 DEV
-adb push /tmp/iob_dev.sh /data/local/tmp/ >/dev/null && adb shell su -c "'sh /data/local/tmp/iob_dev.sh'"
+adb push /tmp/iob_dev.sh /data/local/tmp/ >/dev/null && adb shell su -c "'sh /data/local/tmp/iob_dev.sh $1'"
