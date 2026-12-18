@@ -40,3 +40,7 @@
 
 ; camera (priv_app, uid 10060) uses Samsung SNAP HAL (A51 vendor) - seen under enforcing 2.6.4-test2
 (allow priv_app hal_snap_service (service_manager (find)))
+
+; system_suspend waits for bpf.progs_loaded; without read it never starts -> watchdog restart loop on
+; fresh install under enforcing (2.6.4-test4 bootcap). get_prop equivalent:
+(allow system_suspend bpf_progs_loaded_prop (file (read open getattr map)))
