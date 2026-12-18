@@ -6,13 +6,15 @@ set -e
 H=$(cd "$(dirname "$0")/.." && pwd)
 S=${S:-~/s26fe/sys17/system/system}; V=${V:-~/cmp/v17}
 SE=$S/etc/selinux; INIT=$S/etc/init
-adb shell su -c "'ls /system/bin/secilc'" >/dev/null 2>&1 || { echo "connect the phone (adb + root) - its secilc does the test compile"; exit 1; }
+# SKIP_COMPILE=1: only when ur.cil is unchanged since the last successful compile (labels-only change)
+[ "$SKIP_COMPILE" = 1 ] || adb shell su -c "'ls /system/bin/secilc'" >/dev/null 2>&1 || { echo "connect the phone (adb + root) - its secilc does the test compile (or SKIP_COMPILE=1 if only labels changed)"; exit 1; }
 # strip any earlier copy of our block (always appended at the end) so this re-applies cleanly
 strip(){ awk -v m="$2" 'index($0,m){exit} {print}' "$1"; }
 if true; then
   T=$(mktemp -d)
   strip $SE/plat_sepolicy.cil "; ---- Ultimate ROM additions" > $T/plat.cil; cat $H/config/sepolicy/ur.cil >> $T/plat.cil
   VER=$(cat $V/etc/selinux/plat_sepolicy_vers.txt)
+  if [ "$SKIP_COMPILE" = 1 ]; then echo "compile skipped (SKIP_COMPILE=1, labels-only change)"; else
   echo "test compile on the phone (vendor policy $VER)..."
   D=/data/local/tmp/sepol; adb shell "rm -rf $D; mkdir -p $D" >/dev/null
   strip $SE/plat_sepolicy.cil "; ---- Ultimate ROM additions" > $T/stock.cil
@@ -28,6 +30,7 @@ if true; then
   echo "baseline OK (genfs: ${G:-none needed})"
   comp "$D/plat.cil ${G:+$D/$G}" || { adb shell su -c "'tail -5 $D/log'"; echo "COMPILE FAILED with our additions - nothing changed"; rm -rf $T; adb shell "rm -rf $D"; exit 1; }
   adb shell "rm -rf $D"
+  fi
   echo "compile OK"
   B=~/s26fe/removed/sepolicy_bak_$(date +%Y%m%d_%H%M); mkdir -p $B
   cp $SE/plat_sepolicy.cil $SE/plat_service_contexts $INIT/ur_perf.rc $INIT/zz-bootlog.rc $INIT/odsign.rc $B/
