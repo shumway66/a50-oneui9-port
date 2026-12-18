@@ -240,6 +240,12 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - Removed leftover debug `voldprobe.sh` + `voldprobe.rc` from the system tree.
 - SuSFS v2.4.0 in KernelSU (`kernelsu` branch, KernelSU `legacy-4.14-susfs`) and SukiSU (`sukisu` branch).
 - **App icon**: Ultimate ROM app (URUpdater 1.3) uses the Performance Reloaded emblem from rammaster's boot logo (square + round icons committed under updater/app/src/main/res/mipmap-*).
+- **Watchdog 60s -> 150s** (`services.jar`, `tools/watchdog_patch.sh`): S26 FE KnoxGuard blocks system_server
+  startup ~77s every boot (`StartKnoxGuard took 76770ms`) waiting for `vendor.samsung.hardware.kg30.ISehKg30`,
+  which no A51 vendor ships (stock A51 has no KG HAL either). With the stock 60s watchdog that kills system_server
+  on fresh installs under enforcing (and permissive was close: pre_watchdog fired). KnoxGuard itself is not modified;
+  only `Watchdog.getInstance()` + `SettingsObserver.onChange()` defaults (0xea60 -> 0x249f0). Plus
+  service_contexts label for the kg30 name so the lookup isn't SELinux-denied.
 - **VoLTE fixed** (two parts):
   1. `telephony-common.jar` (md5 39a9e85a): `RILUtils.IsApAssistSupported()` -> `return false`. S26 telephony
      packs the cid into the data profileId (`cid<<11`, IMS profile 2 + cid 3 -> 6146) when AP-assist is on
