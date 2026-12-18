@@ -1,0 +1,2 @@
+# Ultimate ROM: S26 binaries whose labels lived in the S26 vendor policy (see config/sepolicy/ur.cil)
+/system/bin/mediacodeclist_generator  u:object_r:mediaserver_exec:s0

@@ -33,9 +33,19 @@ if true; then
   cp $SE/plat_sepolicy.cil $SE/plat_service_contexts $INIT/ur_perf.rc $INIT/zz-bootlog.rc $INIT/odsign.rc $B/
   cp $T/plat.cil $SE/plat_sepolicy.cil
   strip $SE/plat_service_contexts "# Ultimate ROM: S26 services" > $T/sc; cat $H/config/sepolicy/ur_service_contexts >> $T/sc
-  cp $T/sc $SE/plat_service_contexts; rm -rf $T
+  cp $T/sc $SE/plat_service_contexts
+  strip $SE/plat_file_contexts "# Ultimate ROM: S26 binaries" > $T/fc; cat $H/config/sepolicy/ur_file_contexts >> $T/fc
+  cp $T/fc $SE/plat_file_contexts; rm -rf $T
   echo "backup in $B"
 fi
+# the image builder stamps labels from its own file_contexts list (SCTX in build_rom.sh)
+eval "$(grep -E '^(SCTX|SFC|SYS_FC)=' ~/Documents/build_rom.sh 2>/dev/null)"; BFC=${SCTX:-${SFC:-$SYS_FC}}
+if [ -n "$BFC" ] && [ -f "$BFC" ]; then
+  grep -v '^#' $H/config/sepolicy/ur_file_contexts | while read -r path label; do
+    [ -z "$path" ] && continue
+    grep -q "^${path//./\\.} " "$BFC" && sed -i "s#^${path//./\\.} .*#$path $label#" "$BFC" || echo "$path $label" >> "$BFC"
+  done; echo "build labels updated: $BFC ($(grep -c mediacodeclist $BFC) mediacodeclist line)"
+else echo "WARNING: couldn't find the system file_contexts used by build_rom.sh - tell Claude"; fi
 sed -i 's/seclabel u:r:shell:s0/seclabel u:r:ur_script:s0/; s/exec u:r:shell:s0 /exec u:r:ur_script:s0 /' \
   $INIT/ur_perf.rc $INIT/zz-bootlog.rc $INIT/odsign.rc
 echo "shell labels left in our rc files: $(grep -c 'u:r:shell:s0' $INIT/ur_perf.rc $INIT/zz-bootlog.rc $INIT/odsign.rc | awk -F: '{s+=$2} END{print s}')"
