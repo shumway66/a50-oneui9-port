@@ -37,3 +37,6 @@
 (allow vendor_init vendor_rmnet_prop (property_service (set)))
 (allow vendor_init vendor_wda_prop (property_service (set)))
 (allow vendor_init vendor_df_prop (property_service (set)))
+
+; camera (priv_app, uid 10060) uses Samsung SNAP HAL (A51 vendor) - seen under enforcing 2.6.4-test2
+(allow priv_app hal_snap_service (service_manager (find)))
