@@ -1,0 +1,3 @@
+# Ultimate ROM: S26 apps with OEM uids whose seapp entry lived in the S26 vendor policy
+# kgclient (uid 5959 oem_5959): without an entry zygote aborts it (fresh-install restart loop, 2.6.4-test5)
+user=oem_5959 seinfo=platform name=com.samsung.android.kgclient domain=platform_app type=app_data_file levelFrom=all

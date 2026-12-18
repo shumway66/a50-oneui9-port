@@ -38,7 +38,9 @@ if true; then
   strip $SE/plat_service_contexts "# Ultimate ROM: S26 services" > $T/sc; cat $H/config/sepolicy/ur_service_contexts >> $T/sc
   cp $T/sc $SE/plat_service_contexts
   strip $SE/plat_file_contexts "# Ultimate ROM: S26 binaries" > $T/fc; cat $H/config/sepolicy/ur_file_contexts >> $T/fc
-  cp $T/fc $SE/plat_file_contexts; rm -rf $T
+  cp $T/fc $SE/plat_file_contexts
+  strip $SE/plat_seapp_contexts "# Ultimate ROM: S26 apps with OEM uids" > $T/sa; cat $H/config/sepolicy/ur_seapp_contexts >> $T/sa
+  cp $T/sa $SE/plat_seapp_contexts; rm -rf $T
   echo "backup in $B"
 fi
 # the image builder stamps labels from its own file_contexts list (SCTX in build_rom.sh)
