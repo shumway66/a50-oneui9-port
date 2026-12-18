@@ -42,10 +42,12 @@ if true; then
   echo "backup in $B"
 fi
 # the image builder stamps labels from its own file_contexts list (SCTX in build_rom.sh)
-eval "$(grep -E '^(SCTX|SFC|SYS_FC)=' ~/Documents/build_rom.sh 2>/dev/null)"; BFC=${SCTX:-${SFC:-$SYS_FC}}
+eval "$(grep -E '^(WORK|SYSCFG)=' ~/Documents/build_rom.sh 2>/dev/null)"; BFC=${BFC:-$SYSCFG/system_file_contexts}
+# build list writes paths as the image sees them; match the style of an existing entry (/system/bin/... or /system/system/bin/...)
+PFX=""; grep -qE "^/system/system/bin/" "$BFC" 2>/dev/null && PFX="/system"
 if [ -n "$BFC" ] && [ -f "$BFC" ]; then
   grep -v '^#' $H/config/sepolicy/ur_file_contexts | while read -r path label; do
-    [ -z "$path" ] && continue
+    [ -z "$path" ] && continue; path="$PFX$path"
     grep -q "^${path//./\\.} " "$BFC" && sed -i "s#^${path//./\\.} .*#$path $label#" "$BFC" || echo "$path $label" >> "$BFC"
   done; echo "build labels updated: $BFC ($(grep -c mediacodeclist $BFC) mediacodeclist line)"
 else echo "WARNING: couldn't find the system file_contexts used by build_rom.sh - tell Claude"; fi
