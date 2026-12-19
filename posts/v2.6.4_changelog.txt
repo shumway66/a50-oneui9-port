@@ -6,6 +6,7 @@ Ultimate ROM v2.6.4 (One UI 9 / Android 17, S26 FE port for Galaxy A50)
   download) - for main, KernelSU and SukiSU.
 - Kernels: SIO is now the default I/O scheduler right from boot.
 - More reliable first boot: the system no longer risks restarting while KnoxGuard waits on startup (watchdog margin).
+- Release artwork by Amind.
 - New charging screen (phone off + charger) by Gollo99. In memory of Gollo99 - my partner in building ROMs for
   every A-series phone since the A20.
 
