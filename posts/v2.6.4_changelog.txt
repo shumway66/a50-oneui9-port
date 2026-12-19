@@ -12,7 +12,8 @@ Ultimate ROM v2.6.4 (One UI 9 / Android 17, S26 FE port for Galaxy A50)
 Known issues:
 - Boot still takes about 75 s longer than it should (KnoxGuard waits on a secure component the A50 lacks). Harmless.
 - Colour adjustment: no Greyscale option (the other colour filters work, including on video and camera).
-- [CHECK] Root modules: a few may not work under Enforcing - use the Permissive kernel if one of yours breaks.
+- Root modules: tested under Enforcing with ihateads, SuSFS, Tricky Store and Zygisk. If an ad-block module breaks
+  internet right after you enable it, reboot once. If a module still misbehaves, use the Permissive kernel.
 - Camera: the first tap on Effects > Face can close the camera. Reopen it and it works.
 
 Tips:
