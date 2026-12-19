@@ -1,0 +1,20 @@
+Ultimate ROM v2.6.4 (One UI 9 / Android 17, S26 FE port for Galaxy A50)
+
+- SELinux is now Enforcing out of the box - a big security step for this port. Banking/security-sensitive apps see a
+  normal, locked-down system. Fresh installs, VoLTE/HD+, Wi-Fi calling, camera, Bluetooth, fingerprint and face all tested.
+- Every kernel option now comes in two flavours: Enforcing (default, shipped in the ROM) and Permissive (separate
+  download) - for main, KernelSU and SukiSU.
+- Kernels: SIO is now the default I/O scheduler right from boot.
+- More reliable first boot: the system no longer risks restarting while KnoxGuard waits on startup (watchdog margin).
+- New charging screen (phone off + charger) by Gollo99. In memory of Gollo99 - my partner in building ROMs for
+  every A-series phone since the A20.
+
+Known issues:
+- Boot still takes about 75 s longer than it should (KnoxGuard waits on a secure component the A50 lacks). Harmless.
+- Colour adjustment: no Greyscale option (the other colour filters work, including on video and camera).
+- [CHECK] Root modules: a few may not work under Enforcing - use the Permissive kernel if one of yours breaks.
+- [CHECK] Camera: first tap on Effects > Face can close the camera (still the case?).
+
+Tips:
+- Upgrading from 2.6.3: dirty flash is fine. A fresh install needs Format Data (F2FS).
+- Dirty flash and no VoLTE icon on a SIM? Settings > General management > Reset > Reset network settings.
