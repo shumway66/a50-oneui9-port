@@ -44,3 +44,7 @@
 ; system_suspend waits for bpf.progs_loaded; without read it never starts -> watchdog restart loop on
 ; fresh install under enforcing (2.6.4-test4 bootcap). get_prop equivalent:
 (allow system_suspend bpf_progs_loaded_prop (file (read open getattr map)))
+; S26 FE vold_prepare_subdirs creates /data/vendor_ce/<user>/wifi as vendor_data_file; the A51 vendor policy only lets it
+; read/write/relabelfrom that type, so under enforcing the mkdir fails -> "vold_prepare_subdirs failed" -> framework
+; destroys user 0 storage -> Samsung vold panics (fresh-install bootloop).
+(allow vold_prepare_subdirs vendor_data_file (dir (create getattr setattr search relabelto)))
