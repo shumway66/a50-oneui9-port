@@ -240,6 +240,12 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - Removed leftover debug `voldprobe.sh` + `voldprobe.rc` from the system tree.
 - SuSFS v2.4.0 in KernelSU (`kernelsu` branch, KernelSU `legacy-4.14-susfs`) and SukiSU (`sukisu` branch).
 - **App icon**: Ultimate ROM app (URUpdater 1.3) uses the Performance Reloaded emblem from rammaster's boot logo (square + round icons committed under updater/app/src/main/res/mipmap-*).
+- **SELinux enforcing: fresh install boots** (2.6.4-test9). Root cause chain: S26 FE `vold_prepare_subdirs` creates
+  `/data/vendor_ce/0/wifi` as `vendor_data_file`, which the A51 vendor policy doesn't allow (no create/setattr) ->
+  "vold_prepare_subdirs failed" -> framework destroys user 0 CE storage -> Samsung vold refuses and writes sysrq-c
+  ("occur the panic instead of fscrypt_destroy_user_storage") -> reboot loop. Fix: `ur.cil` rule
+  `(allow vold_prepare_subdirs vendor_data_file (dir (create getattr setattr search relabelto)))`.
+  Together with the kg30 service label, watchdog 150s, mediacodeclist label, system_suspend bpf prop, kgclient seapp.
 - **Watchdog 60s -> 150s** (`services.jar`, `tools/watchdog_patch.sh`): S26 FE KnoxGuard blocks system_server
   startup ~77s every boot (`StartKnoxGuard took 76770ms`) waiting for `vendor.samsung.hardware.kg30.ISehKg30`,
   which no A51 vendor ships (stock A51 has no KG HAL either). With the stock 60s watchdog that kills system_server
