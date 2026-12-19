@@ -13,7 +13,7 @@ Known issues:
 - Boot still takes about 75 s longer than it should (KnoxGuard waits on a secure component the A50 lacks). Harmless.
 - Colour adjustment: no Greyscale option (the other colour filters work, including on video and camera).
 - [CHECK] Root modules: a few may not work under Enforcing - use the Permissive kernel if one of yours breaks.
-- [CHECK] Camera: first tap on Effects > Face can close the camera (still the case?).
+- Camera: the first tap on Effects > Face can close the camera. Reopen it and it works.
 
 Tips:
 - Upgrading from 2.6.3: dirty flash is fine. A fresh install needs Format Data (F2FS).
