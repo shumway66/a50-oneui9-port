@@ -22,3 +22,12 @@ Known issues:
 Tips:
 - Upgrading from 2.6.3: dirty flash is fine. A fresh install needs Format Data (ext4 or F2FS both work).
 - Dirty flash and no VoLTE icon on a SIM? Settings > General management > Reset > Reset network settings.
+
+Downloads (Ultimate ROM 2.6.4):
+- Recovery zip: Ultimate_Rom_OneUI9_A50_v2.6.4.zip - MD5 526a7eae485976468e374b890c2d3566
+- Odin (AP slot only, leave BL/CP/CSC empty, never flash another vbmeta on a set-up phone):
+  - KernelSU:                AP_UltimateROM_OneUI9_A50_v2.6.4_ksu.tar.md5       - MD5 06f0bf510d15696e3839a11879240bdd
+  - KernelSU + Format Data:  AP_UltimateROM_OneUI9_A50_v2.6.4_ksu_wipe.tar.md5  - MD5 13fd2eb7b2c54fa1e7cf6e290fd26371
+  - SukiSU:                  AP_UltimateROM_OneUI9_A50_v2.6.4_sukisu.tar.md5    - MD5 643c4564859df2268ec0b72744d426f4
+  - Main (patch with APatch):AP_UltimateROM_OneUI9_A50_v2.6.4_main.tar.md5      - MD5 289d861c205d87a47e4f354a9c071bdf
+  All Odin tars carry the Enforcing kernels.
