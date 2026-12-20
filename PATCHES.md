@@ -265,3 +265,13 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - **Known issue (boot time)**: ~100 s extra at boot: S26 KnoxGuard (KG30) asks the TEE for its TA state,
   the A50/A51 TEE lacks that TA -> 4x 25 s `TimeoutException: getTAStateResponse`. KnoxGuard is not
   modified/spoofed (project rule). Same on all root options.
+
+## Open: Samsung Camera Effects crash (next camera task)
+- Symptom: Effects > Filters, then switching tab (e.g. Face) closes the camera the first time; reopening works.
+- Cause (Dec 20 2026): SecEffectGridProcessor.release() (live filter thumbnails, libcamera_effect_processor_jni.so)
+  -> eglDestroyContext -> Mali r38p1 crash; with destroy skipped (tools/camfix_test.sh + config/camfix shim via
+  wrap.<pkg>, works under enforcing) it becomes heap corruption (GraphicBuffer freed while the driver still holds it,
+  Samsung NV21 fmt 286 EglImage). Not fixable by feature flags (SUPPORT_DOWNLOAD_FILTER / NO_THUMBNAIL_STREAM tested)
+  or an outside shim. Mali r38p1 is the newest for 9611.
+- Next: test older Samsung Camera builds (One UI 7/8, similar Exynos) whose effect engine may use a buffer path the
+  A50/A51 graphics stack handles.
