@@ -4,6 +4,7 @@ Ultimate ROM v2.6.4 (One UI 9 / Android 17, S26 FE port for Galaxy A50)
   normal, locked-down system. Fresh installs, VoLTE/HD+, Wi-Fi calling, camera, Bluetooth, fingerprint and face all tested.
 - Every kernel option now comes in two flavours: Enforcing (default, shipped in the ROM) and Permissive (separate
   download) - for main, KernelSU and SukiSU.
+- APatch works too (Enforcing): patch the main kernel's boot.img in the APatch app ("Select a boot image to patch").
 - Kernels: SIO is now the default I/O scheduler right from boot.
 - More reliable first boot: the system no longer risks restarting while KnoxGuard waits on startup (watchdog margin).
 - Release artwork by Amind.
