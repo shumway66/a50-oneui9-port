@@ -11,6 +11,23 @@
   "kernels": [
     {
       "id": "",
+      "selinux": "enforcing",
+      "name": "Ultimate Kernel",
+      "version": "20261219",
+      "date": "2026-12-19",
+      "filename": "Ultimate_Kernel_A50_Enforcing_20261219.zip",
+      "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_Enforcing_20261219.zip",
+      "md5": "4f09ce34ebdb5dbb678bc3922d480c61",
+      "size": 21546009,
+      "changelog": "Ultimate Kernel A50 - Dec 19 2026 - Now in two flavours for every root option (main/APatch, KernelSU, SukiSU): Enforcing (default, shipped in Ultimate ROM 2.6.4) and Permissive (if a module or app needs it) - SELinux: removed the forced-permissive override; Enforcing kernels run a fully enforcing system - SIO is the default I/O scheduler from boot (faster small-file reads on the A50's UFS) - SuSFS v2.4.0 kept in KernelSU and SukiSU",
+      "boot_img": {
+        "filename": "Ultimate_Kernel_A50_Enforcing_20261219_boot.img",
+        "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_Enforcing_20261219_boot.img",
+        "md5": "560674d519d5e4316c760c45df1b5daf"
+      }
+    },
+    {
+      "id": "",
       "name": "Ultimate Kernel",
       "version": "20261212",
       "date": "2026-12-12",
