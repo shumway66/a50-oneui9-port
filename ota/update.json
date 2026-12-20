@@ -28,19 +28,15 @@
     },
     {
       "id": "",
+      "selinux": "permissive",
       "name": "Ultimate Kernel",
-      "version": "20261212",
-      "date": "2026-12-12",
-      "filename": "Ultimate_Kernel_A50_20261212.zip",
-      "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_20261212.zip",
-      "md5": "a6e8e4bfc92d15b8992835f26fe74eaf",
-      "size": 21547966,
-      "changelog": "- MGLRU (multi-gen LRU) memory management: fewer app reloads on 4 GB (backport from SOVR kernel, GPL - thanks SOVR Technologies) - Upstream workingset/refault and zsmalloc fixes - KernelSU / SukiSU: fixed version number (managers rejected the kernel)",
-      "boot_img": {
-        "filename": "Ultimate_Kernel_A50_20261212_boot.img",
-        "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_20261212_boot.img",
-        "md5": "b3c82e61af7d7387d01123c66249fc0a"
-      }
+      "version": "20261219",
+      "date": "2026-12-19",
+      "filename": "Ultimate_Kernel_A50_Permissive_20261219.zip",
+      "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_Permissive_20261219.zip",
+      "md5": "b7207947bf4c353f00b78c94c2f706fd",
+      "size": 21548562,
+      "changelog": "Ultimate Kernel A50 - Dec 19 2026 - Now in two flavours for every root option (main/APatch, KernelSU, SukiSU): Enforcing (default, shipped in Ultimate ROM 2.6.4) and Permissive (if a module or app needs it) - SELinux: removed the forced-permissive override; Enforcing kernels run a fully enforcing system - SIO is the default I/O scheduler from boot (faster small-file reads on the A50's UFS) - SuSFS v2.4.0 kept in KernelSU and SukiSU"
     },
     {
       "id": "KSU",
