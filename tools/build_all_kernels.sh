@@ -11,7 +11,7 @@ for b in ultimate-a50 kernelsu sukisu; do
   for mode in -p ""; do
     t0=$(date +%s); ./build_ultimate.sh $mode > /tmp/kb_$b.log 2>&1
     z=$(ls -t out/*.zip 2>/dev/null | head -1)
-    if [ -n "$z" ] && [ $(stat -c %Y "$z") -ge $t0 ]; then cp -f "$z" $R/ && echo "OK $b ${mode:-enforcing}: $(basename $z) ($(( ($(date +%s)-t0)/60 )) min)"
+    if [ -n "$z" ] && [ $(stat -c %Y "$z") -ge $t0 ]; then cp -f "$z" $R/ && cp -f out/boot.img "$R/$(basename "${z%.zip}").boot.img" && echo "OK $b ${mode:-enforcing}: $(basename $z) ($(( ($(date +%s)-t0)/60 )) min)"
     else echo "!! $b ${mode:-enforcing} FAILED - see /tmp/kb_$b.log"; tail -5 /tmp/kb_$b.log; fi
   done
 done

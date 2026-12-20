@@ -16,6 +16,8 @@ public class Ota {
 
     /** Kernel entries: id (variant tag in uname, e.g. "KSU"; "" = main build), name for the card. */
     public boolean kernel, recovery, manager; public String id = "", name = "";
+    /** Kernels: "enforcing" or "permissive" (SELinux flavour of the build). */
+    public String selinux = "permissive";
     public java.util.List<Ota> managers = new java.util.ArrayList<>();    // "managers" (root manager APKs)
     public String bootUrl, bootFile;   // kernels: plain boot.img for patching in APatch (main kernel only)
     public java.util.List<Ota> kernels = new java.util.ArrayList<>();     // on the ROM entry: "kernels" in update.json
@@ -40,6 +42,7 @@ public class Ota {
             JSONObject k = ks.getJSONObject(n);
             Ota x = new Ota(); x.kernel = true;
             x.id = k.optString("id", ""); x.name = k.optString("name", "Ultimate Kernel");
+            x.selinux = k.optString("selinux", "permissive").toLowerCase();   // entries before 2.6.4 were permissive builds
             x.version = k.getString("version");               // build date, e.g. 20261130
             x.versionCode = Integer.parseInt(x.version.replaceAll("\\D", ""));
             x.date = k.optString("date"); x.url = k.getString("url"); x.md5 = k.getString("md5").toLowerCase();
@@ -82,8 +85,14 @@ public class Ota {
         return m.find() ? Integer.parseInt(m.group(2)) : 0;
     }
 
-    /** This kernel is the one running (same variant tag). */
-    public boolean isRunning() { return kernel && id.equalsIgnoreCase(String.valueOf(runningKernelId())); }
+    /** SELinux flavour of the running kernel: permissive builds boot with androidboot.selinux=permissive. */
+    public static String runningSelinux() {
+        return "permissive".equalsIgnoreCase(prop("ro.boot.selinux")) ? "permissive" : "enforcing";
+    }
+    /** This kernel is the one running (same variant tag and same SELinux flavour). */
+    public boolean isRunning() {
+        return kernel && id.equalsIgnoreCase(String.valueOf(runningKernelId())) && selinux.equals(runningSelinux());
+    }
     /** Update available: ROM newer than installed, or the running kernel variant has a newer build. */
     public boolean isNewer() {
         if (recovery || manager) return false;   // installed recovery can't be read from Android; offered, never nagged

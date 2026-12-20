@@ -132,7 +132,8 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             int kd = Ota.runningKernelDate(); String kid = Ota.runningKernelId();
             String t = "v" + Ota.prop("ro.ur.version") + "  \u2022  patch " + Ota.prop("ro.build.version.security_patch")
-                + "\n" + (kid == null ? "Stock / other kernel" : "Ultimate Kernel " + (kid.isEmpty() ? "" : kid + " ") + kd);
+                + "\n" + (kid == null ? "Stock / other kernel" : "Ultimate Kernel " + (kid.isEmpty() ? "" : kid + " ") + kd)
+                + "  \u2022  SELinux " + (Ota.runningSelinux().equals("permissive") ? "Permissive" : "Enforcing");
             ui.post(() -> cur.setText(t)); }).start();
 
         // bottom navigation
@@ -174,7 +175,14 @@ public class MainActivity extends Activity {
         for (LinearLayout l : new LinearLayout[]{homeList, kernelList, dlList}) while (l.getChildCount() > 2) l.removeViewAt(2);
         boolean any = o.isNewer(), kNew = false;
         new Card(o, homeList);
-        for (Ota k : o.kernels) { new Card(k, kernelList); kNew |= k.isNewer(); }
+        for (String mode : new String[]{"enforcing", "permissive"}) {
+            boolean head = false;
+            for (Ota k : o.kernels) {
+                if (!k.selinux.equals(mode)) continue;
+                if (!head) { kernelList.addView(section(mode.equals("enforcing") ? "ENFORCING \u2022 DEFAULT, MORE SECURE" : "PERMISSIVE \u2022 IF A MODULE OR APP NEEDS IT")); head = true; }
+                new Card(k, kernelList); kNew |= k.isNewer();
+            }
+        }
         if (o.kernels.isEmpty()) kernelList.addView(text("\nNo kernels published yet.", 14, SUB, MED));
         if (!o.recoveries.isEmpty()) { dlList.addView(section("RECOVERIES")); for (Ota r : o.recoveries) new Card(r, dlList); }
         if (!o.managers.isEmpty()) { dlList.addView(section("ROOT MANAGERS")); for (Ota r : o.managers) new Card(r, dlList); }
@@ -192,7 +200,7 @@ public class MainActivity extends Activity {
         final String key;   // one download per entry (DownloadService key)
 
         Card(Ota o, LinearLayout target) {
-            ota = o; key = o.kernel ? "dl_k_" + o.id : o.recovery ? "dl_r_" + o.id : o.manager ? "dl_m_" + o.id : "dl";
+            ota = o; key = o.kernel ? "dl_k_" + o.id + "_" + o.selinux : o.recovery ? "dl_r_" + o.id : o.manager ? "dl_m_" + o.id : "dl";
             LinearLayout c = card();
             LinearLayout top = new LinearLayout(MainActivity.this); top.setGravity(Gravity.CENTER_VERTICAL);
             TextView name = text("", 19, TEXT, BOLD); top.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
@@ -220,7 +228,7 @@ public class MainActivity extends Activity {
                 big.setText(o.version);
                 boolean upToDate = o.isRunning() && o.versionCode <= Ota.runningKernelDate();
                 if (o.isNewer()) { badge = "NEW"; bc = GREEN; } else if (o.isRunning()) badge = "INSTALLED";
-                st = new String[][]{{"Root", o.id.isEmpty() ? "APatch" : o.id}, {"Size", size},
+                st = new String[][]{{"Root", o.id.isEmpty() ? "APatch" : o.id}, {"SELinux", o.selinux.equals("permissive") ? "Permissive" : "Enforcing"}, {"Size", size},
                     {"Status", o.isNewer() ? "Update" : upToDate ? "Current" : "Available", String.valueOf(o.isNewer() ? GREEN : TEXT)}};
                 info.setText(o.changelog);
             } else {

@@ -20,5 +20,9 @@ variant has a newer build. Kernel installs flash the zip in recovery without tou
 ]
 ```
 
-Publish with `bash tools/release_kernel.sh <id|main> "<name>" <zip> <changelog.txt>`.
+Each kernel entry has `"selinux": "enforcing"|"permissive"` (missing = permissive, older builds). The app (1.4.0+)
+lists an ENFORCING and a PERMISSIVE section and matches the running kernel by tag + `ro.boot.selinux`.
+
+Publish one with `bash tools/release_kernel.sh <id|main> "<name>" <zip> <changelog.txt> [enforcing|permissive]`,
+or all six from ~/ukernels/release with `bash tools/release_all_kernels.sh posts/kernel_<date>.txt`.
 Build tagged variants with `UR_TAG=KSU` (any tag) set before `build.sh`.
