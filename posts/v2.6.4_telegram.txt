@@ -1,0 +1,26 @@
+🚀 Ultimate ROM v2.6.4 is out! (One UI 9 / Android 17 for Galaxy A50)
+
+🔒 SELinux ENFORCING out of the box — a real security step for this port. Fresh installs, VoLTE/HD+, Wi-Fi calling, camera, Bluetooth, fingerprint & face all tested.
+🧩 Every kernel now in two flavours: Enforcing (default, in the ROM) + Permissive (separate download) — main/APatch, KernelSU and SukiSU. The Ultimate ROM app (1.4.0) shows both.
+✅ Root tested under Enforcing: KernelSU, SukiSU, APatch + modules (SuSFS, Tricky Store, Zygisk, ihateads).
+⚡ SIO I/O scheduler is now the kernel default from boot.
+🛠 More reliable first boot (no more risk of a restart while KnoxGuard starts up).
+🎨 Release artwork by Amind.
+🔌 New charging screen by Gollo99 — in memory of Gollo99, my partner in building ROMs for every A-series phone since the A20. 🕊
+
+⚠️ Known: first tap on Camera > Effects > Face may close the camera (reopen = works). Boot ~75 s longer than it should (harmless). GPS first fix can take a minute or two outdoors — keep Google Location Accuracy on.
+💡 Ad-block module kills internet right after enabling? Reboot once. A module still misbehaves? Use the Permissive kernel.
+💡 From 2.6.3: dirty flash is fine. Fresh install: Format Data (ext4 or F2FS).
+
+📦 Recovery zip: <ZIP LINK>
+md5 526a7eae485976468e374b890c2d3566
+
+🔧 Odin (AP slot only, BL/CP/CSC empty) — all with Enforcing kernels:
+• APatch: <MAIN TAR LINK>  md5 289d861c205d87a47e4f354a9c071bdf
+• KernelSU: <KSU TAR LINK>  md5 06f0bf510d15696e3839a11879240bdd
+• SukiSU: <SUKISU TAR LINK>  md5 643c4564859df2268ec0b72744d426f4
+• KernelSU + clean install (⚠️ formats data): <KSU WIPE TAR LINK>  md5 13fd2eb7b2c54fa1e7cf6e290fd26371
+
+🔓 Permissive kernels: revenuerocketpro.com/rom or the Ultimate ROM app.
+In-app ROM update follows once SourceForge uploads are back.
+Thanks to Amind, rammaster, Vijaykailash and all the testers 🙏
