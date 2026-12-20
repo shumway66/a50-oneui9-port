@@ -1,0 +1,30 @@
+[B]Ultimate Kernel A50 — 20261219[/B]
+Galaxy A50 (SM-A505), Linux 4.14.357 (OpenELA). For Ultimate ROM One UI 9 / Android 17.
+
+[B]What's new[/B]
+[LIST]
+[*][B]SELinux Enforcing[/B]: the old forced-permissive override is gone. Every kernel now comes in two flavours:
+[LIST]
+[*][B]Enforcing[/B] (default, shipped in Ultimate ROM 2.6.4) — a properly locked-down system.
+[*][B]Permissive[/B] — for anyone whose root module or app needs it.
+[/LIST]
+[*][B]SIO[/B] is now the default I/O scheduler from boot (best small-file performance on the A50's UFS in our benchmarks).
+[*]SuSFS v2.4.0 kept in the KernelSU and SukiSU builds.
+[/LIST]
+Tested under Enforcing: fresh installs, VoLTE/HD+, Wi-Fi calling, camera, Bluetooth, fingerprint/face, and root with KernelSU, SukiSU and APatch (modules incl. ihateads, SuSFS, Tricky Store, Zygisk). If an ad-block module breaks internet right after you enable it, reboot once.
+
+Check which you're on: [CODE]getenforce[/CODE] or Settings > About phone > Software information > SE for Android status.
+
+[B]Variants[/B]
+[LIST]
+[*]Main (patch with APatch) — Enforcing MD5: [CODE]4f09ce34ebdb5dbb678bc3922d480c61[/CODE] · Permissive MD5: [CODE]b7207947bf4c353f00b78c94c2f706fd[/CODE]
+[*]KernelSU — Enforcing MD5: [CODE]2fea824cc394d9585916202d8079182c[/CODE] · Permissive MD5: [CODE]6b6c37af35f6677d3488987c41320c4c[/CODE]
+[*]SukiSU — Enforcing MD5: [CODE]1d639bf9be0bb46a18ae3bdba513e036[/CODE] · Permissive MD5: [CODE]f1eea8b9faf92b7f034c14c820d8e784[/CODE]
+[/LIST]
+APatch: a ready boot.img of the Enforcing main kernel is on the download page (MD5 [CODE]560674d519d5e4316c760c45df1b5daf[/CODE]). Patch it in the APatch app with "Select a boot image to patch", then flash the patched image in recovery.
+
+[URL=https://www.revenuerocketpro.com/rom][B]Download Ultimate Kernel A50[/B][/URL]
+Also in the Ultimate ROM app (1.4.0 shows Enforcing and Permissive sections and updates you within your flavour).
+
+[B]Source[/B]
+[URL=https://github.com/shumway66/android_kernel_samsung_exynos9610_mint]github.com/shumway66/android_kernel_samsung_exynos9610_mint[/URL] (branches ultimate-a50, kernelsu, sukisu). Enforcing = default build, Permissive = build.sh -p.
