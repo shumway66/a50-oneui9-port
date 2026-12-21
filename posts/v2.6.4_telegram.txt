@@ -14,13 +14,13 @@
 💡 From 2.6.3: dirty flash is fine. Fresh install: Format Data (ext4 or F2FS).
 
 📦 Recovery zip: <ZIP LINK>
-md5 526a7eae485976468e374b890c2d3566
+md5 e952743546ac1087a71be0b2e548bf97
 
 🔧 Odin (AP slot only, BL/CP/CSC empty) — all with Enforcing kernels:
-• APatch: <MAIN TAR LINK>  md5 289d861c205d87a47e4f354a9c071bdf
-• KernelSU: <KSU TAR LINK>  md5 06f0bf510d15696e3839a11879240bdd
-• SukiSU: <SUKISU TAR LINK>  md5 643c4564859df2268ec0b72744d426f4
-• KernelSU + clean install (⚠️ formats data): <KSU WIPE TAR LINK>  md5 13fd2eb7b2c54fa1e7cf6e290fd26371
+• APatch: <MAIN TAR LINK>  md5 835df09c877e0c8523f9d602631a0124
+• KernelSU: <KSU TAR LINK>  md5 ab78f43fc87945193629ba0d254bb477
+• SukiSU: <SUKISU TAR LINK>  md5 896347c4a62cbeed522907cbd78295a4
+• KernelSU + clean install (⚠️ formats data): <KSU WIPE TAR LINK>  md5 9bba5a5ac2bf2bf6439e42b0dce2f289
 
 🔓 Permissive kernels: revenuerocketpro.com/rom or the Ultimate ROM app.
 In-app ROM update follows once SourceForge uploads are back.
