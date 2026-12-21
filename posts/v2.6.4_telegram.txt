@@ -3,6 +3,7 @@
 🔒 SELinux ENFORCING out of the box — a real security step for this port. Fresh installs, VoLTE/HD+, Wi-Fi calling, camera, Bluetooth, fingerprint & face all tested.
 🧩 Every kernel now in two flavours: Enforcing (default, in the ROM) + Permissive (separate download) — main/APatch, KernelSU and SukiSU. The Ultimate ROM app (1.4.0) shows both.
 ✅ Root tested under Enforcing: KernelSU, SukiSU, APatch + modules (SuSFS, Tricky Store, Zygisk, ihateads).
+📞 Calls: proximity fixed — the screen no longer stays black during calls (thanks Amind & Ahmad for the reports).
 ⚡ SIO I/O scheduler is now the kernel default from boot.
 🛠 More reliable first boot (no more risk of a restart while KnoxGuard starts up).
 🎨 Release artwork by Amind.
