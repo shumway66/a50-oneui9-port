@@ -240,6 +240,12 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - Removed leftover debug `voldprobe.sh` + `voldprobe.rc` from the system tree.
 - SuSFS v2.4.0 in KernelSU (`kernelsu` branch, KernelSU `legacy-4.14-susfs`) and SukiSU (`sukisu` branch).
 - **App icon**: Ultimate ROM app (URUpdater 1.3) uses the Performance Reloaded emblem from rammaster's boot logo (square + round icons committed under updater/app/src/main/res/mipmap-*).
+- **Call proximity fixed** (vendor `etc/sensors/hals.conf`: `sensors.inputvirtual.so` removed). With the A51
+  vendor's touch-based virtual sensors (Hover Proximity, Touch Pocket) present, the S26 FE sensorservice's ProToS
+  ("Ear Hover Proximity Sensor") takes over call proximity (DisplayPowerProximityStateController is on its earsense
+  allow list) and relies on touchscreen ear detection the A50's touch IC doesn't have -> screen stuck black or never
+  off during calls. Without the plugin, calls use the A50's real STK3031 proximity sensor. Tested Dec 21 (APatch module
+  config/ur_noprotos_test.zip): off when covered, on when uncovered.
 - **SELinux enforcing: fresh install boots** (2.6.4-test9). Root cause chain: S26 FE `vold_prepare_subdirs` creates
   `/data/vendor_ce/0/wifi` as `vendor_data_file`, which the A51 vendor policy doesn't allow (no create/setattr) ->
   "vold_prepare_subdirs failed" -> framework destroys user 0 CE storage -> Samsung vold refuses and writes sysrq-c
