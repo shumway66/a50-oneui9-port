@@ -11,6 +11,7 @@
 
 ⚠️ Known: first tap on Camera > Effects > Face may close the camera (reopen = works). Boot ~75 s longer than it should (harmless). GPS first fix can take a minute or two outdoors — keep Google Location Accuracy on.
 💡 Ad-block module kills internet right after enabling? Reboot once. A module still misbehaves? Use the Permissive kernel.
+💡 Chrome stuck on a blank page while other browsers work? Apps > Chrome > Storage > Clear storage.
 💡 From 2.6.3: dirty flash is fine. Fresh install: Format Data (ext4 or F2FS).
 
 📦 Recovery zip: <ZIP LINK>

@@ -21,6 +21,7 @@ Known issues:
 - Camera: the first tap on Effects > Face can close the camera. Reopen it and it works.
 
 Tips:
+- Chrome just sits on a blank page (other browsers fine)? Settings > Apps > Chrome > Storage > Clear storage.
 - Upgrading from 2.6.3: dirty flash is fine. A fresh install needs Format Data (ext4 or F2FS both work).
 - Dirty flash and no VoLTE icon on a SIM? Settings > General management > Reset > Reset network settings.
 
