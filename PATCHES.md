@@ -281,3 +281,12 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
   or an outside shim. Mali r38p1 is the newest for 9611.
 - Next: test older Samsung Camera builds (One UI 7/8, similar Exynos) whose effect engine may use a buffer path the
   A50/A51 graphics stack handles.
+
+## Vendor provenance re-audit (after v2.6.4) - tools/kangaudit.sh, tools/vendor_destock.sh
+- Full hash audit of system + vendor against Fresh's files, each match then checked against official Samsung
+  firmware only (A50/A505F/A50s stock, A51 stock, M21, S26 FE stock).
+- Vendor: 8 files matched Fresh and no official firmware (survived the v2.0 rebuild from the pre-v2.0 vendor):
+  - Bluetooth HAL stack (bluetooth@1.0-service, -impl, bluetooth@1.0.so, libbt-vendor.so x2) -> replaced with A51 stock.
+  - radio@1.5, radio@1.6, radio.config@1.3 HIDL libs -> deleted (referenced only by each other; RIL uses radio <=1.4
+    + Samsung radio@2.x). A51 stock keeps these in the system VNDK apex, not vendor.
+- Result: 0 vendor files that are Fresh-only. Originals kept off-repo in ~/cmp/fresh_match_removed (undo: vendor_destock.sh undo).
