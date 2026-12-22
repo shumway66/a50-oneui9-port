@@ -290,3 +290,6 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
   - radio@1.5, radio@1.6, radio.config@1.3 HIDL libs -> deleted (referenced only by each other; RIL uses radio <=1.4
     + Samsung radio@2.x). A51 stock keeps these in the system VNDK apex, not vendor.
 - Result: 0 vendor files that are Fresh-only. Originals kept off-repo in ~/cmp/fresh_match_removed (undo: vendor_destock.sh undo).
+- Full re-run after v2.6.5 (system + vendor, 9006 files), official sources: A50/A505F/A50s/A505W stock, A51 stock,
+  M21, S26 FE stock + S741B CSC OXM/OWO: **0 files that match Fresh without also being official Samsung firmware.**
+  The 256 CSC carrier files were Samsung's S26 FE CSC (identical in both ROMs because both use stock CSC).
