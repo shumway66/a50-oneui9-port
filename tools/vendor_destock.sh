@@ -2,7 +2,12 @@
 # vendor_destock.sh check|apply|undo
 # Replaces the 8 vendor files that match Fresh but no official firmware with A51 stock copies.
 V=~/cmp/v17; B=~/cmp/fresh_match_removed; K=~/SuperRs-Kitchen_Linux-64_v3.2.2.2
-SRC="$K/superr_a51 $HOME/a51stock $K/superr_m21"
+# A51 stock VNDK apex (radio HIDL libs live there on stock, not in vendor)
+X=~/cmp/a51_vndk
+if [ ! -d $X/lib64 ]; then A=$K/superr_a51/system/system/apex/com.android.vndk.current.apex
+  mkdir -p $X && unzip -o -q "$A" apex_payload.img -d $X && debugfs -R "rdump /lib64 $X" $X/apex_payload.img 2>/dev/null
+  echo "unpacked A51 VNDK apex: $(ls $X/lib64 2>/dev/null | wc -l) libs"; fi
+SRC="$K/superr_a51 $HOME/a51stock $K/superr_m21 $X"
 FILES="lib64/android.hardware.radio.config@1.3.so lib64/android.hardware.radio@1.5.so lib64/android.hardware.radio@1.6.so
 bin/hw/android.hardware.bluetooth@1.0-service lib64/hw/android.hardware.bluetooth@1.0-impl.so lib64/android.hardware.bluetooth@1.0.so
 lib/libbt-vendor.so lib64/libbt-vendor.so"
