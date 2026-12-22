@@ -299,3 +299,7 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
   denied for system_app (logpersistd_logging_prop is userdebug/eng-only in policy).
 - Cause: system build.prop had ro.debuggable=1 on a user build (debug leftover), so Settings enabled the logpersist
   controller. Fix: ro.debuggable=0 (as stock user builds). Also closes the debuggable-build security gap.
+
+## System tracing restored (next build after 2.6.6)
+- Traceur (Developer options > System tracing) was missing: lost in an early debloat. Restored from stock S26 FE
+  system/app/Traceur (APK only, no stock oat). Perms 755/644.
