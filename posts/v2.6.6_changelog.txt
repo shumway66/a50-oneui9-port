@@ -5,3 +5,7 @@ Ultimate ROM v2.6.6 (One UI 9 / Android 17, S26 FE port for Galaxy A50) - hotfix
 - Everything else as 2.6.5 (clean vendor, SELinux Enforcing, dual-flavour kernels).
 
 Update: dirty flash over 2.6.x is fine, or update from the Ultimate ROM app.
+
+- New: Private space (Ultimate ROM app 1.4.1 > Tools > Set up Private space, root needed once). A locked, hidden area
+  for private apps and second accounts, opened from the app drawer. Secure Folder itself can't work: Samsung blocks it
+  on unlocked phones ("Unauthorized software is installed").
