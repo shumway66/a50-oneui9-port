@@ -1,0 +1,29 @@
+🚀 Ultimate ROM v2.6.5 is out! (One UI 9 / Android 17 for Galaxy A50)
+
+🔒 SELinux ENFORCING out of the box — a real security step for this port. Fresh installs, VoLTE/HD+, Wi-Fi calling, camera, Bluetooth, fingerprint & face all tested.
+🧩 Every kernel now in two flavours: Enforcing (default, in the ROM) + Permissive (separate download) — main/APatch, KernelSU and SukiSU. The Ultimate ROM app (1.4.0) shows both.
+✅ Root tested under Enforcing: KernelSU, SukiSU, APatch + modules (SuSFS, Tricky Store, Zygisk, ihateads).
+📞 Calls: proximity fixed — the screen no longer stays black during calls (thanks Amind & Ahmad for the reports).
+⚡ SIO I/O scheduler is now the kernel default from boot.
+🔵 Vendor: Bluetooth HAL now from official A51 stock firmware, unused radio libs removed (provenance audit).
+🛠 More reliable first boot (no more risk of a restart while KnoxGuard starts up).
+🎨 Release artwork by Amind.
+🔌 New charging screen by Gollo99 — in memory of Gollo99, my partner in building ROMs for every A-series phone since the A20. 🕊
+
+⚠️ Known: first tap on Camera > Effects > Face may close the camera (reopen = works). Boot ~75 s longer than it should (harmless). GPS first fix can take a minute or two outdoors — keep Google Location Accuracy on.
+💡 Ad-block module kills internet right after enabling? Reboot once. A module still misbehaves? Use the Permissive kernel.
+💡 Chrome stuck on a blank page while other browsers work? Apps > Chrome > Storage > Clear storage.
+💡 From 2.6.3: dirty flash is fine. Fresh install: Format Data (ext4 or F2FS).
+
+📦 Recovery zip: <ZIP LINK>
+md5 <MD5>
+
+🔧 Odin (AP slot only, BL/CP/CSC empty) — all with Enforcing kernels:
+• APatch: <MAIN TAR LINK>  md5 <MD5>
+• KernelSU: <KSU TAR LINK>  md5 <MD5>
+• SukiSU: <SUKISU TAR LINK>  md5 <MD5>
+• KernelSU + clean install (⚠️ formats data): <KSU WIPE TAR LINK>  md5 <MD5>
+
+🔓 Permissive kernels: revenuerocketpro.com/rom or the Ultimate ROM app.
+In-app ROM update follows once SourceForge uploads are back.
+Thanks to Amind, rammaster, Vijaykailash and all the testers 🙏
