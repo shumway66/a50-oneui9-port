@@ -1,0 +1,6 @@
+Ultimate ROM v2.6.7 (One UI 9 / Android 17, S26 FE port for Galaxy A50)
+
+- Restored: System tracing (Settings > Developer options > System tracing) - was missing since an early debloat.
+- Everything else as 2.6.6 (clean vendor, Developer options fix, Private space, SELinux Enforcing, dual-flavour kernels).
+
+Update: dirty flash over 2.6.x is fine, or update from the Ultimate ROM app.
