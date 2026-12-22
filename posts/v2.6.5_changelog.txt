@@ -28,10 +28,10 @@ Tips:
 - Dirty flash and no VoLTE icon on a SIM? Settings > General management > Reset > Reset network settings.
 
 Downloads (Ultimate ROM 2.6.5):
-- Recovery zip: Ultimate_Rom_OneUI9_A50_v2.6.5.zip - MD5 <MD5>
+- Recovery zip: Ultimate_Rom_OneUI9_A50_v2.6.5.zip - MD5 3ca0f8dc559ab2ac82ad7718d20a32e5
 - Odin (AP slot only, leave BL/CP/CSC empty, never flash another vbmeta on a set-up phone):
-  - KernelSU:                AP_UltimateROM_OneUI9_A50_v2.6.5_ksu.tar.md5       - MD5 <MD5>
-  - KernelSU + Format Data:  AP_UltimateROM_OneUI9_A50_v2.6.5_ksu_wipe.tar.md5  - MD5 <MD5>
-  - SukiSU:                  AP_UltimateROM_OneUI9_A50_v2.6.5_sukisu.tar.md5    - MD5 <MD5>
-  - Main (patch with APatch):AP_UltimateROM_OneUI9_A50_v2.6.5_main.tar.md5      - MD5 <MD5>
+  - KernelSU:                AP_UltimateROM_OneUI9_A50_v2.6.5_ksu.tar.md5       - MD5 86c6f91dae97a08d4982f096d8bde2e1
+  - KernelSU + Format Data:  AP_UltimateROM_OneUI9_A50_v2.6.5_ksu_wipe.tar.md5  - MD5 ff666156c9d1ac7919ed4ca0cce11ce1
+  - SukiSU:                  AP_UltimateROM_OneUI9_A50_v2.6.5_sukisu.tar.md5    - MD5 ce2d04d4b746eca9b10334fc413207e0
+  - Main (patch with APatch):AP_UltimateROM_OneUI9_A50_v2.6.5_main.tar.md5      - MD5 a6ca5f53f456f4d86f07b85f5b4e698c
   All Odin tars carry the Enforcing kernels.
