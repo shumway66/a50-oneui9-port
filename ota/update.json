@@ -171,31 +171,31 @@
   "odin": [
     {
       "name": "KernelSU (root built in)",
-      "filename": "AP_UltimateROM_OneUI9_A50_v2.6.2_ksu.tar.md5",
-      "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.2_ksu.tar.md5/download",
-      "md5": "cfb5d8cc72dccab4faabdce5a67b43ba",
-      "size": 4824627275
+      "filename": "AP_UltimateROM_OneUI9_A50_v2.6.5_ksu.tar.md5",
+      "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_ksu.tar.md5/download",
+      "md5": "86c6f91dae97a08d4982f096d8bde2e1",
+      "size": 4824258635
     },
     {
       "name": "KernelSU + formats data (clean install)",
-      "filename": "AP_UltimateROM_OneUI9_A50_v2.6.2_ksu_wipe.tar.md5",
-      "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.2_ksu_wipe.tar.md5/download",
-      "md5": "b6ce6aac71ccc9ff510bc9ec13aba0f7",
-      "size": 4824627280
+      "filename": "AP_UltimateROM_OneUI9_A50_v2.6.5_ksu_wipe.tar.md5",
+      "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_ksu_wipe.tar.md5/download",
+      "md5": "ff666156c9d1ac7919ed4ca0cce11ce1",
+      "size": 4824258640
     },
     {
       "name": "SukiSU (root built in)",
-      "filename": "AP_UltimateROM_OneUI9_A50_v2.6.2_sukisu.tar.md5",
-      "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.2_sukisu.tar.md5/download",
-      "md5": "bfb51b09d4448bc9e6e0fc3ca9a347ce",
-      "size": 4824729678
+      "filename": "AP_UltimateROM_OneUI9_A50_v2.6.5_sukisu.tar.md5",
+      "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_sukisu.tar.md5/download",
+      "md5": "ce2d04d4b746eca9b10334fc413207e0",
+      "size": 4824361038
     },
     {
       "name": "APatch (patch boot in the APatch app)",
-      "filename": "AP_UltimateROM_OneUI9_A50_v2.6.2_main.tar.md5",
-      "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.2_main.tar.md5/download",
-      "md5": "86bd082541695d96f686f3f226bde6ce",
-      "size": 4824586316
+      "filename": "AP_UltimateROM_OneUI9_A50_v2.6.5_main.tar.md5",
+      "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_main.tar.md5/download",
+      "md5": "a6ca5f53f456f4d86f07b85f5b4e698c",
+      "size": 4824197196
     }
   ],
   "odin_vbmeta": {
