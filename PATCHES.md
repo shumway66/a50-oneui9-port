@@ -293,3 +293,9 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - Full re-run after v2.6.5 (system + vendor, 9006 files), official sources: A50/A505F/A50s/A505W stock, A51 stock,
   M21, S26 FE stock + S741B CSC OXM/OWO: **0 files that match Fresh without also being official Samsung firmware.**
   The 256 CSC carrier files were Samsung's S26 FE CSC (identical in both ROMs because both use stock CSC).
+
+## Developer options crash under enforcing (fixed in 2.6.6)
+- Settings crashed opening Developer options: AbstractLogpersistPreferenceController sets persist.logd.logpersistd.buffer,
+  denied for system_app (logpersistd_logging_prop is userdebug/eng-only in policy).
+- Cause: system build.prop had ro.debuggable=1 on a user build (debug leftover), so Settings enabled the logpersist
+  controller. Fix: ro.debuggable=0 (as stock user builds). Also closes the debuggable-build security gap.
