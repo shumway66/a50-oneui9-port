@@ -15,14 +15,14 @@
 💡 Chrome stuck on a blank page while other browsers work? Apps > Chrome > Storage > Clear storage.
 💡 From 2.6.3: dirty flash is fine. Fresh install: Format Data (ext4 or F2FS).
 
-📦 Recovery zip: <ZIP LINK>
+📦 Recovery zip: https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.6.5.zip/download
 md5 3ca0f8dc559ab2ac82ad7718d20a32e5
 
 🔧 Odin (AP slot only, BL/CP/CSC empty) — all with Enforcing kernels:
-• APatch: <MAIN TAR LINK>  md5 a6ca5f53f456f4d86f07b85f5b4e698c
-• KernelSU: <KSU TAR LINK>  md5 86c6f91dae97a08d4982f096d8bde2e1
-• SukiSU: <SUKISU TAR LINK>  md5 ce2d04d4b746eca9b10334fc413207e0
-• KernelSU + clean install (⚠️ formats data): <KSU WIPE TAR LINK>  md5 ff666156c9d1ac7919ed4ca0cce11ce1
+• APatch: https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_main.tar.md5/download  md5 a6ca5f53f456f4d86f07b85f5b4e698c
+• KernelSU: https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_ksu.tar.md5/download  md5 86c6f91dae97a08d4982f096d8bde2e1
+• SukiSU: https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_sukisu.tar.md5/download  md5 ce2d04d4b746eca9b10334fc413207e0
+• KernelSU + clean install (⚠️ formats data): https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_ksu_wipe.tar.md5/download  md5 ff666156c9d1ac7919ed4ca0cce11ce1
 
 🔓 Permissive kernels: revenuerocketpro.com/rom or the Ultimate ROM app.
 In-app ROM update follows once SourceForge uploads are back.
