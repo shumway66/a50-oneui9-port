@@ -303,3 +303,25 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 ## System tracing restored (next build after 2.6.6)
 - Traceur (Developer options > System tracing) was missing: lost in an early debloat. Restored from stock S26 FE
   system/app/Traceur (APK only, no stock oat). Perms 755/644.
+
+## Camera Effects > Face first-tap crash - ROOT CAUSE FOUND (not fixable; parked) - Dec 23
+- Symptom: first tap on Effects > Face closes Samsung Camera; reopen works. Filters also freeze on pick.
+- Tombstone chain (com.sec.android.app.camera): a GraphicBuffer (NV21, format 286) is torn down while still
+  referenced -> use-after-free. Manifests in whichever thread touches the freed buffer first:
+  - RenderThread: libhwui GrDirectContext::performDeferredCleanup (Skia idle GPU purge) -> jumps into freed heap.
+  - main thread: libGLES_mali -> RefBase::decStrong -> libui GraphicBuffer::~GraphicBuffer ->
+    __aarch64_ldadd8_acq_rel / __ubsan_handle_sub_overflow on freed memory.
+- Why: the A50's Mali blob (libGLES_mali.so, vendor/lib64/egl) is the newest Samsung shipped - Android 14 / One UI 6
+  era (Exynos 9610 was abandoned at A14). Our system runs the real S26 FE **Android 17** graphics libs
+  (libui/libgui/libnativewindow/libhwui/libutils). The GraphicBuffer/RefBase buffer-lifetime ABI changed between
+  A14 and A17, so the A14 Mali driver and the A17 libui disagree on the NV21 buffer refcount -> UAF.
+- Confirmed by comparing to Fresh's ROM: Fresh is Android 14 (SDK 34, a50dd/essi:14/A505FDDS3AYB3) with One UI 9
+  apps/theme on top - it keeps the native A14 graphics libs that match the A14 Mali blob, so it never hits this.
+  libGLES_mali.so is byte-identical (5a1202cfca47) in both; only the A17-vs-A14 system graphics libs differ.
+  Ultimate ROM is the genuine A17 port; Fresh is an A14 base reskinned.
+- Not fixable cheaply: can't swap in A14 libui (ABI-incompatible with our A17 framework -> bootloop); no
+  A17-compatible Mali blob exists for Exynos 9610; a GraphicBuffer ABI shim between A17 userspace and the A14
+  driver would be a huge project. Parked as a known issue (Face works on reopen; normal camera/preview fine).
+- Experiment (camera/shim, not shipped): a build-id-guarded in-process patcher no-op'd
+  hwui performDeferredCleanup and the libui UBSan trap. It only moved the crash between threads (same root UAF),
+  so it was reverted; the shipped libcamshim.so stays MediaPlayer-forward only.
