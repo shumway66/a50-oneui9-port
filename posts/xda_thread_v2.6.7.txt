@@ -2,7 +2,7 @@
 [SIZE=5]One UI 9 / Android 17 for the Galaxy A50 (SM-A505)[/SIZE]
 [SIZE=4]Ported from the Galaxy S26 FE[/SIZE]
 
-[SIZE=5][B]Current version: 2.6.6[/B][/SIZE]
+[SIZE=5][B]Current version: 2.6.7[/B][/SIZE]
 [URL=https://www.revenuerocketpro.com/rom][B]www.revenuerocketpro.com/rom[/B][/URL]  |  [URL=https://www.revenuerocketpro.ca/rom][B]www.revenuerocketpro.ca/rom[/B][/URL][/CENTER]
 
 [SIZE=5][B]About[/B][/SIZE]
@@ -23,7 +23,12 @@ Ultimate ROM brings the Galaxy S26 FE system (One UI 9.0, Android 17) to the Gal
 [*]Google apps and Play Store built in
 [/LIST]
 
-[SIZE=5][B]What's new in 2.6.6[/B][/SIZE]
+[SIZE=5][B]What's new in 2.6.7[/B][/SIZE]
+[LIST]
+[*]Restored: System tracing (Developer options > System tracing)
+[/LIST]
+
+[SIZE=5][B]2.6.6[/B][/SIZE]
 [LIST]
 [*]Fixed: Settings crashed when opening Developer options (thanks Amind)
 [*]Security: the system is no longer marked as debuggable (as on stock)
@@ -68,8 +73,8 @@ Ultimate ROM brings the Galaxy S26 FE system (One UI 9.0, Android 17) to the Gal
 [SIZE=5][B]Downloads[/B][/SIZE]
 All files, kernels and the APatch boot.img: [URL=https://www.revenuerocketpro.com/rom]www.revenuerocketpro.com/rom[/URL] (mirror: [URL=https://www.revenuerocketpro.ca/rom]www.revenuerocketpro.ca/rom[/URL])
 
-[B]Recovery zip 2.6.6[/B]: [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.6.6.zip/download]Ultimate_Rom_OneUI9_A50_v2.6.6.zip[/URL]
-md5: ee8551969295d713611e6fb2d53d25f2
+[B]Recovery zip 2.6.7[/B]: [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.6.7.zip/download]Ultimate_Rom_OneUI9_A50_v2.6.7.zip[/URL]
+md5: 65ff447eb05f7782fe6f9fa9aac56bb5
 
 [B]Odin tars 2.6.5[/B] (Enforcing kernels; update to 2.6.6 from the Ultimate ROM app afterwards):
 [LIST]
