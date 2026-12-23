@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 T=--target=aarch64-linux-android29
 CXX=${CXX:-clang++}
-mkdir -p out && cp "$1" out/libmedia.so
+mkdir -p out "$3" && cp "$1" out/libmedia.so
 # No sysroot needed: freestanding source, only libmedia linked. dl_iterate_phdr/mprotect/
 # __android_log_print are left undefined (no --no-undefined) and resolved at load time.
 "$CXX" $T -std=c++17 -O2 -fPIC -shared -nostdlib -fuse-ld=lld -fno-exceptions -fno-rtti \
