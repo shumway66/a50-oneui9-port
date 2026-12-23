@@ -123,6 +123,6 @@ APatch: patch the main kernel's boot.img in the APatch app ("Select a boot image
 [/LIST]
 
 [SIZE=5][B]Telegram[/B][/SIZE]
-Updates, support and test builds: <TELEGRAM LINK>
+Updates, support and test builds: https://t.me/ultimate_Pie2
 
 [SIZE=2][I]Flashing custom firmware is at your own risk. Back up your data first. This ROM is not affiliated with Samsung.[/I][/SIZE]
