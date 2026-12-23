@@ -2,3 +2,7 @@
 *.apk
 *.so
 *.zip
+
+adb
+updater/build/
+updater/*.idsig
