@@ -1,0 +1,53 @@
+==========================================================================
+ (A) "Credits & provenance" block — paste into your XDA OP (BBCode)
+==========================================================================
+
+[SIZE=5][B]Credits & provenance[/B][/SIZE]
+Ultimate ROM is built from the official Samsung Galaxy S26 FE (SM-S741B) system and a
+vendor rebuilt entirely from official Samsung firmware (Galaxy A50 / A505F, A51, M21,
+S26 FE), hash-verified file by file. The full port kit, patch notes and the audit
+scripts are public:
+[LIST]
+[*]Port kit, patches, audit tools: [URL=https://github.com/shumway66/a50-oneui9-port]github.com/shumway66/a50-oneui9-port[/URL] (see PATCHES.md)
+[*]Kernel: [URL=https://github.com/shumway66/android_kernel_samsung_exynos9610_mint]github.com/shumway66/android_kernel_samsung_exynos9610_mint[/URL]
+[/LIST]
+
+[B]Provenance audit.[/B] [B]tools/kangaudit.sh[/B] hashes every file in system + vendor and
+checks each one against official Samsung firmware. Current result: [B]0 files[/B] that
+match any other ROM without also being byte-identical to official Samsung firmware
+(9,006 files audited). Anyone can run it and verify.
+
+[B]Upstream credits.[/B] Mint kernel base (TenSeventy7); MGLRU backport (SOVR Technologies,
+GPL); KernelSU, SukiSU-Ultra, APatch, SuSFS and OrangeFox developers; and every tester
+who sent logs. If I have missed a credit, tell me and I will add it.
+
+[B]If you believe a specific file is yours:[/B] please name the exact file and path and I
+will check it and remove or replace it, the same way I found and replaced 8 of my own
+leftover vendor files from an earlier build. A specific claim gets a specific fix.
+
+
+==========================================================================
+ (B) Reusable mod-facing reply — paste/PM when a thread is locked on a report
+==========================================================================
+
+Hi, thanks for looking into this.
+
+I take credit and originality seriously, so I've published a full, reproducible provenance
+audit of this ROM: tools/kangaudit.sh (in github.com/shumway66/a50-oneui9-port) hashes
+every file in system and vendor and compares each against official Samsung firmware. The
+current result is 0 files that match any other ROM without also being byte-identical to
+official Samsung firmware, across 9,006 files. The script and all changes (PATCHES.md) are
+public and anyone can re-run them.
+
+When I was previously told some vendor files resembled another ROM, I audited it myself,
+found 8 Bluetooth/radio files that had carried over from an older build of my own vendor,
+and replaced them with official Samsung-firmware copies within a day — documented in the
+repo. So I act on specifics quickly.
+
+Could I ask that any theft claim be held to the same standard of proof I'm being asked to
+meet: that the reporter identify the specific file(s) and path(s) they believe are theirs?
+A named file I can verify and address; a general accusation I can't, and repeated unsupported
+reports leading to thread locks aren't really fair to either of us. I'm happy to cooperate
+fully with anything specific.
+
+Thanks for your time.
