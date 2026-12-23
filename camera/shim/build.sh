@@ -6,7 +6,8 @@ cd "$(dirname "$0")"
 T=--target=aarch64-linux-android29
 mkdir -p out && cp "$1" out/libmedia.so
 clang++ $T -std=c++17 -O2 -fPIC -shared -nostdlib -fuse-ld=lld -fno-exceptions -fno-rtti \
-  -Wl,-soname,libcamshim.so -Wl,--no-undefined -Lout camshim.cpp -lmedia -o "$3/libcamshim.so"
+  -Wl,-soname,libcamshim.so -Wl,--no-undefined -Lout camshim.cpp -lmedia -ldl -lc -llog \
+  -o "$3/libcamshim.so"
 cp "$2" "$3/libsecimaging_pdk.camera.samsung.so"
 patchelf --add-needed libcamshim.so "$3/libsecimaging_pdk.camera.samsung.so"
 md5sum "$3"/*.so
