@@ -2,9 +2,9 @@
 <!--
   camera-feature.xml — Ultimate ROM (Samsung Galaxy A50, One UI 9 / Android 17 port)
   Base: stock Samsung Galaxy A50 (SM-A505F) firmware cameradata/camera-feature.xml, verbatim.
-  Plus Single Take (lite), re-sourced verbatim from stock Samsung Galaxy A51 (SM-A515F) firmware --
-  the A50's closest sibling (same Exynos 9611 generation / Single Take Lite feature set);
-  only the mode order is adjusted (A51's 5 -> 4) to fit the A50's free mode slot.
+  Plus Single Take (lite), re-sourced verbatim from stock Samsung Galaxy A51 (SM-A515F) firmware,
+  the A50's closest sibling (same Exynos 9611 generation, Single Take Lite feature set);
+  only the mode order is adjusted (A51 order 5 becomes 4) to fit the A50's free mode slot.
   All content is Samsung's own (A50 + A51 stock firmware). No other-ROM content.
 -->
 <resources>
