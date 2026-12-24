@@ -71,12 +71,13 @@ Ultimate ROM brings the Galaxy S26 FE system (One UI 9.0, Android 17) to the Gal
 [/LIST]
 
 [SIZE=5][B]Downloads[/B][/SIZE]
-Everything is on the official site: [URL=https://ultimaterom.ca][B]ultimaterom.ca[/B][/URL] — ROM, kernels, recoveries and the APatch boot image.
+Grab everything — ROM, kernels, recoveries and the APatch boot image — from the official site and hit Download there:
+[CENTER][SIZE=4][URL=https://ultimaterom.ca][B]» ultimaterom.ca «[/B][/URL][/SIZE][/CENTER]
 
-[B]Recovery zip 2.6.7[/B]: [URL=https://ultimaterom.ca/dl/rom]Download[/URL]
-md5: 65ff447eb05f7782fe6f9fa9aac56bb5
+MD5s for verification:
+[B]Recovery zip 2.6.7[/B] — md5 65ff447eb05f7782fe6f9fa9aac56bb5
 
-[B]Odin tars 2.6.5[/B] (Enforcing kernels; update to 2.6.7 from the Ultimate ROM app afterwards) — [URL=https://ultimaterom.ca/dl/tars][B]download all four[/B][/URL]:
+[B]Odin tars 2.6.5[/B] (Enforcing kernels; update to 2.6.7 from the Ultimate ROM app afterwards):
 [LIST]
 [*]KernelSU — md5 86c6f91dae97a08d4982f096d8bde2e1
 [*]KernelSU + clean install ([B]formats data, everything on the phone is erased[/B]) — md5 ff666156c9d1ac7919ed4ca0cce11ce1
