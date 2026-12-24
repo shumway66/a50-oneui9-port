@@ -325,3 +325,11 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - Experiment (camera/shim, not shipped): a build-id-guarded in-process patcher no-op'd
   hwui performDeferredCleanup and the libui UBSan trap. It only moved the crash between threads (same root UAF),
   so it was reverted; the shipped libcamshim.so stays MediaPlayer-forward only.
+
+## camera-feature.xml rebuilt from stock A50 (kang re-source) - Dec 24
+- The shipped camera-feature.xml carried A50 camera tuning from the M12 port lineage (traced to Fresh;
+  it even had "<!-- fresh: true -->" comments). Re-sourced from scratch.
+- New file = stock Samsung Galaxy A50 (SM-A505F) firmware cameradata/camera-feature.xml, VERBATIM
+  (<resources> body byte-identical to a505f_stock), plus a provenance header comment only.
+- 100% Samsung's own A50 config for this exact hardware; zero other-ROM content. Modes: Live focus, Photo,
+  Video, Pro(Lite), Panorama, Night, Super slow-mo, Slow-mo, Hyperlapse. Stock A51/M21/S26 FE kept for audit.
