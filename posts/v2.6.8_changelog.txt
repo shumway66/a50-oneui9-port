@@ -1,0 +1,5 @@
+Ultimate ROM v2.6.8 — Samsung Galaxy A50 (One UI 9 / Android 17)
+
+- Camera configuration (camera-feature.xml) rebuilt entirely from official Samsung firmware — stock Galaxy A50 (SM-A505F) plus Single Take sourced from stock Galaxy A51 (SM-A515F). 100% Samsung, no other-ROM content.
+- All camera modes verified on-device: Photo, Video, Pro, Single Take, Panorama, Night, Slow-mo, Super Slow-mo, Hyperlapse, Live Focus.
+- Build-pipeline hardening so releases can't ship a truncated image.
