@@ -71,18 +71,19 @@ Ultimate ROM brings the Galaxy S26 FE system (One UI 9.0, Android 17) to the Gal
 [/LIST]
 
 [SIZE=5][B]Downloads[/B][/SIZE]
-All files, kernels and the APatch boot.img: [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/][B]SourceForge project files[/B][/URL]
+Everything is on the official site: [URL=https://ultimaterom.ca][B]ultimaterom.ca[/B][/URL] — ROM, kernels, recoveries and the APatch boot image.
 
-[B]Recovery zip 2.6.7[/B]: [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.6.7.zip/download]Ultimate_Rom_OneUI9_A50_v2.6.7.zip[/URL]
+[B]Recovery zip 2.6.7[/B]: [URL=https://ultimaterom.ca/dl/rom]Download[/URL]
 md5: 65ff447eb05f7782fe6f9fa9aac56bb5
 
-[B]Odin tars 2.6.5[/B] (Enforcing kernels; update to 2.6.6 from the Ultimate ROM app afterwards):
+[B]Odin tars 2.6.5[/B] (Enforcing kernels; update to 2.6.7 from the Ultimate ROM app afterwards) — [URL=https://ultimaterom.ca/dl/tars][B]download all four[/B][/URL]:
 [LIST]
-[*]KernelSU: [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_ksu.tar.md5/download]AP_UltimateROM_OneUI9_A50_v2.6.5_ksu.tar.md5[/URL] (md5 86c6f91dae97a08d4982f096d8bde2e1)
-[*]KernelSU + clean install ([B]formats data, everything on the phone is erased[/B]): [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_ksu_wipe.tar.md5/download]AP_UltimateROM_OneUI9_A50_v2.6.5_ksu_wipe.tar.md5[/URL] (md5 ff666156c9d1ac7919ed4ca0cce11ce1)
-[*]SukiSU: [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_sukisu.tar.md5/download]AP_UltimateROM_OneUI9_A50_v2.6.5_sukisu.tar.md5[/URL] (md5 ce2d04d4b746eca9b10334fc413207e0)
-[*]APatch (main kernel, patch it yourself): [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/AP_UltimateROM_OneUI9_A50_v2.6.5_main.tar.md5/download]AP_UltimateROM_OneUI9_A50_v2.6.5_main.tar.md5[/URL] (md5 a6ca5f53f456f4d86f07b85f5b4e698c)
+[*]KernelSU — md5 86c6f91dae97a08d4982f096d8bde2e1
+[*]KernelSU + clean install ([B]formats data, everything on the phone is erased[/B]) — md5 ff666156c9d1ac7919ed4ca0cce11ce1
+[*]SukiSU — md5 ce2d04d4b746eca9b10334fc413207e0
+[*]APatch (main kernel, patch it yourself) — md5 a6ca5f53f456f4d86f07b85f5b4e698c
 [/LIST]
+[B]Kernels &amp; recovery[/B]: [URL=https://ultimaterom.ca/rom/]ultimaterom.ca/rom[/URL]
 
 [SIZE=5][B]Kernels[/B][/SIZE]
 Ultimate Kernel A50: main (for APatch), KernelSU and SukiSU-Ultra (with SuSFS), each in [B]Enforcing[/B] (default, more secure) and [B]Permissive[/B] (only if a module or app needs it). Download and switch them in the Ultimate ROM app or on the website.
