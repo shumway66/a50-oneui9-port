@@ -3,7 +3,7 @@
 [SIZE=4]Ported from the Galaxy S26 FE[/SIZE]
 
 [SIZE=5][B]Current version: 2.6.7[/B][/SIZE]
-[URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/][B]Download on SourceForge[/B][/URL][/CENTER]
+[URL=https://ultimaterom.ca][B]ultimaterom.ca[/B][/URL]  ·  [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/][B]Download on SourceForge[/B][/URL][/CENTER]
 
 [SIZE=5][B]About[/B][/SIZE]
 Ultimate ROM brings the Galaxy S26 FE system (One UI 9.0, Android 17) to the Galaxy A50, on the 4.14 [B]Ultimate Kernel A50[/B]. The vendor is built only from official Samsung firmware (Galaxy A50, A51, M21 and S26 FE) and checked file by file against it. The audit scripts are public in the repo.
@@ -121,7 +121,7 @@ APatch: patch the main kernel's boot.img in the APatch app ("Select a boot image
 [*][B]Gollo99[/B]: charging screen and param work. In memory of Gollo99, my partner in building ROMs for every A-series phone since the A20.
 [*][B]Amind[/B]: release artwork, testing and bug reports
 [*][B]rammaster[/B]: boot logo, app icon and testing
-[*][B]Ahmad Sharif[/B], [B]Easy Send[/B], Vijaykailash and every tester who sent logs
+[*][B]Easy Send[/B] and [B]Ahmad Sharif[/B] — tireless testing and bug reports; Vijaykailash and every tester who sent logs
 [*][B]SOVR Technologies[/B]: MGLRU backport (GPL)
 [*]KernelSU, SukiSU-Ultra, APatch, SuSFS and OrangeFox developers
 [*]Samsung for One UI
