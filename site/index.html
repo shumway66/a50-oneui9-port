@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate ROM — One UI 9 / Android 17 for the Galaxy A50</title>
+<meta name="description" content="Ultimate ROM: a real Android 17 (One UI 9) port of the Galaxy S26 FE system for the Samsung Galaxy A50, with the Ultimate Kernel A50.">
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#11151f; --card:#151a26; --line:#222a3a;
+    --text:#e8edf6; --muted:#9aa6bd; --accent:#4c8dff; --accent2:#7c5cff;
+    --good:#3ddc97; --warn:#ffcc66; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:600;padding:12px 22px;border-radius:12px;border:0;cursor:pointer;transition:transform .08s ease,opacity .2s}
+  .btn:hover{opacity:.92;text-decoration:none;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn.sm{padding:9px 16px;font-size:.92rem}
+  .tag{display:inline-block;background:rgba(76,141,255,.14);color:#9ec1ff;border:1px solid rgba(76,141,255,.3);padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.3px}
+
+  /* hero */
+  header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+    background:radial-gradient(1200px 500px at 70% -10%,rgba(124,92,255,.22),transparent 60%),radial-gradient(900px 500px at 10% 0%,rgba(76,141,255,.18),transparent 55%),var(--bg)}
+  .hero-inner{padding:70px 0 60px;text-align:center}
+  .logo{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:800;letter-spacing:-1px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo span{color:var(--text);-webkit-text-fill-color:var(--text)}
+  .sub{color:var(--muted);font-size:clamp(1rem,2.5vw,1.25rem);margin-top:10px}
+  .hero-badges{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  section{padding:54px 0}
+  section h2{font-size:1.6rem;margin-bottom:6px}
+  section .lead{color:var(--muted);margin-bottom:26px}
+
+  .grid{display:grid;gap:16px}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  .cols-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.cols-3,.cols-2{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{font-size:1.05rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* downloads */
+  .dl{display:flex;flex-direction:column;gap:12px}
+  .dl-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;flex-wrap:wrap}
+  .dl-row .name{font-weight:600}
+  .dl-row .name small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+
+  /* changelog */
+  .log{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 22px}
+  .log .ver{border-bottom:1px solid var(--line);padding:18px 0}
+  .log .ver:last-child{border-bottom:0}
+  .log .ver h4{font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  .log .ver ul{margin:10px 0 0 18px;color:var(--muted);font-size:.95rem}
+  .log .ver li{margin:3px 0}
+
+  ul.features{list-style:none}
+  li.ok::before{content:"✓";color:var(--good);font-weight:800;margin-right:9px}
+  li.kn::before{content:"!";color:var(--warn);font-weight:800;margin-right:11px;margin-left:2px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.9rem;text-align:center;background:var(--bg2)}
+  .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  .disc{font-size:.82rem;opacity:.75;max-width:620px;margin:10px auto 0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="logo">Ultimate<span> ROM</span></div>
+    <div class="sub">One UI 9 · Android 17 for the Samsung Galaxy A50 — ported from the Galaxy S26 FE</div>
+    <div class="hero-badges">
+      <span class="tag">Current build: v2.6.7</span>
+      <span class="tag">SELinux Enforcing</span>
+      <span class="tag">KernelSU · SukiSU · APatch</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#downloads">⬇ Download</a>
+      <a class="btn ghost" href="https://t.me/ultimate_Pie2" target="_blank" rel="noopener">Join on Telegram</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>A real Android 17 on the A50</h2>
+    <p class="lead">Ultimate ROM brings the genuine Galaxy S26 FE system — One UI 9.0, Android 17 — to the Galaxy A50, running on the 4.14 Ultimate Kernel A50. The vendor is built entirely from official Samsung firmware and hash-audited file by file; the full port kit and audit scripts are public.</p>
+    <div class="grid cols-3">
+      <div class="card"><h3>🚀 Fast &amp; smooth</h3><p>One UI 9 with quick app launches and fluid UI — testers report it running smoother than stock A50.</p></div>
+      <div class="card"><h3>🔒 Secure by default</h3><p>Ships SELinux Enforcing, so banking and security-sensitive apps see a normal, locked-down system.</p></div>
+      <div class="card"><h3>🧩 Root your way</h3><p>KernelSU, SukiSU-Ultra or APatch — every kernel in Enforcing and Permissive flavours.</p></div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section id="downloads">
+    <h2>Downloads</h2>
+    <p class="lead">All files are hosted on SourceForge. Updating from 2.6.x? A dirty flash is fine, or use the in-ROM Ultimate ROM app.</p>
+    <div class="dl">
+      <div class="dl-row">
+        <div class="name">Recovery zip — v2.6.7 <small>Flash in recovery, pick your root in the installer</small></div>
+        <a class="btn sm" href="https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.6.7.zip/download">Download</a>
+      </div>
+      <div class="dl-row">
+        <div class="name">Odin tars (clean install) <small>KernelSU · KernelSU+wipe · SukiSU · main (APatch)</small></div>
+        <a class="btn sm ghost" href="https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/">Browse files</a>
+      </div>
+      <div class="dl-row">
+        <div class="name">Kernels &amp; APatch boot image <small>Enforcing &amp; Permissive — main / KernelSU / SukiSU</small></div>
+        <a class="btn sm ghost" href="https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/">Browse files</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <h2>What works</h2>
+    <p class="lead">A full daily driver — the big things are all here.</p>
+    <div class="grid cols-2">
+      <ul class="features">
+        <li class="ok">VoLTE with HD+ voice, Wi-Fi calling, dual SIM</li>
+        <li class="ok">Samsung Camera — photo, video, ultra-wide, filters</li>
+        <li class="ok">Bluetooth, Wi-Fi, GPS, fingerprint &amp; face unlock</li>
+        <li class="ok">Smart View, Quick Share, Dolby Atmos</li>
+      </ul>
+      <ul class="features">
+        <li class="ok">Private space (hidden, locked app area)</li>
+        <li class="ok">Ultimate ROM app — OTA updates, kernel manager, tweaks</li>
+        <li class="ok">SD card, USB OTG, call recording</li>
+        <li class="ok">Google apps &amp; Play Store built in</li>
+      </ul>
+    </div>
+    <div style="margin-top:18px" class="card">
+      <h3>Known issues</h3>
+      <ul class="features" style="margin-top:6px">
+        <li class="kn">Camera Effects → Face can close the camera on the first tap; reopen and it works (a limit of running real A17 graphics on the A50's older GPU driver).</li>
+        <li class="kn">Gallery Photo Editor closes — use Google Photos or Snapseed for editing.</li>
+        <li class="kn">First boot takes ~75 s longer than usual. Harmless.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CHANGELOG -->
+  <section id="changelog">
+    <h2>Changelog</h2>
+    <p class="lead">Latest releases.</p>
+    <div class="log">
+      <div class="ver">
+        <h4>v2.6.7 <span class="tag">latest</span></h4>
+        <ul>
+          <li>Restored System tracing (Developer options → System tracing)</li>
+          <li>Everything from 2.6.6 — clean vendor, Private space, dual-flavour kernels</li>
+        </ul>
+      </div>
+      <div class="ver">
+        <h4>v2.6.6</h4>
+        <ul>
+          <li>Fixed: Settings crash when opening Developer options (thanks Amind)</li>
+          <li>Security: system no longer marked debuggable (as on stock)</li>
+          <li>New: Private space setup in the Ultimate ROM app</li>
+        </ul>
+      </div>
+      <div class="ver">
+        <h4>v2.6.5</h4>
+        <ul>
+          <li>SELinux Enforcing by default; Enforcing &amp; Permissive kernels</li>
+          <li>Call proximity fixed — screen no longer stays black during calls</li>
+          <li>SIO I/O scheduler; more reliable first boot</li>
+          <li>Vendor rebuilt and verified against official Samsung firmware</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDITS -->
+  <section id="credits">
+    <h2>Credits</h2>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>In memory of Gollo99</h3>
+        <p>My partner in building ROMs for every A-series phone since the A20. The charging screen and param work carry on in Ultimate ROM.</p>
+      </div>
+      <div class="card">
+        <h3>Thanks</h3>
+        <p>Amind (artwork &amp; testing), rammaster (boot logo &amp; icon), Ahmad and every tester who sent logs. Mint kernel base (TenSeventy7), MGLRU (SOVR, GPL), and the KernelSU / SukiSU-Ultra / APatch / SuSFS / OrangeFox developers.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://t.me/ultimate_Pie2" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://github.com/shumway66/a50-oneui9-port" target="_blank" rel="noopener">GitHub</a>
+      <a href="#downloads">Downloads</a>
+    </div>
+    <div>Ultimate ROM — built by shumway66</div>
+    <p class="disc">Flashing custom firmware is at your own risk; back up your data first. Ultimate ROM is an independent project and is not affiliated with or endorsed by Samsung. All trademarks belong to their respective owners.</p>
+  </div>
+</footer>
+
+</body>
+</html>
