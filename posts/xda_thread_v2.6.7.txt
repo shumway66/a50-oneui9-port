@@ -3,7 +3,7 @@
 [SIZE=4]Ported from the Galaxy S26 FE[/SIZE]
 
 [SIZE=5][B]Current version: 2.6.7[/B][/SIZE]
-[URL=https://ultimaterom.ca][B]ultimaterom.ca[/B][/URL]  ·  [URL=https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/][B]Download on SourceForge[/B][/URL][/CENTER]
+[URL=https://ultimaterom.ca][B]ultimaterom.ca[/B][/URL][/CENTER]
 
 [SIZE=5][B]About[/B][/SIZE]
 Ultimate ROM brings the Galaxy S26 FE system (One UI 9.0, Android 17) to the Galaxy A50, on the 4.14 [B]Ultimate Kernel A50[/B]. The vendor is built only from official Samsung firmware (Galaxy A50, A51, M21 and S26 FE) and checked file by file against it. The audit scripts are public in the repo.
@@ -83,7 +83,6 @@ md5: 65ff447eb05f7782fe6f9fa9aac56bb5
 [*]SukiSU — md5 ce2d04d4b746eca9b10334fc413207e0
 [*]APatch (main kernel, patch it yourself) — md5 a6ca5f53f456f4d86f07b85f5b4e698c
 [/LIST]
-[B]Kernels &amp; recovery[/B]: [URL=https://ultimaterom.ca/rom/]ultimaterom.ca/rom[/URL]
 
 [SIZE=5][B]Kernels[/B][/SIZE]
 Ultimate Kernel A50: main (for APatch), KernelSU and SukiSU-Ultra (with SuSFS), each in [B]Enforcing[/B] (default, more secure) and [B]Permissive[/B] (only if a module or app needs it). Download and switch them in the Ultimate ROM app or on the website.
