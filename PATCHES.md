@@ -333,3 +333,9 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
   (<resources> body byte-identical to a505f_stock), plus a provenance header comment only.
 - 100% Samsung's own A50 config for this exact hardware; zero other-ROM content. Modes: Live focus, Photo,
   Video, Pro(Lite), Panorama, Night, Super slow-mo, Slow-mo, Hyperlapse. Stock A51/M21/S26 FE kept for audit.
+
+## Single Take - not viable on A50 (Dec 24)
+- Tried enabling One UI 9 Single Take (SHOOTING_MODE_SINGLE_TAKE_VIDEO, S26 FE config, AI subfeatures off).
+- Mode appears in the More menu but FREEZES on open: the A50's Exynos 9611 (Mali-G72, A14-era ISP) can't
+  drive the A17 Single Take capture pipeline - same class of limit as the Effects->Face crash.
+- Reverted to pure stock A50 camera-feature.xml. Single Take is an inherent hardware limit, not shipped.
