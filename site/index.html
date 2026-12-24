@@ -80,6 +80,7 @@
       <span class="tag">Current build: v2.6.7</span>
       <span class="tag">SELinux Enforcing</span>
       <span class="tag">KernelSU · SukiSU · APatch</span>
+      <span class="tag" id="dlcount" style="display:none"></span>
     </div>
     <div class="cta">
       <a class="btn" href="#downloads">⬇ Download</a>
@@ -224,6 +225,16 @@
     <p class="disc">Flashing custom firmware is at your own risk; back up your data first. Ultimate ROM is an independent project and is not affiliated with or endorsed by Samsung. All trademarks belong to their respective owners.</p>
   </div>
 </footer>
+
+<script>
+  fetch('/count.json', {cache:'no-store'})
+    .then(r => r.json())
+    .then(d => { if (d && d.total > 0) {
+      var el = document.getElementById('dlcount');
+      el.textContent = '⬇ ' + Number(d.total).toLocaleString() + ' downloads';
+      el.style.display = '';
+    }}).catch(function(){});
+</script>
 
 </body>
 </html>
