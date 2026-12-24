@@ -334,8 +334,11 @@ Re-apply on a fresh sys17 with `bash config/v2.6.1/apply_v2.6.1.sh` (details in 
 - 100% Samsung's own A50 config for this exact hardware; zero other-ROM content. Modes: Live focus, Photo,
   Video, Pro(Lite), Panorama, Night, Super slow-mo, Slow-mo, Hyperlapse. Stock A51/M21/S26 FE kept for audit.
 
-## Single Take - not viable on A50 (Dec 24)
-- Tried enabling One UI 9 Single Take (SHOOTING_MODE_SINGLE_TAKE_VIDEO, S26 FE config, AI subfeatures off).
-- Mode appears in the More menu but FREEZES on open: the A50's Exynos 9611 (Mali-G72, A14-era ISP) can't
-  drive the A17 Single Take capture pipeline - same class of limit as the Effects->Face crash.
-- Reverted to pure stock A50 camera-feature.xml. Single Take is an inherent hardware limit, not shipped.
+## Single Take - WORKING on A50 via A51 config (Dec 24)
+- First try used SHOOTING_MODE_SINGLE_TAKE_VIDEO (S26 FE One UI 9 name): mode showed but froze on open.
+- Root cause was config, not hardware. The working recipe is the A51 (SM-A515F) SINGLE_TAKE_PHOTO config:
+  mode line with info="1" and NO capture-size, plus the A51 feature block including
+  SINGLE_TAKE_PHOTO_LOW_PERFORMANCE=true (A51 ships this flag for exactly this chip class).
+- Pro mode also crashed on pure stock A50 (ProControlPanelPresenter NPE in onUpdateResetButtonRequested);
+  fixed by adding SUPPORT_PRO_RESET=false (standard Samsung key, A51/S26 FE stock have it).
+- Both Pro and Single Take confirmed working in 2.6.8. All camera-feature.xml content is Samsung A50 + A51 stock.
