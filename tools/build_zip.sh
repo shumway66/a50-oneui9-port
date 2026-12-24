@@ -37,13 +37,19 @@ find $S -name '*.bak' -o -name '*.orig' -o -name '*~' | while read f; do echo "r
 echo "ROM v$VER ($CODE): building in the background - follow with: tail -f ~/build_zip.log"
 nohup bash -c "
   set -e; cd ~
+  # one build at a time: a second run racing the same zipdir/OUT once shipped a stale, truncated zip
+  exec 9>~/s26fe/.build.lock
+  flock -n 9 || { echo '!! another build_zip is already running - aborting (prevents the racing-zip bug)'; exit 1; }
   ~/Documents/build_rom.sh system
   [ '$WHAT' = both ] && ~/Documents/build_rom.sh vendor
   cd ~/s26fe
-  # never zip a failed build: images must be real size
-  [ \$(stat -c %s system_new.img 2>/dev/null || echo 0) -gt 1000000000 ] || { echo '!! system_new.img failed/too small - NOT zipping'; exit 1; }
+  # never zip a failed/truncated build: a real system image is ~4.4 GB, vendor ~0.5 GB
+  [ \$(stat -c %s system_new.img 2>/dev/null || echo 0) -gt 4000000000 ] || { echo '!! system_new.img failed/too small - NOT zipping'; exit 1; }
   [ \$(stat -c %s vendor_new.img 2>/dev/null || echo 0) -gt 100000000 ] || { echo '!! vendor_new.img failed/too small - NOT zipping'; exit 1; }
   cp system_new.img zipdir/system.img && cp vendor_new.img zipdir/vendor.img
+  # re-verify the STAGED copies right before zipping (catches a stale/clobbered zipdir)
+  [ \$(stat -c %s zipdir/system.img 2>/dev/null || echo 0) -gt 4000000000 ] || { echo '!! zipdir/system.img stale/too small - NOT zipping'; exit 1; }
+  [ \$(stat -c %s zipdir/vendor.img 2>/dev/null || echo 0) -gt 100000000 ] || { echo '!! zipdir/vendor.img stale/too small - NOT zipping'; exit 1; }
   rm -f '$OUT' && cd zipdir && zip -qr '$OUT' .
   echo; echo '===== DONE ====='; ls -la '$OUT'; md5sum '$OUT'
   [ \$(stat -c %s '$OUT') -lt 4294967295 ] && echo 'size OK (< 4 GB)' || echo '!! OVER 4 GB - AROMA cannot open it'
