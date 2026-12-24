@@ -1,0 +1,141 @@
+[CENTER][SIZE=7][B]Ultimate ROM[/B][/SIZE]
+[SIZE=5]One UI 9 / Android 17 for the Galaxy A50 (SM-A505)[/SIZE]
+[SIZE=4]Ported from the Galaxy S26 FE[/SIZE]
+
+[SIZE=5][B]Current version: 2.6.8[/B][/SIZE]
+[URL=https://ultimaterom.ca][B]ultimaterom.ca[/B][/URL][/CENTER]
+
+[SIZE=5][B]About[/B][/SIZE]
+Ultimate ROM brings the Galaxy S26 FE system (One UI 9.0, Android 17) to the Galaxy A50, on the 4.14 [B]Ultimate Kernel A50[/B]. The vendor is built only from official Samsung firmware (Galaxy A50, A51, M21 and S26 FE) and checked file by file against it. The audit scripts are public in the repo.
+
+[SIZE=5][B]Highlights[/B][/SIZE]
+[LIST]
+[*][B]One UI 9 / Android 17[/B]: smooth, fast app launches, smoother than stock A50
+[*][B]SELinux Enforcing[/B] out of the box: banking and security-sensitive apps see a normal, locked-down system
+[*][B]Calls[/B]: VoLTE with HD+ (EVS) voice, Wi-Fi calling, dual SIM, proximity sensor working
+[*][B]Camera[/B]: Samsung Camera with Photo, Pro, Single Take, Night, Panorama, Slow-mo, Super Slow-mo, Hyperlapse, Live Focus, front, ultra-wide (photo), video, filters and Face effects
+[*][B]Root of your choice[/B]: KernelSU, SukiSU-Ultra or APatch, all tested under Enforcing with modules (SuSFS, Tricky Store, Zygisk, ihateads)
+[*][B]Kernels[/B]: every kernel in Enforcing (default) and Permissive flavours, SIO I/O scheduler, MGLRU memory management
+[*][B]Ultimate ROM app[/B]: OTA updates, kernel downloads, Ultimate Settings (memory profile and more), Dual apps for any app, Private space setup, reboot menu, Network mode (every 2G/3G/4G combination), bug reports
+[*][B]Private space[/B]: a locked, hidden area for private apps and second accounts (see FAQ)
+[*]Bluetooth, Wi-Fi, GPS, fingerprint, face unlock, Smart View, Quick Share, Dolby, SD card, USB OTG
+[*]S26 FE CSC with carrier features and call recording
+[*]Google apps and Play Store built in
+[/LIST]
+
+[SIZE=5][B]What's new in 2.6.8[/B][/SIZE]
+[LIST]
+[*][B]Camera config rebuilt 100% from official Samsung firmware[/B] (stock Galaxy A50, plus Single Take from stock Galaxy A51) — every mode and value is Samsung's own, nothing from any other ROM
+[*][B]Single Take[/B] and [B]Pro[/B] modes working
+[*]Build-pipeline hardening (a release can never ship a truncated image)
+[/LIST]
+
+[SIZE=5][B]2.6.7[/B][/SIZE]
+[LIST]
+[*]Restored: System tracing (Developer options > System tracing)
+[/LIST]
+
+[SIZE=5][B]2.6.6[/B][/SIZE]
+[LIST]
+[*]Fixed: Settings crashed when opening Developer options (thanks Amind)
+[*]Security: the system is no longer marked as debuggable (as on stock)
+[*]New: Private space setup in the Ultimate ROM app (1.4.1)
+[/LIST]
+
+[SIZE=5][B]2.6.5 / 2.6.4[/B][/SIZE]
+[LIST]
+[*]SELinux Enforcing by default; Enforcing and Permissive kernels for main, KernelSU and SukiSU
+[*]APatch works under Enforcing
+[*]Calls: the screen no longer stays black during calls (real proximity sensor)
+[*]SIO is the default I/O scheduler
+[*]More reliable first boot
+[*]Vendor: Bluetooth HAL from official A51 stock firmware, unused radio libs removed (full provenance audit)
+[*]New charging screen by Gollo99, release artwork by Amind
+[/LIST]
+
+[SIZE=5][B]Requirements[/B][/SIZE]
+[LIST]
+[*]Galaxy A50 (SM-A505F/G/FN/GN...) with an [B]unlocked bootloader[/B]
+[*]For the recovery zip: a custom recovery (OrangeFox for A50 is included in the Odin tars)
+[*]A backup of your data. A fresh install formats data.
+[/LIST]
+
+[SIZE=5][B]Install[/B][/SIZE]
+[B]Option 1: Odin (easiest, fresh install)[/B]
+[LIST=1]
+[*]Download one Odin tar (below). The [B]ksu_wipe[/B] tar also formats data for a clean install.
+[*]Phone in Download mode, Odin: put the tar in [B]AP[/B] only, leave BL/CP/CSC empty, Auto Reboot on.
+[*]Never flash another vbmeta on a set-up phone.
+[*]If you didn't use the wipe tar: boot to recovery and Format Data (type yes), then reboot.
+[*]First boot takes several minutes. Let it finish.
+[/LIST]
+
+[B]Option 2: Recovery zip[/B]
+[LIST=1]
+[*]Boot to recovery, flash the zip and choose your root in the installer (KernelSU, SukiSU or APatch).
+[*]Fresh install / coming from another ROM: Format Data (ext4 or F2FS both work).
+[*]Updating from 2.6.x: a dirty flash is fine, or update from the Ultimate ROM app.
+[/LIST]
+
+[SIZE=5][B]Downloads[/B][/SIZE]
+Grab everything — ROM, kernels, recoveries and the APatch boot image — from the official site and hit Download there:
+[CENTER][SIZE=4][URL=https://ultimaterom.ca][B]» ultimaterom.ca «[/B][/URL][/SIZE][/CENTER]
+
+MD5s for verification:
+[B]Recovery zip 2.6.8[/B] — md5 73cd44f715130ea16d4ab3fab1b88959
+
+[B]Odin tars 2.6.5[/B] (Enforcing kernels; update to 2.6.8 from the Ultimate ROM app afterwards):
+[LIST]
+[*]KernelSU — md5 86c6f91dae97a08d4982f096d8bde2e1
+[*]KernelSU + clean install ([B]formats data, everything on the phone is erased[/B]) — md5 ff666156c9d1ac7919ed4ca0cce11ce1
+[*]SukiSU — md5 ce2d04d4b746eca9b10334fc413207e0
+[*]APatch (main kernel, patch it yourself) — md5 a6ca5f53f456f4d86f07b85f5b4e698c
+[/LIST]
+
+[SIZE=5][B]Kernels[/B][/SIZE]
+Ultimate Kernel A50: main (for APatch), KernelSU and SukiSU-Ultra (with SuSFS), each in [B]Enforcing[/B] (default, more secure) and [B]Permissive[/B] (only if a module or app needs it). Download and switch them in the Ultimate ROM app or on the website.
+APatch: patch the main kernel's boot.img in the APatch app ("Select a boot image to patch"), then flash the patched image in recovery.
+
+[SIZE=5][B]Known issues[/B][/SIZE]
+[LIST]
+[*]Boot takes about 75 s longer than it should (KnoxGuard waits on a secure component the A50 lacks). Harmless.
+[*]Camera: the first tap on Effects > Face can close the camera. Reopen it and it works.
+[*]Gallery: Photo Editor (Edit) closes. Use Google Photos or Snapseed for editing.
+[*]GPS: the first fix after a while can take a minute or two outdoors; normal accuracy once locked.
+[*]Secure Folder: not available (see FAQ).
+[*]Motion smoothness is shown but has no effect (the A50 screen is 60 Hz).
+[*]Ultra-wide works for photos, not video recording.
+[/LIST]
+
+[SIZE=5][B]FAQ / Tips[/B][/SIZE]
+[LIST]
+[*][B]Secure Folder?[/B] Samsung blocks it on every unlocked phone ("Unauthorized software is installed"). Ultimate ROM doesn't fake Samsung's security check. Use [B]Private space[/B] instead: Ultimate ROM app > Tools > Set up Private space (root needed once). Afterwards open it from the bottom of the app drawer. Apps there are hidden and stopped when it's locked.
+[*][B]No VoLTE icon after a dirty flash?[/B] Settings > General management > Reset > Reset network settings.
+[*][B]Chrome stuck on a blank page[/B] while other browsers work? Settings > Apps > Chrome > Storage > Clear storage.
+[*][B]Ad-block module broke internet[/B] right after enabling it? Reboot once.
+[*][B]A root module misbehaves under Enforcing?[/B] Switch to the Permissive kernel in the Ultimate ROM app.
+[*][B]Faster GPS[/B]: keep Settings > Location > Location services > Google Location Accuracy on.
+[*][B]Found a bug?[/B] Ultimate ROM app > Support > report a bug (personal data is removed), or post in the Telegram group.
+[/LIST]
+
+[SIZE=5][B]Source[/B][/SIZE]
+[LIST]
+[*]Port kit, patches, tools and audit scripts: [URL=https://github.com/shumway66/a50-oneui9-port]github.com/shumway66/a50-oneui9-port[/URL] (all changes documented in PATCHES.md)
+[*]Kernel: [URL=https://github.com/shumway66/android_kernel_samsung_exynos9610_mint]github.com/shumway66/android_kernel_samsung_exynos9610_mint[/URL] (branches ultimate-a50, kernelsu, sukisu)
+[/LIST]
+
+[SIZE=5][B]Credits[/B][/SIZE]
+[LIST]
+[*][B]Gollo99[/B]: charging screen and param work. In memory of Gollo99, my partner in building ROMs for every A-series phone since the A20.
+[*][B]Amind[/B]: release artwork, testing and bug reports
+[*][B]rammaster[/B]: boot logo, app icon and testing
+[*][B]Easy Send[/B] and [B]Ahmad Sharif[/B] — tireless testing and bug reports; Vijaykailash and every tester who sent logs
+[*][B]SOVR Technologies[/B]: MGLRU backport (GPL)
+[*]KernelSU, SukiSU-Ultra, APatch, SuSFS and OrangeFox developers
+[*]Samsung for One UI
+[/LIST]
+
+[SIZE=5][B]Telegram[/B][/SIZE]
+Updates, support and test builds: https://t.me/ultimate_Pie2
+
+[SIZE=2][I]Flashing custom firmware is at your own risk. Back up your data first. This ROM is not affiliated with Samsung.[/I][/SIZE]
