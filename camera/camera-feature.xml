@@ -1,8 +1,10 @@
 <?xml version= "1.0" encoding= "UTF-8"?>
 <!--
   camera-feature.xml — Ultimate ROM (Samsung Galaxy A50, One UI 9 / Android 17 port)
-  Base: stock Samsung Galaxy A50 (SM-A505F) firmware cameradata/camera-feature.xml, verbatim.
-  Every mode and resolution is Samsung's own A50 config for this exact hardware. No other-ROM content.
+  Base: stock Samsung Galaxy A50 (SM-A505F) firmware cameradata/camera-feature.xml, verbatim,
+  plus one Samsung compatibility flag (SUPPORT_PRO_RESET=false, a standard key also in A51/S26 FE
+  stock) so the One UI 9 Pro panel does not take the reset-list path the old A50 config never
+  populated. Every mode and resolution is Samsung's own A50 config. No other-ROM content.
 -->
 <resources>
     <!-- Shootingmode -->
@@ -11,6 +13,8 @@
     <local name="SHOOTING_MODE_VIDEO" back="VIDEO" front="VIDEO" enable="true" more="false" order="3"/>
 
     <local name="SHOOTING_MODE_PRO_LITE" back="PRO_LITE" enable="true" more="true" order="5"/>
+    <!-- One UI 9 Pro-panel compatibility: disable the reset button (its backing list is unpopulated on A50). Samsung key, also in A51/S26 FE stock. -->
+    <local name="SUPPORT_PRO_RESET" value="false"/>
     <local name="SHOOTING_MODE_PANORAMA" back="PANORAMA" enable="true" more="true" order="6" preview-size="1920x1080" capture-size="3264x1836"/>
     <local name="SHOOTING_MODE_NIGHT" back="NIGHT" enable="true" more="true" order="7" info="2"/>
     <local name="SHOOTING_MODE_SUPER_SLOW_MOTION" back="SUPER_SLOW_MOTION" enable="true" more="true" order="8" preview-size="1280x720" capture-size="1280x720" info="3"/>
