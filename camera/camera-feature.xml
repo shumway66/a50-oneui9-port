@@ -2,14 +2,17 @@
 <!--
   camera-feature.xml — Ultimate ROM (Samsung Galaxy A50, One UI 9 / Android 17 port)
   Base: stock Samsung Galaxy A50 (SM-A505F) firmware cameradata/camera-feature.xml, verbatim.
-  Every mode and resolution is Samsung's own A50 config for this exact hardware. No other-ROM content.
+  Plus Single Take (lite), re-sourced verbatim from stock Samsung Galaxy A51 (SM-A515F) firmware --
+  the A50's closest sibling (same Exynos 9611 generation / Single Take Lite feature set);
+  only the mode order is adjusted (A51's 5 -> 4) to fit the A50's free mode slot.
+  All content is Samsung's own (A50 + A51 stock firmware). No other-ROM content.
 -->
 <resources>
     <!-- Shootingmode -->
     <local name="SHOOTING_MODE_LIVE_FOCUS" back="LIVE_FOCUS" front="LIVE_FOCUS_LITE" enable="true" more="false" order="1" info="1"/>
     <local name="SHOOTING_MODE_PHOTO" back="PHOTO" front="PHOTO" enable="true" more="false" order="2"/>
     <local name="SHOOTING_MODE_VIDEO" back="VIDEO" front="VIDEO" enable="true" more="false" order="3"/>
-
+    <local name="SHOOTING_MODE_SINGLE_TAKE_PHOTO" back="SINGLE_TAKE_PHOTO" front="SINGLE_TAKE_PHOTO" enable="true" more="true" order="4" preview-size="1440x1080" capture-size="3264x2448" front-capture-size="2944x2208" />
     <local name="SHOOTING_MODE_PRO_LITE" back="PRO_LITE" enable="true" more="true" order="5"/>
     <local name="SHOOTING_MODE_PANORAMA" back="PANORAMA" enable="true" more="true" order="6" preview-size="1920x1080" capture-size="3264x1836"/>
     <local name="SHOOTING_MODE_NIGHT" back="NIGHT" enable="true" more="true" order="7" info="2"/>
@@ -186,5 +189,26 @@
 	<!-- Guide Line percentage -->
     <local name="TOP_GUIDE_LINE" value="0.13"/>
     <local name="BOTTOM_GUIDE_LINE" value="0.746"/>
+
+    <!-- Single take lite features (verbatim from stock Samsung Galaxy A51 SM-A515F) -->
+    <local name="SINGLE_TAKE_USING_CONTINUOUS_AF" value="true"/>
+    <local name="SINGLE_TAKE_USING_SCENE_OPTIMIZER" value="false"/>
+    <local name="SINGLE_TAKE_USING_BEAUTY" value="false" />
+    <local name="FRONT_SINGLE_TAKE_PHOTO_PREVIEW_FPS_MAX" value="24" />
+    <local name="REAR_SINGLE_TAKE_PHOTO_PREVIEW_FPS_MAX" value="24" />
+    <local name="FRONT_SINGLE_TAKE_PHOTO_PREVIEW_FPS_MIN" value="8" />
+    <local name="REAR_SINGLE_TAKE_PHOTO_PREVIEW_FPS_MIN" value="15" />
+    <local name="REAR_SINGLE_TAKE_CAPTURE_INTERVAL" value="1200"/>
+    <local name="SINGLE_TAKE_CAPTURE_INTERVAL" value="1000"/>
+    <local name="SINGLE_TAKE_USING_SINGLE_LENS_ONLY" value="true"/>
+    <local name="SINGLE_TAKE_FRONT_CAMERA_DYNAMIC_FOV" value="false"/>
+    <local name="SINGLE_TAKE_PHOTO_LOW_PERFORMANCE" value="true" />
+    <local name="SUPPORT_SINGLE_TAKE_CUSTOMIZED_OPTION" value="true"/>
+    <local name="SUPPORT_SINGLE_TAKE_FILTERED_VIDEOS" value="false"/>
+    <local name="SUPPORT_SINGLE_TAKE_PORTRAITS" value="false"/>
+    <local name="SUPPORT_SINGLE_TAKE_COLLAGES" value="false" />
+    <local name="SUPPORT_SINGLE_TAKE_REWIND_VIDEOS" value="false" />
+    <local name="SUPPORT_SINGLE_TAKE_TIMELAPSE_VIDEOS" value="false" />
+    <local name="SINGLE_TAKE_RECORDING_DURATION" value="10" />
 
 </resources>
