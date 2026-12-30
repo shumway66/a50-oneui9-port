@@ -1,0 +1,20 @@
+🚀 Ultimate ROM v2.7.2 is out! (One UI 9 / Android 17 for Galaxy A50)
+
+🔔 Fixed: calls were silent if you never picked a ringtone. Now they ring.
+😀 Fixed: face unlock. Fast, and it works in dim light too. Add your face again after updating!
+✨ Fixed: holding the power button opens Gemini, also after a restart.
+☀️ Fixed: automatic brightness with Samsung's own A50 settings. Brighter in the sun, dimmer at night.
+📷 Fixed: status bar icons no longer hide behind the camera.
+☁️ Fixed: Google backup. Your phone was not backing up to Google! Check Settings > Google > Backup.
+🔍 New: Circle to Search. Hold the home button or the navigation bar.
+
+🗑 Removed to save space: Gmail, Bixby, Link to Windows, Open Camera. All but Bixby are in the Play Store. Modes and Routines stays.
+
+💡 From 2.6.x or 2.7.x: dirty flash is fine. Restart once more after the first start.
+💡 APatch users: patch the boot image again after flashing.
+⚠️ Known: Gallery's generative AI edits don't work. The quick panel doesn't open in DeX. Boot ~75 s longer than it should (harmless).
+
+📦 Download: https://ultimaterom.ca (or update from the Ultimate ROM app)
+md5 PUT_MD5_HERE
+
+Thanks to OMID, Amind and everyone who sent bug reports 🙏

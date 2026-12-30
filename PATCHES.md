@@ -628,3 +628,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - **Face unlock SOLVED (Dec 30, tools/face_two.sh, enforcing, good light): 12 of 12.** Raw face light was 156-203, corrected to about 120. Own colours 6/6 (4 on the first picture), swapped 6/6 (none on the first).
   Swapped colours failed in dim light twice (0/3, 0/5); the camera's own did 5/5 there on Dec 29. So shim v17: no colour swap, face light 120, 900 ms between saved pictures. Faces saved on 2.7.1 were made with the
   camera's own colours too, so they should keep working; adding the face again is better. ur.cil: optional rule for the memfd copy. Into the ROM: tools/face_add.sh, then a build with 'both'.
+- Shim v17 as it will ship, live rule, enforcing (Dec 30, 09:18): light 5 of 5, dim 5 of 5, 8 of 10 on the first picture. DONE, goes into 2.7.2.
