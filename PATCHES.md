@@ -674,3 +674,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - FMP, follow-up (Dec 30 2026): /data IS encrypted (ro.crypto.state=encrypted). Our kernel has no FS_INLINE_ENCRYPTION, so the inline (FMP) mode does not exist in fs/crypto/keyinfo.c and files use normal AES-256-XTS through the crypto API
   (CPU AES instructions). Switching to FMP needs the kernel options AND another mode in the vendor fstab, and existing data could not be read: Format Data for everyone who switches. Expected gain small (estimate: AES on the CPU runs around
   1 GB/s, so a day of light use is seconds of work). Not planned. Check that the fast driver is in use: grep xts-aes /proc/crypto (want xts-aes-ce).
+- Third bench (Dec 30, tools/touch_bench.sh real, 3 rounds, one warm-up; Gordon's phone has a SkiaVK module): cold app starts together 5242 ms weak boost, 5078 our boost (-3%), 5135 strong, 5095 longer, 5013 schedutil (-4%).
+  Differences are small, so the CPU speed is not what app starts wait for. Our boost costs little (big cores 1880 against 1853 MHz average): fix the path in the ROM and the app for 2.7.3, do not go stronger.
+  **Notification shade: 45-62% late frames, 90% at 113-133 ms, in EVERY setup, also at 2306 MHz.** Not CPU bound; graphics chip or blur suspected. tools/touch/shade_why.sh reads the GPU times from the same results.
