@@ -661,3 +661,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - **Our touch boost never worked, since v2.5 (found Dec 30 2026, tools/touch_bench.sh).** ur_touch.sh, the app's CPU profiles (Tweaks.java) and touch_test.sh write to /sys/class/input_booster/touch, which is a directory; the errors went to
   /dev/null. The right file is /sys/class/input_booster/touch/freq (and multitouch/freq), same number format. So every phone runs the weak boost from the device tree. To fix in the ROM and the app once the best values are known.
 - First bench run is not usable for comparing boosts (three setups were really the same one and gave 1.8-14.6% janky: warm-up). It does show schedutil at 1.4% janky with the big cores at 2311 MHz the whole time.
+- Second bench run (Dec 30, 14:34, right booster file, warm-up dropped, 3 rounds): scrolling in Settings is EQUALLY smooth in all 6 setups (1.8-2.1% janky, 95% 28-29 ms), from 1341 MHz average (weak boost) to 2314 (schedutil).
+  Only "High input latency" frames drop with speed: 1019 weak, 898 our boost, 861 strong, 821 schedutil. The quick governor gains nothing and costs speed: dropped. So scrolling does not justify a stronger boost.
+  Next: tools/touch_bench.sh real (cold app starts and the notification shade after idle), where a boost should matter most.
