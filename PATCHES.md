@@ -636,3 +636,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - The strict China background policy (MARsPolicyManager.isChinaModel) follows the country code "CHINA", NOT this setting, so notifications should not suffer.
 - The new app takes over Device care's providers (com.samsung.android.lool.search and others), so both cannot be installed together. The app has 360 and Tencent addresses in it (cleaning).
 - Test: tools/smcn_test.sh on | check | off (switches itself off if the phone does not start in 8 minutes). For the ROM: remove a Device care update from /data on dirty flash.
+- First test (Dec 30, 09:41): starts and installs fine, but sm_cn crashes: provider com.samsung.android.sm.security.devicesecurityprovider missing. Only DeviceSecurity_CN (tcm) has it, so that app is needed after all
+  and replaces the global one (both settings switched). The dashboard's scan step only runs after the security terms are accepted (SecurityEulaOptWorker).
