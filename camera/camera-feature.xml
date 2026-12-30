@@ -10,7 +10,8 @@
   Also adds Single Take, configured from stock Samsung Galaxy A51 (SM-A515F) firmware, the A50's
   closest sibling (same Exynos 9611); A51 even carries SINGLE_TAKE_PHOTO_LOW_PERFORMANCE for this
   chip class. Keys/values verbatim from A51 stock; order set to 4 for the A50's free slot.
-  All content is Samsung's own (A50 + A51 stock firmware). No other-ROM content.
+  Also adds the QR mode line from stock Samsung Galaxy S26 FE (SM-S741B) firmware for the Scan QR code button.
+  All content is Samsung's own (A50 + A51 + S26 FE stock firmware). No other-ROM content.
 -->
 <resources>
     <!-- Shootingmode -->
@@ -26,6 +27,8 @@
     <local name="SHOOTING_MODE_SUPER_SLOW_MOTION" back="SUPER_SLOW_MOTION" enable="true" more="true" order="8" preview-size="1280x720" capture-size="1280x720" info="3"/>
     <local name="SHOOTING_MODE_SLOW_MOTION" back="SLOW_MOTION" enable="true" more="true" order="9" preview-size="1280x720" capture-size="1280x720"/>
     <local name="SHOOTING_MODE_HYPER_LAPSE" back="HYPER_LAPSE" enable="true" more="true" order="10" preview-size="1920x1080" capture-size="1920x1080" info="4"/>
+    <!-- "Scan QR code" quick settings button. Verbatim from S26 FE stock; without it the camera app crashes. -->
+    <local name="SHOOTING_MODE_QR" back="QR" enable="true" more="false" order="100" preview-size="2336x1080"/>
     
     <!-- Capture resolution - BACK -->
     <local name="BACK_CAMERA_RESOLUTION_FULL_RATIO" value="4032x1860" />

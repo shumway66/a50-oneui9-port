@@ -643,4 +643,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 ### "Scan QR code" quick settings button crashes the camera (Gordon, Dec 30 2026) - for 2.7.2
 - Scanning in the normal Camera works (popup 1.4 s after the back camera starts; off on the selfie camera, that is the app's own behaviour). The button (.QrScannerActivity) crashes: QrFeature.getPreviewResolution ->
   Resolution.getResolution(null), because camera-feature.xml has no SHOOTING_MODE_QR line with a preview-size. Lost in the Dec 24 rebuild from stock A50 (its older camera app had no such mode).
-- Fix to test: tools/qr_fix.sh, the stock S26 FE line with preview-size 2336x1080 (a size from the stock A50 file).
+- FIXED live (Dec 30, 10:18): button opened twice, 2 codes read, no crashes, normal Camera modes unchanged. The stock S26 FE line is used verbatim (its 2336x1080 is also in the stock A50 file). In camera-feature.xml from 2.7.2.

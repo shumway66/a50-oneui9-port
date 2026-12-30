@@ -6,6 +6,7 @@
 ☀️ Fixed: automatic brightness with Samsung's own A50 settings. Brighter in the sun, dimmer at night.
 📷 Fixed: status bar icons no longer hide behind the camera.
 ☁️ Fixed: Google backup. Your phone was not backing up to Google! Check Settings > Google > Backup.
+📱 Fixed: the "Scan QR code" button crashed the camera.
 🔍 New: Circle to Search. Hold the home button or the navigation bar.
 🔒 New: Samsung's China Smart Manager with App Lock, as you voted! It replaces Device Care. Its cleaning and virus scan use parts from 360 and Tencent, and its call blocking is not included.
 

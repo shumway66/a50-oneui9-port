@@ -6,6 +6,7 @@ Ultimate ROM v2.7.2 for Samsung Galaxy A50 (One UI 9 / Android 17)
 - Fixed: automatic brightness uses Samsung's own A50 settings. Brighter in the sun, dimmer at night.
 - Fixed: status bar icons no longer hide behind the camera.
 - Fixed: Google backup. Phones were not backing up to Google. Check Settings > Google > Backup after updating.
+- Fixed: the "Scan QR code" button in quick settings crashed the camera.
 - New: Circle to Search. Hold the home button or the navigation bar.
 - New: Samsung's China Smart Manager with App Lock replaces Device Care. It has more features. Its cleaning and virus scan use parts from 360 and Tencent, and its call blocking is not included.
 - Removed to save space: Gmail, Bixby, Link to Windows and Open Camera. Gmail, Link to Windows and Open Camera can be installed from the Play Store. Modes and Routines stays.
