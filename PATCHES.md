@@ -681,3 +681,7 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   Note: Gordon's phone runs SkiaVK, Vector (Xposed), ViPER, ihateads. Next: tools/touch/shade_trace.sh (atrace), then the same without root modules.
 - Shade, trace result (Dec 30, 15:21): 250 slow frames, average 32 ms; main thread running 82% (98% on big cores), waiting 17% (postAndWait = render thread). NSSL#updateChildren is 44%: about 15 ms per call, far too slow for that work.
   Suspect: SystemUI / framework running interpreted or JIT instead of compiled. We removed the prebuilt framework/arm64 and framework/oat; config/odsign.rc runs odrefresh --compile. tools/dexopt_check.sh shows what is really used.
+- **FOUND (Dec 30, tools/dexopt_check.sh): no app on the phone is compiled.** Framework: odrefresh rc=0, boot image and 108 files in use, fine. Apps, 317 code files: 179 verify (vdex), 42 verify (vdex-dm), 80 run-from-apk, 12 verify (bg-dexopt),
+  0 speed or speed-profile. SystemUI, launcher, Settings, keyboard: verify; camera, Gallery: run-from-apk. Samsung's own .odex files were compiled against the boot image we removed, so ART only takes their vdex. pm.dexopt.first-boot is
+  "verify" and the background job (idle + charging) needs profiles, so every flash starts like this. dalvik.vm.systemuicompilerfilter=speed is set but nothing applies it. (The phone was flashed the same day at 11:20.)
+  Test: tools/compile_test.sh (SystemUI only). If it helps: compile the main apps once after the first start (ur_firstboot.sh), no extra zip size.
