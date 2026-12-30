@@ -61,6 +61,12 @@ if [ ! -f $B ]; then
   esac
   touch $B
 fi
+# v2.7.2: phones were backing up to Android's test dummy (LocalTransport) instead of Google. Stock sets Google in the product partition, which is empty here.
+# Once, as soon as Google's backup service is ready, and only if the dummy is selected. Whether backup is on, and for which account, stays the user's choice.
+G=/data/local/tmp/.ur_backup; X=com.google.android.gms/.backup.BackupTransportService
+if [ ! -f $G ]; then case "$(settings get secure backup_transport 2>/dev/null)" in
+  *LocalTransport*|null|"") bmgr list transports 2>/dev/null | grep -qF "$X" && bmgr transport $X >/dev/null 2>&1 && [ "$(settings get secure backup_transport)" = "$X" ] && touch $G;;
+  *) touch $G;; esac; fi
 if [ "$setupwiz" = 1 ]; then
   # Samsung setup wizard chosen: leave the phone "not set up" - the wizard marks it done itself
   :

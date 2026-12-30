@@ -614,3 +614,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Lost product values, all 67 listed (tools/lost_values.sh, Dec 30). Leave out: ColorMatrix, HDR maps, High_Brightness_Mode_Plus, wearable sensing, cbrs, hotspot provisioning (S26 FE panel, carrier or absent
   parts). Candidates: brightness set (use the A50's values; first check what our vendor overlay already has: tools/bright_check.sh), rounded_corner_radius (A50 151px), SettingsProvider def_backup_transport
   (Google backup), TeleService platform_number_verification_package. "ours" in that list does not include our vendor overlay.
+- Confirmed on the phone (tools/bright_check.sh, Dec 30): brightness table empty (SimpleMappingStrategy), range 10-255 while the panel goes to 365, dimmest level puts the panel at 20. Fix: tools/a50_screen.sh
+  (overlay URScreen, 20 values read from the stock A50 vendor overlay). To test as a module first.
+- Google backup: backup_transport was com.android.localtransport/.LocalTransport (a local test transport), so app data and settings never went to Google. One-time repair in ur_firstboot.sh (new installs too).
