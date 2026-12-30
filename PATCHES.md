@@ -652,3 +652,7 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Governor energy_adaptive (kernel/sched/ems/aigo.c): waits 4 ms before going up and 8 ms before going down (ENERGY_ADAPTIVE_*_RATE_LIMIT_*). Adjustable live, so no test kernel is needed to find good values.
 - Test: tools/touch_bench.sh (root, 4 minutes): same scripted swipes in Settings with 5 setups, two rounds in opposite order; prints janky frames, frame times and the average CPU speed (the cost).
 - CPU minimums: exynos9610.dts min-freq 702000 (small) and 1040000 (big), user-default-qos 702000/1040000 plus the dm-constraints tables. The driver takes the higher of this and the chip's own table, so a kernel build is needed.
+## No Wi-Fi on SM-A505W (Canada) since 2.6.4 - reported with the cause and fix by an A505W user (Dec 30 2026), for 2.7.3
+- ur_wifi_variant.sh mounts /system/etc/ur_wifi/dualfem/*.hcf over /vendor/etc/wifi on the A505W. addcfg.py had labelled them system_file; the driver opens them from hal_wifi_default, which may not read that:
+  -13 on mx140_wlan.hcf under Enforcing. He tested copies labelled vendor_configs_file: Wi-Fi works, enforcing. Fix: tools/wifi_label.sh (every build). Until then: a Permissive kernel should also get around it (not tested).
+- addcfg.py always writes system_file: files that get mounted over /vendor need their own label.
