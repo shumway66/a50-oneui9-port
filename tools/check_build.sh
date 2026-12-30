@@ -28,6 +28,7 @@ O=system_ext/overlay/URGmsPasswords/URGmsPasswords.apk; chk "Google passwords" $
 O=system_ext/overlay/URAssistant/URAssistant.apk; chk "Google Assistant" $O "$(m $S/$O)"
 O=app/Velvet/Velvet.apk; chk "Google app" $O "$(m $S/$O)"
 O=system_ext/overlay/URNotch/URNotch.apk; chk "Camera notch" $O "$(m $S/$O)"
+O=system_ext/overlay/URScreen/URScreen.apk; chk "A50 screen brightness" $O "$(m $S/$O)"
 O=system_ext/overlay/URCircleSearch/URCircleSearch.apk; chk "Circle to Search" $O "$(m $S/$O)"
 get build.prop && grep -q "^ro.com.google.cdb.spa1=." "$T/f" && echo "  OK       Circle to Search: Home button" || { echo "  !! MISSING Circle to Search: Home button"; bad=1; }
 chk Location etc/ur_firstboot.sh "$(m $R/installer/options/ur_firstboot.sh)"
