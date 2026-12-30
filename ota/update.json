@@ -1,13 +1,13 @@
 {
-  "version": "2.7.1",
-  "versionCode": 272,
-  "date": "2026-12-28",
+  "version": "2.7.2",
+  "versionCode": 273,
+  "date": "2026-12-30",
   "security_patch": "2026-09-05",
-  "filename": "Ultimate_Rom_OneUI9_A50_v2.7.1.zip",
-  "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.7.1.zip/download",
-  "md5": "2a7eecaf10916e52b8e3f8c8b017f533",
-  "size": 4141088820,
-  "changelog": "Ultimate ROM v2.7.1 for Samsung Galaxy A50 (One UI 9 / Android 17) - Fixed: Bluetooth calls. Calls on a headset had no sound and went back to the phone. Now they work both ways. - Fixed: videos inside Telegram and Messenger now play in the app. - Fixed: Google passwords, passkeys and autofill. Google is now the default like on a stock phone. If you use another password app, it is left alone. - Fixed: *#2263# (Band Selection) opens from the Samsung dialer, no root needed. - Known issues: Gallery's generative AI edits don't work, and face unlock can be unreliable. - Updating from 2.6.x or 2.7.0: a dirty flash is fine. Flashing replaces the boot image, so APatch users need to patch it again.",
+  "filename": "Ultimate_Rom_OneUI9_A50_v2.7.2.zip",
+  "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.7.2.zip/download",
+  "md5": "be8e6df7022515b6eb6f70966446f193",
+  "size": 4069110078,
+  "changelog": "Ultimate ROM v2.7.2 for Samsung Galaxy A50 (One UI 9 / Android 17) - Fixed: incoming calls were silent if you never picked a ringtone. Calls and notifications now have a default sound. - Fixed: face unlock. It is fast and works in dim light too. Please add your face again after updating, for the best result. - Fixed: holding the power button opens your digital assistant (Gemini), also after a restart. - Fixed: automatic brightness uses Samsung's own A50 settings. Brighter in the sun, dimmer at night. - Fixed: status bar icons no longer hide behind the camera. - Fixed: Google backup. Phones were not backing up to Google. Check Settings > Google > Backup after updating. - Fixed: the \"Scan QR code\" button in quick settings crashed the camera. - New: Circle to Search. Hold the home button or the navigation bar. - New: Samsung's China Smart Manager with App Lock replaces Device Care. It has more features. Its cleaning and virus scan use parts from 360 and Tencent, and its call blocking is not included. - Removed to save space: Gmail, Bixby, Link to Windows and Open Camera. Gmail, Link to Windows and Open Camera can be installed from the Play Store. Modes and Routines stays. - Known issues: Gallery's generative AI edits don't work, and the quick panel doesn't open in DeX. - Updating from 2.6.x or 2.7.x: a dirty flash is fine. Restart once more after the first start. Flashing replaces the boot image, so APatch users need to patch it again.",
   "kernels": [
     {
       "id": "",
