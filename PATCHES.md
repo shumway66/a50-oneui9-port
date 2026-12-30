@@ -605,3 +605,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   default); highspeed_clock 1053000 / load 50 (ours: 764000 at 65%) jumps to top GPU speed at half load, the GPU table then also asks for memory 2093 MHz and small cores 1638 MHz; swappiness 200 (ours 75 on
   6 GB, 100 on 4 GB; 200 is the kernel's maximum, he loops it for 5 minutes to beat ur_mem.sh); lru_gen min_ttl_ms 90000 (ours 5000): the kernel calls the out-of-memory killer (vmscan.c) rather than drop memory
   used in the last 90 s, so apps get killed. None adopted. Worth measuring: a milder GPU step.
+- Notch, checked on Gordon's 2.7.1 (tools/notch_check.sh): config_mainBuiltInDisplayCutout is EMPTY and the display reports no cutout, so the status bar runs through the camera area. Status bar 30dp. Next: Samsung's
+  own values from the stock A50 firmware (tools/notch_stock.sh), then an overlay. Watch for: status bar height, games and full screen apps, the lock screen, Always On Display, Dynamic Island modules.
