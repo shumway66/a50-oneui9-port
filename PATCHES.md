@@ -645,3 +645,10 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   Resolution.getResolution(null), because camera-feature.xml has no SHOOTING_MODE_QR line with a preview-size. Lost in the Dec 24 rebuild from stock A50 (its older camera app had no such mode).
 - FIXED live (Dec 30, 10:18): button opened twice, 2 codes read, no crashes, normal Camera modes unchanged. The stock S26 FE line is used verbatim (its 2336x1080 is also in the stock A50 file). In camera-feature.xml from 2.7.2.
 - **2.7.2 (273) tested on the A50, Dec 30** (dirty flash over 2.7.1, no root, enforcing, md5 be8e6df7022515b6eb6f70966446f193, 4069110078 bytes): tools/after_flash.sh ALL ACTIVE, no crashes, Google backup Success, hands-on list all good.
+## Touch response and lower CPU minimums (started Dec 30 2026, after 2.7.2; Gordon's pick for next)
+- Kernel input booster is built in (drivers/input/input.c, macros in include/linux/input/input.h) and reacts to real or uinput touches, not to "input swipe" or sendevent. Device tree (stock): big 1144 MHz, small 806, no memory boost.
+  /system/etc/ur_touch.sh raises it at boot since v2.5 (big 1794, memory 1539 for 130 ms, then 1144/845). It runs in ur_script (permissive), so Enforcing should not block it; touch_bench.sh prints the live values.
+  The Ultimate ROM app's CPU profile overrides it (Battery = stock values, Performance = 2314 MHz + memory 1794).
+- Governor energy_adaptive (kernel/sched/ems/aigo.c): waits 4 ms before going up and 8 ms before going down (ENERGY_ADAPTIVE_*_RATE_LIMIT_*). Adjustable live, so no test kernel is needed to find good values.
+- Test: tools/touch_bench.sh (root, 4 minutes): same scripted swipes in Settings with 5 setups, two rounds in opposite order; prints janky frames, frame times and the average CPU speed (the cost).
+- CPU minimums: exynos9610.dts min-freq 702000 (small) and 1040000 (big), user-default-qos 702000/1040000 plus the dm-constraints tables. The driver takes the higher of this and the chip's own table, so a kernel build is needed.
