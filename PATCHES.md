@@ -671,3 +671,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   the "-a 12" build option only picks the graphics driver config. Measure on Gordon's A50: tools/battery_night.sh start | (morning) without argument.
 - FMP (storage encryption hardware): Samsung-style exynos9610-a50_default_defconfig has CONFIG_EXYNOS_FMP=y and SCSI_UFS_EXYNOS_FMP=y, our core defconfig (from Mint) has it off. Only matters if /data is encrypted: check getprop ro.crypto.state.
   Do NOT just switch it on: a different content encryption mode could make existing data unreadable; needs a phone that may be wiped. The rest of the crypto wish lists (SHA3, BLAKE2, ECDH, USER_API ...) has no user here.
+- FMP, follow-up (Dec 30 2026): /data IS encrypted (ro.crypto.state=encrypted). Our kernel has no FS_INLINE_ENCRYPTION, so the inline (FMP) mode does not exist in fs/crypto/keyinfo.c and files use normal AES-256-XTS through the crypto API
+  (CPU AES instructions). Switching to FMP needs the kernel options AND another mode in the vendor fstab, and existing data could not be read: Format Data for everyone who switches. Expected gain small (estimate: AES on the CPU runs around
+  1 GB/s, so a day of light use is seconds of work). Not planned. Check that the fast driver is in use: grep xts-aes /proc/crypto (want xts-aes-ce).
