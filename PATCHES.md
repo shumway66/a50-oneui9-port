@@ -611,3 +611,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   Stock S26 FE has its own in product/overlay/framework-res__r14sxxx__auto_generated_rro_product.apk, lost with the empty product partition. tools/notch.sh builds URNotch from the stock A50 file (values are read
   from the dump, not in the repo). Test module first. **TODO: go through that whole S26 FE product overlay (and SystemUI's) for other lost values.** Corner radius left alone for now.
 - Notch: test module fine on Gordon's phone (cutout 443-637 x 83 px), added to the ROM tree Dec 30, checked by build_zip.sh and check_build.sh. Remove module ur_notch_test after 2.7.2. Next: tools/lost_values.sh.
+- Lost product values, all 67 listed (tools/lost_values.sh, Dec 30). Leave out: ColorMatrix, HDR maps, High_Brightness_Mode_Plus, wearable sensing, cbrs, hotspot provisioning (S26 FE panel, carrier or absent
+  parts). Candidates: brightness set (use the A50's values; first check what our vendor overlay already has: tools/bright_check.sh), rounded_corner_radius (A50 151px), SettingsProvider def_backup_transport
+  (Google backup), TeleService platform_number_verification_package. "ours" in that list does not include our vendor overlay.
