@@ -693,3 +693,7 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   system apps compile to dalvik-cache/...@classes.dex, so NOT SEEN there means nothing.)
 - Shade, simpleperf (Dec 30, 16:16): Vector (Xposed) hooks isBlurBackground / getMinHeight / isMediaNotification in SystemUI's notification code: about 22% of the main thread, plus the slow paths hooks force. First run with Vector off was
   minutes after a restart (disk 9%, waiting for a CPU 22%), so only pure work compares: updateChildren middle 8.2 ms, before about 15 ms. In that run kswapd0 (memory reclaim) used 57% of a core: check when the phone has settled.
+- crypto143007 asks for MMD + zram writeback, 3 GB a day (Dec 30 2026). Kernel has ZRAM_WRITEBACK, LRU_WRITEBACK and writeback_limit; mmd is in the ROM. Adds flash wear for more apps in memory, not battery. He runs swappiness 150 = the app's
+  "Multitask" memory profile (default 100): more compressing. Not planned now; first measure what we have.
+- Memory settings to question (config/v2.3/ur_mem.sh, lecilo_system.prop, made on Android 12 ideas): 128 cached processes on 4 GB, high free-memory targets (min_free 40960, extra_free 24576, watermark_scale 60) that make kswapd clean earlier,
+  cached_apps_freezer off (this kernel has no cgroup v2 freezer, so Android's app freezer could not work anyway: a backport is a real kernel idea for battery). Measure: tools/mem_check.sh.
