@@ -43,6 +43,7 @@ bash "$R/tools/sync_clock.sh" "$S" 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/gms_location.sh" check 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/gms_passwords.sh" check 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/gms_assistant.sh" check 2>&1 | tee -a $LOG || exit 1
+bash "$R/tools/notch.sh" check 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/sync_google.sh" "$S" 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/sync_circle.sh" "$S" 2>&1 | tee -a $LOG || exit 1
 # *#2263# Band Selection from the dialer

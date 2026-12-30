@@ -610,3 +610,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Notch values found (Dec 30): stock A50 vendor overlay framework-res__auto_generated_rro_vendor.apk has the notch shape (about 74dp wide, 29dp deep), fill = true, status_bar_height_portrait 83px, corner radius 151px.
   Stock S26 FE has its own in product/overlay/framework-res__r14sxxx__auto_generated_rro_product.apk, lost with the empty product partition. tools/notch.sh builds URNotch from the stock A50 file (values are read
   from the dump, not in the repo). Test module first. **TODO: go through that whole S26 FE product overlay (and SystemUI's) for other lost values.** Corner radius left alone for now.
+- Notch: test module fine on Gordon's phone (cutout 443-637 x 83 px), added to the ROM tree Dec 30, checked by build_zip.sh and check_build.sh. Remove module ur_notch_test after 2.7.2. Next: tools/lost_values.sh.
