@@ -669,3 +669,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   Battery drain: no numbers yet; needs his battery page / bug report.
 - Battery report (Dec 30 2026, crypto143007 or same wording): 3-4 h screen-on on 2.7.x against 5+ h on Fresh6. His Mint 12 claim is wrong: the kernel comes from Mint's android-14.0 branch (build_ultimate.sh, kernel/mint14_all_changes.patch);
   the "-a 12" build option only picks the graphics driver config. Measure on Gordon's A50: tools/battery_night.sh start | (morning) without argument.
+- FMP (storage encryption hardware): Samsung-style exynos9610-a50_default_defconfig has CONFIG_EXYNOS_FMP=y and SCSI_UFS_EXYNOS_FMP=y, our core defconfig (from Mint) has it off. Only matters if /data is encrypted: check getprop ro.crypto.state.
+  Do NOT just switch it on: a different content encryption mode could make existing data unreadable; needs a phone that may be wiped. The rest of the crypto wish lists (SHA3, BLAKE2, ECDH, USER_API ...) has no user here.
