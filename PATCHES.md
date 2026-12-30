@@ -688,3 +688,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - crypto143007's kernel fork, branch audit/mint-kernel-audit (reviewed Dec 30 2026): 52 commits, Dec 11-13, on our tree before Enforcing and MGLRU. Half are notes and CI. Code: SM5713 charger / fuel gauge / MUIC error handling, build.sh
   (permissive as default). Nothing about memory, crypto, governor, touch or battery drain. His own notes: never booted on an A50. Not merged. Do not take the fuel gauge part: a failed sm5713_fg_init() (now also on an unusual IOCV history)
   ends the probe without a battery gauge. Possible small pick later: sm5713_i2c_read_byte() kept the error in a u8, so its retry never ran.
+- compile_test.sh result (Dec 30, 16:13): SystemUI compiled with "speed" in 20 s, restarted: NO change (268 slow frames, 32 ms, updateChildren 4056 ms / 249). The JIT had most likely compiled the hot code already. So the missing
+  compiled code does not explain the shade; it may still matter for first starts after a boot (not measured). Next: tools/touch/shade_cpu.sh (simpleperf) for the real code. (The "compiled code in use" line looked for .odex/.oat only;
+  system apps compile to dalvik-cache/...@classes.dex, so NOT SEEN there means nothing.)
