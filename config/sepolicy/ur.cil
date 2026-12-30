@@ -69,3 +69,9 @@
 (allow isolated_app app_zygote (unix_dgram_socket (write getattr)))
 ; Still permissive: zygote_next itself hits a denial at startup (fstat EACCES). TODO: narrow to exact rules.
 (typepermissive zygote_next)
+
+; Face unlock (2.7.2): our face adapter hands the engine a copy of the picture with the face at the right brightness. The copy is a memfd,
+; which is a tmpfs file; without this the write is refused and the engine gets the too bright original. Optional: skipped if the vendor
+; policy has no hal_face_default. Tested live on the A50, enforcing (Dec 30 2026).
+(optional ur_face_copy
+    (allow hal_face_default tmpfs (file (read write getattr map))))

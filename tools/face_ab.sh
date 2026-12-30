@@ -7,9 +7,9 @@
 P=debug.ur.face; O=${OUT:-~/face_ab}; Z=$O.zip
 [ "$(adb get-state 2>/dev/null)" = device ] || { echo "!! phone not connected (adb) - unlock it, or unplug and plug it in again"; exit 1; }
 sh_(){ adb shell "$@" </dev/null 2>/dev/null | tr -d '\r'; }; awake(){ sh_ dumpsys power | grep -q "mWakefulness=Awake"; }
-[ "$1" = undo ] && { sh_ "setprop $P.gain ''; setprop $P.uv ''" >/dev/null; echo "back to the ROM's setting"; exit 0; }
+[ "$1" = undo ] && { sh_ "setprop $P.gain ''; setprop $P.uv ''; setprop $P.stats ''" >/dev/null; echo "back to the ROM's setting"; exit 0; }
 rm -rf $O $Z; mkdir -p $O; F='UR_faceshim|SemFace|sec_fr_Native|KeyguardFace'; get(){ adb logcat -b main,system -d -v time </dev/null | tr -d '\r' | grep -E "$F" | cut -c1-300; }
-adb logcat -G 8M </dev/null 2>/dev/null; g=0; [ "$1" = new -o "$1" = again ] && g=""; sh_ "setprop $P.gain '$g'; setprop $P.uv '$UV'" >/dev/null; adb logcat -c </dev/null 2>/dev/null; echo "ROM $(sh_ getprop ro.ur.version)   $([ -n "$g" ] && echo "picture left alone" || echo "normal settings")" | tee $O/result.txt
+adb logcat -G 8M </dev/null 2>/dev/null; g=0; [ "$1" = new -o "$1" = again ] && g=""; sh_ "setprop $P.gain '$g'; setprop $P.uv '$UV'; setprop $P.stats 1" >/dev/null; adb logcat -c </dev/null 2>/dev/null; echo "ROM $(sh_ getprop ro.ur.version)   $([ -n "$g" ] && echo "picture left alone" || echo "normal settings")" | tee $O/result.txt
 if [ "$1" != again ]; then
 echo ">> On the phone REMOVE your face, then ADD it again in normal room light."
 echo "   While it is adding: SLOWLY turn and tilt your head a little, left, right, up, down. Do not press anything here, I wait until it is saved (5 minutes at most)."

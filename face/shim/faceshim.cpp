@@ -217,11 +217,12 @@ static int make_frame(const A51Buf* b, A50Frame* f) {
     return 0;
 }
 
+static int P_STATS;
 // Light and sharpness on the face itself (numbers for the log only). The box is in the upright picture (w,h swapped);
 // "a"/"b" are the two possible ways the sensor picture can be turned, the one with the face is the sharper one.
 static void face_stats(const A50Frame* f, const int* box, const char* what, int no) {
     int W = f->width, H = f->height, st = f->stride, bw = box[2], bh = box[3];
-    if (f->is_secure || f->fd < 0 || bw < 40 || bh < 40) return;
+    if (!P_STATS || f->is_secure || f->fd < 0 || bw < 40 || bh < 40) return;   // only when debug.ur.face.stats is 1 (tests)
     long pg = f->offset & ~4095L, delta = f->offset - pg; size_t len = (size_t)st * H + delta;
     u8* m = (u8*)mmap(0, len, 1, 1, f->fd, pg);
     if (m == (u8*)-1 || !m) return;
@@ -312,7 +313,7 @@ private:
     u8 mPad[0x20];
 };
 
-FaceEngine::FaceEngine() { LOGI("FaceEngine shim v16 created (A50 engine backend)"); }
+FaceEngine::FaceEngine() { LOGI("FaceEngine shim v17 created (A50 engine backend)"); }
 FaceEngine::~FaceEngine() { LOGI("FaceEngine shim destroyed"); }
 
 int FaceEngine::init() {
@@ -376,8 +377,8 @@ int FaceEngine::initEnroll(const hw_auth_token_t* hat, unsigned int uid, const c
     P_ERR1 = prop_int("debug.ur.face.err1", 0);
     P_GAIN = prop_int("debug.ur.face.gain", 120); g_gain_log = 0;
     P_ECARRY = prop_int("debug.ur.face.ecarry", 0);
-    P_UV = prop_int("debug.ur.face.uv", 1);
-    P_EGAP = prop_int("debug.ur.face.egap", 900); g_last_ok_ms = 0;
+    P_UV = prop_int("debug.ur.face.uv", 0);
+    P_EGAP = prop_int("debug.ur.face.egap", 900); g_last_ok_ms = 0; P_STATS = prop_int("debug.ur.face.stats", 0);
     LOGI("initEnroll uid=%u path=%.*s blob=%u -> %d | props sec=%d fmt=%d rot=%d err1=%d ecarry=%d egap=%d",
          uid, (int)n, p, g_blob_len, r, P_SEC, P_FMT, P_ROT, P_ERR1, P_ECARRY, P_EGAP);
     g_a50_state = 0; g_tmpl_len = 0; g_frames = 0;
@@ -554,7 +555,8 @@ int FaceEngine::initAuth(const u8vec& ch, unsigned int usage, const u8vec&) {
     P_FMT = prop_int("debug.ur.face.fmt", 0);
     P_ROT = prop_int("debug.ur.face.rot", -1);
     P_GAIN = prop_int("debug.ur.face.gain", 120); g_gain_log = 0;
-    P_UV = prop_int("debug.ur.face.uv", 1);
+    P_UV = prop_int("debug.ur.face.uv", 0);
+    P_STATS = prop_int("debug.ur.face.stats", 0);
     int pg = prop_int("debug.ur.face.gid", -1);
     u32 cand[3] = { pg >= 0 ? (u32)pg : g_uid, g_auth_fid, 1 };
     int r = -1;
