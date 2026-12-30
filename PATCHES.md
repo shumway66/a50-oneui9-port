@@ -691,3 +691,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - compile_test.sh result (Dec 30, 16:13): SystemUI compiled with "speed" in 20 s, restarted: NO change (268 slow frames, 32 ms, updateChildren 4056 ms / 249). The JIT had most likely compiled the hot code already. So the missing
   compiled code does not explain the shade; it may still matter for first starts after a boot (not measured). Next: tools/touch/shade_cpu.sh (simpleperf) for the real code. (The "compiled code in use" line looked for .odex/.oat only;
   system apps compile to dalvik-cache/...@classes.dex, so NOT SEEN there means nothing.)
+- Shade, simpleperf (Dec 30, 16:16): Vector (Xposed) hooks isBlurBackground / getMinHeight / isMediaNotification in SystemUI's notification code: about 22% of the main thread, plus the slow paths hooks force. First run with Vector off was
+  minutes after a restart (disk 9%, waiting for a CPU 22%), so only pure work compares: updateChildren middle 8.2 ms, before about 15 ms. In that run kswapd0 (memory reclaim) used 57% of a core: check when the phone has settled.

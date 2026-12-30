@@ -19,4 +19,4 @@ adb push "$R/urswipe" /tmp/ur_shade.sh $T/ >/dev/null 2>&1 || die "copy to the p
 echo "Recording, about 1 minute. Do not touch the phone."; adb shell "su -c 'sh $T/ur_shade.sh'" </dev/null | tr -d '\r'
 for f in trace.txt pid ps start.txt stop.txt; do adb pull $T/ur_shade/$f $O/$f >/dev/null 2>&1; done; sh_ "su -c 'rm -rf $T/ur_shade'" >/dev/null
 [ "$(wc -l < $O/trace.txt)" -gt 1000 ] || { head -5 $O/start.txt $O/stop.txt; die "the recording is empty - paste this"; }
-python3 "$R/shade_read.py" $O; (cd ~ && python3 -c "import shutil; shutil.make_archive('shade_trace','zip','.','shade_trace')"); echo "== done: ~/shade_trace.zip"
+python3 "$R/shade_read.py" $O; echo "== pure working time"; python3 -I "$R/shade_work.py" $O; echo "memory: $(sh_ cat /proc/meminfo | grep -E "MemAvailable|SwapFree|SwapTotal" | tr -s " " | paste -sd" ")   up $(sh_ cut -d. -f1 /proc/uptime) s   Vector: $(sh_ "su -c \"ls /data/adb/modules/zygisk_vector/disable\"" | grep -q ^/ && echo off || echo "on or not installed")"; (cd ~ && python3 -c "import shutil; shutil.make_archive('shade_trace','zip','.','shade_trace')"); echo "== done: ~/shade_trace.zip"
