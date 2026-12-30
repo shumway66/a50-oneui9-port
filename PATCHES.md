@@ -629,3 +629,10 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   Swapped colours failed in dim light twice (0/3, 0/5); the camera's own did 5/5 there on Dec 29. So shim v17: no colour swap, face light 120, 900 ms between saved pictures. Faces saved on 2.7.1 were made with the
   camera's own colours too, so they should keep working; adding the face again is better. ur.cil: optional rule for the memfd copy. Into the ROM: tools/face_add.sh, then a build with 'both'.
 - Shim v17 as it will ship, live rule, enforcing (Dec 30, 09:18): light 5 of 5, dim 5 of 5, 8 of 10 on the first picture. DONE, goes into 2.7.2.
+### Smart Manager CN (China Device Care with App Lock) - Gordon wants it in 2.7.2 (Dec 30 2026)
+- Source: github.com/toastinitiatives/smartmanager-cn v1.7.0 (One UI 9; its scripts are not used). Samsung-signed: SmartManagerCN 18.0.01.5 and AppLock 3.0.0 (both run as the system user, so the signer must be the ROM's own),
+  DeviceSecurity_CN 10.0.05 (Tencent scanner). Left out: Firewall (patched and re-signed by the author) and DeviceSecurity_CN (we keep the global one).
+- Our framework.jar has every class and method these apps call (compared the dex files). services.jar has the whole App Lock engine, switched on by floating feature SMARTMANAGER_CONFIG_PACKAGE_NAME = com.samsung.android.sm_cn.
+- The strict China background policy (MARsPolicyManager.isChinaModel) follows the country code "CHINA", NOT this setting, so notifications should not suffer.
+- The new app takes over Device care's providers (com.samsung.android.lool.search and others), so both cannot be installed together. The app has 360 and Tencent addresses in it (cleaning).
+- Test: tools/smcn_test.sh on | check | off (switches itself off if the phone does not start in 8 minutes). For the ROM: remove a Device care update from /data on dirty flash.
