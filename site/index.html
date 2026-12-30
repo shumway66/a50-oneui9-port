@@ -77,7 +77,7 @@
     <div class="logo">Ultimate<span> ROM</span></div>
     <div class="sub">One UI 9 · Android 17 for the Samsung Galaxy A50 — ported from the Galaxy S26 FE</div>
     <div class="hero-badges">
-      <span class="tag">Current build: v2.7.1</span>
+      <span class="tag">Current build: v2.7.2</span>
       <span class="tag">SELinux Enforcing</span>
       <span class="tag">KernelSU · SukiSU · APatch</span>
       <span class="tag" id="dlcount" style="display:none"></span>
@@ -105,10 +105,10 @@
   <!-- DOWNLOADS -->
   <section id="downloads">
     <h2>Downloads</h2>
-    <p class="lead">All files are hosted on SourceForge. Updating from 2.6.x or 2.7.0? A dirty flash is fine, or use the in-ROM Ultimate ROM app.</p>
+    <p class="lead">All files are hosted on SourceForge. Updating from 2.6.x or 2.7.x? A dirty flash is fine, or use the in-ROM Ultimate ROM app.</p>
     <div class="dl">
       <div class="dl-row">
-        <div class="name">Recovery zip — v2.7.1 <small>Flash in recovery, pick your root in the installer</small></div>
+        <div class="name">Recovery zip — v2.7.2 <small>Flash in recovery, pick your root in the installer</small></div>
         <a class="btn sm" href="/dl/rom">Download</a>
       </div>
       <div class="dl-row">
@@ -153,13 +153,15 @@
         <li class="ok">Ultimate ROM app — OTA updates, kernel manager, tweaks</li>
         <li class="ok">SD card, USB OTG, call recording</li>
         <li class="ok">Google apps &amp; Play Store built in</li>
+        <li class="ok">Smart Manager with App Lock</li>
+        <li class="ok">Circle to Search</li>
       </ul>
     </div>
     <div style="margin-top:18px" class="card">
       <h3>Known issues</h3>
       <ul class="features" style="margin-top:6px">
         <li class="kn">Gallery's generative AI edits don't work.</li>
-        <li class="kn">Face unlock can be unreliable. Fingerprint works.</li>
+        <li class="kn">The quick panel doesn't open in DeX.</li>
         <li class="kn">First boot takes ~75 s longer than usual. Harmless.</li>
       </ul>
     </div>
@@ -171,7 +173,20 @@
     <p class="lead">Latest releases.</p>
     <div class="log">
       <div class="ver">
-        <h4>v2.7.1 <span class="tag">latest</span></h4>
+        <h4>v2.7.2 <span class="tag">latest</span></h4>
+        <ul>
+          <li>Fixed: silent incoming calls on phones with no ringtone picked</li>
+          <li>Fixed: face unlock is fast and works in dim light</li>
+          <li>Fixed: holding the power button opens Gemini, also after a restart</li>
+          <li>Fixed: automatic brightness, Google backup, status bar icons behind the camera</li>
+          <li>Fixed: the Scan QR code button crashed the camera</li>
+          <li>New: Samsung's China Smart Manager with App Lock replaces Device Care. Its cleaning and virus scan use parts from 360 and Tencent, and its call blocking is not included</li>
+          <li>New: Circle to Search</li>
+          <li>Removed: Gmail, Bixby, Link to Windows and Open Camera</li>
+        </ul>
+      </div>
+      <div class="ver">
+        <h4>v2.7.1</h4>
         <ul>
           <li>Fixed: Bluetooth calls had no sound</li>
           <li>Fixed: videos inside Telegram and Messenger</li>

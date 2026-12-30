@@ -2,7 +2,7 @@
 # Run ON THE SERVER: point ultimaterom.ca at a ROM version and update the page.  bash site_update.sh <version> <git commit>
 set -e
 V=${1:?version}; G=${2:?commit}; C=${CONF:-/etc/apache2/sites-available/ultimaterom.conf}
-BASE=28da5fd56968309d697d70a8a5b16df9ae4caa5586f8c373830fcf3e429cd30b   # the page as it was before this update
+BASE=77618c2fca18df0437680b69b836f59d64fb85993dbd6358cae18c9412e43bf5   # the page as it was before this update
 [ -f "$C" ] || { echo "no $C - wrong machine? run this on the server"; exit 1; }
 B=~/ultimaterom_bak_$(date +%Y%m%d_%H%M%S); mkdir -p $B; sudo cp "$C" $B/
 sudo sed -i -E "s/A50_v[0-9]+(\\\\?\.[0-9]+)+\.zip/A50_v$V.zip/g" "$C"
