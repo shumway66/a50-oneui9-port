@@ -598,3 +598,10 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - tools/face_rule.sh (14:24, enforcing): **the rule works** (magiskpolicy --live), corrected copy used, face light 118-121 in every try. But 0 of 8 unlocks. Answers changed: many "no face" (2) and a new 8.
   8 shows up when the background is much brighter than the face (whole 172, face 119), so that spot was probably backlit; not comparable with the earlier runs. The camera's own pictures did match today (5 of 5
   dim, first picture), so the colour swap may be wrong for the current camera setup. To settle: tools/face_two.sh, both colour orders in one spot, both with the brightness correction.
+
+### OMID, Dec 29-30 2026
+- Bug: status bar icons hidden behind the camera notch (photo not seen yet). Suspect the notch shape set for the S26 FE's round hole; check with tools/notch_check.sh.
+- His tweaks against our kernel: schedutil (broken, see above); bbr (built in, default is westwood; only shapes what the phone sends); mali coarse_demand (first in the driver's list, so probably already the
+  default); highspeed_clock 1053000 / load 50 (ours: 764000 at 65%) jumps to top GPU speed at half load, the GPU table then also asks for memory 2093 MHz and small cores 1638 MHz; swappiness 200 (ours 75 on
+  6 GB, 100 on 4 GB; 200 is the kernel's maximum, he loops it for 5 minutes to beat ur_mem.sh); lru_gen min_ttl_ms 90000 (ours 5000): the kernel calls the out-of-memory killer (vmscan.c) rather than drop memory
+  used in the last 90 s, so apps get killed. None adopted. Worth measuring: a milder GPU step.
