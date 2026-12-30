@@ -621,3 +621,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - No ringer, cause (Dec 30, tools/ring_check.sh): system settings ringtone and notification_sound are null (SIM 2 had one picked by hand: Atomic Bell). Telecom: "defaultRingtoneUri for user is null", ringer skipped.
   ro.config.ringtone is Over_the_Horizon.ogg, not in /system/media/audio/ringtones (1 file there). Volume, sound mode and do not disturb are fine. Probably the stock sounds live in the product partition.
   Check: tools/sound_files.sh. Needs: the files, and a one-time repair of the empty settings for updated phones.
+- Ringer fix (Dec 30): the sound files are all there; build.prop asked for Over_the_Horizon.ogg and Spaceline.ogg, which the S26 FE system does not have. tools/sync_sounds.sh sets Galaxy_Bells and Brightline (stock
+  S26 FE defaults) on every build and stops if any default file is missing. ur_firstboot.sh fills empty settings once on phones already on the ROM. To test: tools/sound_test.sh.

@@ -67,6 +67,16 @@ G=/data/local/tmp/.ur_backup; X=com.google.android.gms/.backup.BackupTransportSe
 if [ ! -f $G ]; then case "$(settings get secure backup_transport 2>/dev/null)" in
   *LocalTransport*|null|"") bmgr list transports 2>/dev/null | grep -qF "$X" && bmgr transport $X >/dev/null 2>&1 && [ "$(settings get secure backup_transport)" = "$X" ] && touch $G;;
   *) touch $G;; esac; fi
+# v2.7.2: SIM 1 had no ringtone and no notification sound (the ROM's default names did not exist), so calls were silent. Once, fill in the stock
+# S26 FE defaults where nothing is set. A sound the user picked is left alone.
+N=/data/local/tmp/.ur_sounds
+snd() { # setting, file, title
+  c=$(settings get system $1 2>/dev/null); [ -n "$c" ] && [ "$c" != null ] && return 0
+  i=$(content query --uri content://media/internal/audio/media --projection _id:_display_name 2>/dev/null | grep "_display_name=$2" | head -1 | sed 's/.*_id=\([0-9]*\).*/\1/')
+  [ -n "$i" ] || return 1
+  settings put system $1 "content://media/internal/audio/media/$i?title=$3&canonical=1"
+}
+if [ ! -f $N ]; then snd ringtone Galaxy_Bells.ogg Galaxy%20Bells && snd notification_sound Brightline.ogg Brightline && touch $N; fi
 if [ "$setupwiz" = 1 ]; then
   # Samsung setup wizard chosen: leave the phone "not set up" - the wizard marks it done itself
   :
