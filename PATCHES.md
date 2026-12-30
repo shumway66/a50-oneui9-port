@@ -623,3 +623,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   Check: tools/sound_files.sh. Needs: the files, and a one-time repair of the empty settings for updated phones.
 - Ringer fix (Dec 30): the sound files are all there; build.prop asked for Over_the_Horizon.ogg and Spaceline.ogg, which the S26 FE system does not have. tools/sync_sounds.sh sets Galaxy_Bells and Brightline (stock
   S26 FE defaults) on every build and stops if any default file is missing. ur_firstboot.sh fills empty settings once on phones already on the ROM. To test: tools/sound_test.sh.
+- Bright end (Dec 30, 08:52): sensor at 38500 lux, but brightness stayed 204 from 121 to 8265 lux, panel 160-204. Not following the light: automatic off, an adjustment/override, or the mapping. tools/bright_live.sh.
