@@ -640,3 +640,7 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   and replaces the global one (both settings switched). The dashboard's scan step only runs after the security terms are accepted (SecurityEulaOptWorker).
 - Second test with the China security app (Dec 30, 09:51, enforcing): no crashes, no denials; dashboard, Battery, Battery protection and App Lock settings opened. Only complaint: com.sec.android.app.firewall missing (left out on purpose).
   Group voted for it, so it goes to everyone from 2.7.2: tools/sync_smcn.sh (build step), check_build.sh lines, ur_firstboot.sh removes store-updated copies of the old apps once.
+### "Scan QR code" quick settings button crashes the camera (Gordon, Dec 30 2026) - for 2.7.2
+- Scanning in the normal Camera works (popup 1.4 s after the back camera starts; off on the selfie camera, that is the app's own behaviour). The button (.QrScannerActivity) crashes: QrFeature.getPreviewResolution ->
+  Resolution.getResolution(null), because camera-feature.xml has no SHOOTING_MODE_QR line with a preview-size. Lost in the Dec 24 rebuild from stock A50 (its older camera app had no such mode).
+- Fix to test: tools/qr_fix.sh, the stock S26 FE line with preview-size 2336x1080 (a size from the stock A50 file).
