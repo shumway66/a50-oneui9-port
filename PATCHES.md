@@ -658,3 +658,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - addcfg.py always writes system_file: files that get mounted over /vendor need their own label.
 - Possibly the same kind of problem, NOT confirmed: ur_zram_pick.sh (6 GB phones) was written when the ROM was permissive. It runs as vendor_init and mounts /dev/ur_fstab over /vendor/etc/fstab.ramplus; under Enforcing the script or init's
   read of that file may be blocked: 4 GB of swap instead of 6, or none. Check on a 6 GB phone: cat /proc/swaps.
+- **Our touch boost never worked, since v2.5 (found Dec 30 2026, tools/touch_bench.sh).** ur_touch.sh, the app's CPU profiles (Tweaks.java) and touch_test.sh write to /sys/class/input_booster/touch, which is a directory; the errors went to
+  /dev/null. The right file is /sys/class/input_booster/touch/freq (and multitouch/freq), same number format. So every phone runs the weak boost from the device tree. To fix in the ROM and the app once the best values are known.
+- First bench run is not usable for comparing boosts (three setups were really the same one and gave 1.8-14.6% janky: warm-up). It does show schedutil at 1.4% janky with the big cores at 2311 MHz the whole time.
