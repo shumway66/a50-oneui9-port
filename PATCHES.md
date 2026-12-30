@@ -656,3 +656,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - ur_wifi_variant.sh mounts /system/etc/ur_wifi/dualfem/*.hcf over /vendor/etc/wifi on the A505W. addcfg.py had labelled them system_file; the driver opens them from hal_wifi_default, which may not read that:
   -13 on mx140_wlan.hcf under Enforcing. He tested copies labelled vendor_configs_file: Wi-Fi works, enforcing. Fix: tools/wifi_label.sh (every build). Until then: a Permissive kernel should also get around it (not tested).
 - addcfg.py always writes system_file: files that get mounted over /vendor need their own label.
+- Possibly the same kind of problem, NOT confirmed: ur_zram_pick.sh (6 GB phones) was written when the ROM was permissive. It runs as vendor_init and mounts /dev/ur_fstab over /vendor/etc/fstab.ramplus; under Enforcing the script or init's
+  read of that file may be blocked: 4 GB of swap instead of 6, or none. Check on a 6 GB phone: cat /proc/swaps.
