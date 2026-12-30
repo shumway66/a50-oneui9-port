@@ -1,0 +1,3 @@
+Ultimate ROM v2.7.3 for Samsung Galaxy A50 (One UI 9 / Android 17)
+
+- Fixed: Wi-Fi not working on the Canadian A50 (SM-A505W) since 2.6.4. Thanks to Faud, who found the cause and the fix.
