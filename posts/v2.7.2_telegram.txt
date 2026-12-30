@@ -17,6 +17,6 @@
 ⚠️ Known: Gallery's generative AI edits don't work. The quick panel doesn't open in DeX. Boot ~75 s longer than it should (harmless).
 
 📦 Download: https://ultimaterom.ca (or update from the Ultimate ROM app)
-md5 PUT_MD5_HERE
+md5 be8e6df7022515b6eb6f70966446f193
 
 Thanks to OMID, Amind and everyone who sent bug reports 🙏
