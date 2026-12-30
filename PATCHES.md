@@ -667,3 +667,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - crypto143007's wish list (Dec 30 2026), checked against the kernel config: AES/SHA/GHASH/CRC32 ARM64_CE all built in (active use not measured), MGLRU on, PSI on, zram lz4, BBR built in (default westwood), CONFIG_EXYNOS_FMP is not set.
   Real candidate: our memory props are Android 12-style: ro.lmk.use_psi=false, ro.lmk.use_minfree_levels=true (config/v2.3/lecilo_system.prop). Try use_psi=true with MGLRU and measure app kills before changing.
   Battery drain: no numbers yet; needs his battery page / bug report.
+- Battery report (Dec 30 2026, crypto143007 or same wording): 3-4 h screen-on on 2.7.x against 5+ h on Fresh6. His Mint 12 claim is wrong: the kernel comes from Mint's android-14.0 branch (build_ultimate.sh, kernel/mint14_all_changes.patch);
+  the "-a 12" build option only picks the graphics driver config. Measure on Gordon's A50: tools/battery_night.sh start | (morning) without argument.
