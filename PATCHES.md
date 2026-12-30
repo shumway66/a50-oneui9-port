@@ -685,3 +685,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   0 speed or speed-profile. SystemUI, launcher, Settings, keyboard: verify; camera, Gallery: run-from-apk. Samsung's own .odex files were compiled against the boot image we removed, so ART only takes their vdex. pm.dexopt.first-boot is
   "verify" and the background job (idle + charging) needs profiles, so every flash starts like this. dalvik.vm.systemuicompilerfilter=speed is set but nothing applies it. (The phone was flashed the same day at 11:20.)
   Test: tools/compile_test.sh (SystemUI only). If it helps: compile the main apps once after the first start (ur_firstboot.sh), no extra zip size.
+- crypto143007's kernel fork, branch audit/mint-kernel-audit (reviewed Dec 30 2026): 52 commits, Dec 11-13, on our tree before Enforcing and MGLRU. Half are notes and CI. Code: SM5713 charger / fuel gauge / MUIC error handling, build.sh
+  (permissive as default). Nothing about memory, crypto, governor, touch or battery drain. His own notes: never booted on an A50. Not merged. Do not take the fuel gauge part: a failed sm5713_fg_init() (now also on an unusual IOCV history)
+  ends the probe without a battery gauge. Possible small pick later: sm5713_i2c_read_byte() kept the error in a u8, so its retry never ran.
