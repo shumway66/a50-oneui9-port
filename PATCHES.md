@@ -679,3 +679,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   **Notification shade: 45-62% late frames, 90% at 113-133 ms, in EVERY setup, also at 2306 MHz.** Not CPU bound; graphics chip or blur suspected. tools/touch/shade_why.sh reads the GPU times from the same results.
 - Shade, GPU ruled out (tools/touch/shade_why.sh): GPU 50% 5 ms, 90% 10 ms, 99% 17 ms; "Slow UI thread" on 224 of 233 late frames, the same with schedutil at top speed. So SystemUI's main thread waits or works too long.
   Note: Gordon's phone runs SkiaVK, Vector (Xposed), ViPER, ihateads. Next: tools/touch/shade_trace.sh (atrace), then the same without root modules.
+- Shade, trace result (Dec 30, 15:21): 250 slow frames, average 32 ms; main thread running 82% (98% on big cores), waiting 17% (postAndWait = render thread). NSSL#updateChildren is 44%: about 15 ms per call, far too slow for that work.
+  Suspect: SystemUI / framework running interpreted or JIT instead of compiled. We removed the prebuilt framework/arm64 and framework/oat; config/odsign.rc runs odrefresh --compile. tools/dexopt_check.sh shows what is really used.
