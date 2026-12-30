@@ -618,3 +618,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   (overlay URScreen, 20 values read from the stock A50 vendor overlay). To test as a module first.
 - Google backup: backup_transport was com.android.localtransport/.LocalTransport (a local test transport), so app data and settings never went to Google. One-time repair in ur_firstboot.sh (new installs too).
 - Brightness module on the phone (Dec 30): all 20 values in use, PhysicalMappingStrategy, maximum 1.43 (365), panel down to 7 in the dark (was about 20). Bright end not checked yet. - Reported by Gordon Dec 30: no ringer on incoming calls; tools/ring_check.sh.
+- No ringer, cause (Dec 30, tools/ring_check.sh): system settings ringtone and notification_sound are null (SIM 2 had one picked by hand: Atomic Bell). Telecom: "defaultRingtoneUri for user is null", ringer skipped.
+  ro.config.ringtone is Over_the_Horizon.ogg, not in /system/media/audio/ringtones (1 file there). Volume, sound mode and do not disturb are fine. Probably the stock sounds live in the product partition.
+  Check: tools/sound_files.sh. Needs: the files, and a one-time repair of the empty settings for updated phones.
