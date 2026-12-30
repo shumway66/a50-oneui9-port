@@ -7,6 +7,7 @@
 📷 Fixed: status bar icons no longer hide behind the camera.
 ☁️ Fixed: Google backup. Your phone was not backing up to Google! Check Settings > Google > Backup.
 🔍 New: Circle to Search. Hold the home button or the navigation bar.
+🔒 New: Samsung's China Smart Manager with App Lock, as you voted! It replaces Device Care. Its cleaning and virus scan use parts from 360 and Tencent, and its call blocking is not included.
 
 🗑 Removed to save space: Gmail, Bixby, Link to Windows, Open Camera. All but Bixby are in the Play Store. Modes and Routines stays.
 

@@ -31,6 +31,9 @@ O=system_ext/overlay/URNotch/URNotch.apk; chk "Camera notch" $O "$(m $S/$O)"
 O=system_ext/overlay/URScreen/URScreen.apk; chk "A50 screen brightness" $O "$(m $S/$O)"
 O=system_ext/overlay/URCircleSearch/URCircleSearch.apk; chk "Circle to Search" $O "$(m $S/$O)"
 get build.prop && grep -q "^ro.com.google.cdb.spa1=." "$T/f" && echo "  OK       Circle to Search: Home button" || { echo "  !! MISSING Circle to Search: Home button"; bad=1; }
+while read -r h f; do chk "Smart Manager" $f "$(m $S/$f)"; done < <(bash $R/tools/sync_smcn.sh $S list | grep apk)
+get etc/floating_feature.xml && [ "$(grep -cE 'NAME>com.samsung.android.(sm_cn|sm.devicesecurity.tcm)<' "$T/f")" = 2 ] && echo "  OK       Smart Manager: settings" || { echo "  !! WRONG Smart Manager: settings"; bad=1; }
+[ $K = erofs ] && [ -n "$(find "$T/fs$P" -maxdepth 4 -type d -iname 'SmartManager*' ! -name '*CN')" ] && { echo "  !! WRONG Smart Manager: the old Device care is still in the ROM"; bad=1; }
 chk Location etc/ur_firstboot.sh "$(m $R/installer/options/ur_firstboot.sh)"
 get lib64/libgui.so && python3 $R/tools/gui_fix.py "$T/f" | grep -q "already fixed" && echo "  OK       In-app video: libgui.so" || { echo "  !! WRONG In-app video: libgui.so"; bad=1; }
 [ $K = erofs ] && for a in $(bash $R/tools/drop_apps.sh list); do for d in app priv-app; do [ -d "$T/fs$P/$d/$a" ] && echo "  note     still in the ROM: $a"; done; done

@@ -77,6 +77,12 @@ snd() { # setting, file, title
   settings put system $1 "content://media/internal/audio/media/$i?title=$3&canonical=1"
 }
 if [ ! -f $N ]; then snd ringtone Galaxy_Bells.ogg Galaxy%20Bells && snd notification_sound Brightline.ogg Brightline && touch $N; fi
+# v2.7.2: China Smart Manager instead of Device care. If the old apps had been updated from the store, that copy stays in /data and gets in the way: remove it once.
+E=/data/local/tmp/.ur_smcn
+if [ ! -f $E ] && pm path com.samsung.android.sm_cn 2>/dev/null | grep -q ^package:/system/; then
+  for a in com.samsung.android.lool com.samsung.android.sm.devicesecurity; do pm path $a 2>/dev/null | grep -q ^package:/data/ && pm uninstall $a >/dev/null 2>&1; done
+  touch $E
+fi
 if [ "$setupwiz" = 1 ]; then
   # Samsung setup wizard chosen: leave the phone "not set up" - the wizard marks it done itself
   :

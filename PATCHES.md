@@ -638,3 +638,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Test: tools/smcn_test.sh on | check | off (switches itself off if the phone does not start in 8 minutes). For the ROM: remove a Device care update from /data on dirty flash.
 - First test (Dec 30, 09:41): starts and installs fine, but sm_cn crashes: provider com.samsung.android.sm.security.devicesecurityprovider missing. Only DeviceSecurity_CN (tcm) has it, so that app is needed after all
   and replaces the global one (both settings switched). The dashboard's scan step only runs after the security terms are accepted (SecurityEulaOptWorker).
+- Second test with the China security app (Dec 30, 09:51, enforcing): no crashes, no denials; dashboard, Battery, Battery protection and App Lock settings opened. Only complaint: com.sec.android.app.firewall missing (left out on purpose).
+  Group voted for it, so it goes to everyone from 2.7.2: tools/sync_smcn.sh (build step), check_build.sh lines, ur_firstboot.sh removes store-updated copies of the old apps once.
