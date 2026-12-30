@@ -664,3 +664,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Second bench run (Dec 30, 14:34, right booster file, warm-up dropped, 3 rounds): scrolling in Settings is EQUALLY smooth in all 6 setups (1.8-2.1% janky, 95% 28-29 ms), from 1341 MHz average (weak boost) to 2314 (schedutil).
   Only "High input latency" frames drop with speed: 1019 weak, 898 our boost, 861 strong, 821 schedutil. The quick governor gains nothing and costs speed: dropped. So scrolling does not justify a stronger boost.
   Next: tools/touch_bench.sh real (cold app starts and the notification shade after idle), where a boost should matter most.
+- crypto143007's wish list (Dec 30 2026), checked against the kernel config: AES/SHA/GHASH/CRC32 ARM64_CE all built in (active use not measured), MGLRU on, PSI on, zram lz4, BBR built in (default westwood), CONFIG_EXYNOS_FMP is not set.
+  Real candidate: our memory props are Android 12-style: ro.lmk.use_psi=false, ro.lmk.use_minfree_levels=true (config/v2.3/lecilo_system.prop). Try use_psi=true with MGLRU and measure app kills before changing.
+  Battery drain: no numbers yet; needs his battery page / bug report.
