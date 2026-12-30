@@ -677,3 +677,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Third bench (Dec 30, tools/touch_bench.sh real, 3 rounds, one warm-up; Gordon's phone has a SkiaVK module): cold app starts together 5242 ms weak boost, 5078 our boost (-3%), 5135 strong, 5095 longer, 5013 schedutil (-4%).
   Differences are small, so the CPU speed is not what app starts wait for. Our boost costs little (big cores 1880 against 1853 MHz average): fix the path in the ROM and the app for 2.7.3, do not go stronger.
   **Notification shade: 45-62% late frames, 90% at 113-133 ms, in EVERY setup, also at 2306 MHz.** Not CPU bound; graphics chip or blur suspected. tools/touch/shade_why.sh reads the GPU times from the same results.
+- Shade, GPU ruled out (tools/touch/shade_why.sh): GPU 50% 5 ms, 90% 10 ms, 99% 17 ms; "Slow UI thread" on 224 of 233 late frames, the same with schedutil at top speed. So SystemUI's main thread waits or works too long.
+  Note: Gordon's phone runs SkiaVK, Vector (Xposed), ViPER, ihateads. Next: tools/touch/shade_trace.sh (atrace), then the same without root modules.
