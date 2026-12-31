@@ -8,7 +8,7 @@ S=${S:-~/s26fe/sys17/system/system}; R=$S/etc/init/ur_perf.rc
 cat > "$S/etc/ur_touch.sh" <<'SH'
 #!/system/bin/sh
 # Balanced touch-boost default (big cluster 1.79GHz + memory 1.54GHz on touch). App may override.
-t=/sys/class/input_booster/touch; m=/sys/class/input_booster/multitouch
+t=/sys/class/input_booster/touch/freq; m=/sys/class/input_booster/multitouch/freq
 for v in "1 1794000 806000 1539000 0 1 0" "2 1794000 806000 1539000 0 1 0" "3 1144000 806000 845000 0 1 0"; do echo "$v" > $t 2>/dev/null; done
 for v in "1 2002000 806000 1539000 0 1 0" "2 1144000 806000 845000 0 1 0"; do echo "$v" > $m 2>/dev/null; done
 SH

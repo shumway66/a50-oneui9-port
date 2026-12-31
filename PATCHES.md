@@ -703,3 +703,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - The Play Store load was normal: it had updated apps minutes before (Gordon checked). At rest, screen on, up 62 min (Dec 30, 17:24, tools/mem_check.sh): whole CPU 5% busy, kswapd nothing, no swapping out, 28 app processes. So our memory
   settings do not cost anything at rest. Gordon's phone uses the Multitask profile (swappiness 150, vfs 60). extra_free_kbytes reads 74288, not our 24576: something sets it later (harmless so far). Next: overnight test (battery_night.sh).
 - For 2.7.3 so far: A505W Wi-Fi label, touch boost path (ROM + app). To test: app start times with compiled apps, shade with "reduce transparency and blur".
+- App bug "Root denied" on CPU profile (Gordon, Dec 31): not root. Tweaks.cpuCmd ends with the touch boost writes; they went to a folder, failed, and MainActivity shows any failure as "Root denied" (the CPU speed itself was set). App 1.4.2:
+  right path, and it asks su once more before blaming root. ROM: tools/touch_path.sh fixes /system/etc/ur_touch.sh on every build.

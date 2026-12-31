@@ -51,6 +51,7 @@ bash "$R/tools/sync_google.sh" "$S" 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/sync_circle.sh" "$S" 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/sync_smcn.sh" "$S" 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/wifi_label.sh" "$S" 2>&1 | tee -a $LOG || exit 1
+bash "$R/tools/touch_path.sh" "$S" 2>&1 | tee -a $LOG || exit 1
 # *#2263# Band Selection from the dialer
 python3 "$R/tools/keystrings_fix.py" "$S" 2>&1 | tee -a $LOG || exit 1
 # videos inside Telegram: libgui.so keeps the surface generation number

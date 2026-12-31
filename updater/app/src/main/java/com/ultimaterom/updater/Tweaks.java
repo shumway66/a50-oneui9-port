@@ -41,7 +41,8 @@ public class Tweaks {
      *  Stock A50 only boosts big cluster to 1.14 GHz with no memory boost; we raise both.
      *  Tied to the CPU profile so battery users keep stock, performance users get the max. */
     static String touchCmd(int i) {
-        String t = "/sys/class/input_booster/touch", m = "/sys/class/input_booster/multitouch";
+        // "touch" itself is a folder: up to 1.4.1 the writes failed, and the app reported that as "Root denied"
+        String t = "/sys/class/input_booster/touch/freq", m = "/sys/class/input_booster/multitouch/freq";
         switch (i) {
             case 0:  // Battery: restore stock A50 boost (no extra drain)
                 return w(t, "1 1144000 806000 0 0 1 0") + w(t, "2 1144000 806000 0 0 1 0") + w(t, "3 936000 806000 0 0 1 0")

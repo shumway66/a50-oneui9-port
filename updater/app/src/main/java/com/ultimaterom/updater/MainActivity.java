@@ -530,7 +530,9 @@ public class MainActivity extends Activity {
             int i = id - 1000; Tweaks.prefs(this).edit().putInt(key, i).apply();
             new Thread(() -> {
                 int rc = Ota.su(cmd.apply(i));
-                ui.post(() -> Toast.makeText(this, rc == 0 ? label + ": " + items[i] : "Root denied - allow Ultimate ROM in your root manager", Toast.LENGTH_SHORT).show());
+                boolean root = rc == 0 || Ota.su("true") == 0;   // a failed setting is not the same as no root
+                ui.post(() -> Toast.makeText(this, rc == 0 ? label + ": " + items[i] : root ? label + ": part of it could not be set (" + rc + ")"
+                        : "Root denied - allow Ultimate ROM in your root manager", Toast.LENGTH_SHORT).show());
             }).start();
         });
         l.addView(g);
