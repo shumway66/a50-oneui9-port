@@ -749,3 +749,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Tester (Dec 31): Bluetooth 5.2 mouse not found in the search. Not reproduced; version unknown. tools/bt_mouse.sh checks bluetooth.profile.hid.host.enabled and the stock profile list, and can watch a search.
 - Bug report 1210-FDD91F (2.5, SM-A505F) checked Dec 31. Item 8, "long-pressing text in a Gallery picture finds nothing", fits the missing /system/saiv/textrecognition/stride data (libStride looks there; about 130 MB, Latin part much
   less). To look at after 2.7.3.
+- Now bar on the lock screen reported not working (Dec 31, tester; version and app unknown). Check: tools/nowbar_check.sh try. Notes had nothing on it before.
