@@ -731,3 +731,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   screen), which does nothing on a phone. Wireless DeX itself needs no such output. The right window is ConnectivityDialogHostActivity (fromTile). TV problem: solved by unplugging the TV; Smart View and DeX from Settings work.
   Fix idea: let our kernel create the class entry (drivers/video/fbdev/exynos/dpu20/displayport_drv.c has the original, not built for the 9610); first check who else reads it (tools/dex_button.sh).
 - DeX window opened directly (ConnectivityDialogHostActivity): works, connects to the TV; Gordon: the phone screen goes black. Check: tools/dex_black.sh while it is black.
+- **DeX black phone screen, CAUSE (Dec 31, tools/dex_black.sh): SystemUI crashes in a loop (14 times in 40 s).** The panel is on, only the picture is gone. Thread ImageWallpaper, libsmart_cropping.camera.samsung.so
+  setImageIntBuf, null pointer, right after "Invalid directory:/system/saiv/smartcropping_2.0/db". Called for the DeX wallpaper (dex_wallpaper_001.png on 1920x1080); other wallpapers that need smart cropping may crash the same way.
+  Fix: tools/smartcrop.sh (look, test, add, check); data comes from his own stock dump, not in the repo. Still open: when it went missing (DeX worked in earlier versions).
