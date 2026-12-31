@@ -705,3 +705,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - For 2.7.3 so far: A505W Wi-Fi label, touch boost path (ROM + app). To test: app start times with compiled apps, shade with "reduce transparency and blur".
 - App bug "Root denied" on CPU profile (Gordon, Dec 31): not root. Tweaks.cpuCmd ends with the touch boost writes; they went to a folder, failed, and MainActivity shows any failure as "Root denied" (the CPU speed itself was set). App 1.4.2:
   right path, and it asks su once more before blaming root. ROM: tools/touch_path.sh fixes /system/etc/ur_touch.sh on every build.
+## Overnight battery (Dec 30-31 2026, 2.7.2, Gordon's A50, unplugged 11 h, screen off, energy_adaptive): 24% = 2.19% an hour, about twice what it should be
+- The Play Store's background job (PhoneskyJobServiceBackground) held the phone awake 3 h 50 min: 48 job endings, 45 of them timeouts, 26 min of CPU.
+- **All 23 battery steps say device-idle-off: Doze (light and deep) never started.** Suspect: config_enableAutoPowerModes, false in plain Android, set by the stock product overlay that our ROM lost. Check and live switch: tools/doze_check.sh [on].
