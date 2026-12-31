@@ -734,3 +734,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - **DeX black phone screen, CAUSE (Dec 31, tools/dex_black.sh): SystemUI crashes in a loop (14 times in 40 s).** The panel is on, only the picture is gone. Thread ImageWallpaper, libsmart_cropping.camera.samsung.so
   setImageIntBuf, null pointer, right after "Invalid directory:/system/saiv/smartcropping_2.0/db". Called for the DeX wallpaper (dex_wallpaper_001.png on 1920x1080); other wallpapers that need smart cropping may crash the same way.
   Fix: tools/smartcrop.sh (look, test, add, check); data comes from his own stock dump, not in the repo. Still open: when it went missing (DeX worked in earlier versions).
+- smartcrop.sh look (Dec 31): stock has NO smartcropping_2.0 folder, but all of stock /system/saiv (beauty, str, text_alignment, imageCropper, textrecognition, face/cluster_pb, facerestoration, image_understanding; about 200 MB) is
+  missing in our ROM, since before the notes began. Candidate for the crash: imageCropper/sce_detector_cnn.tflite (5 MB; the library logs "This is SCE v2.02"). The rest may explain missing Gallery things (text in pictures, people groups): look
+  later, too big to take whole (226 MB free in the zip).

@@ -1,16 +1,30 @@
 #!/bin/bash
-# DeX: SystemUI crashes in a loop (black phone screen) because the smart crop library finds no /system/saiv/smartcropping_2.0/db. Takes it from your own stock S26 FE dump (or from the files we removed).
+# DeX: SystemUI crashes in a loop (black phone screen) because the smart crop library does not find its data: all of /system/saiv is missing in our ROM. It logs smartcropping_2.0/db, but stock has no such folder either; stock has imageCropper/sce_detector_cnn.tflite. Takes it from your own stock S26 FE dump (or from the files we removed).
 #   bash tools/smartcrop.sh look     where is the folder, and what else of /system/saiv is missing? (only reads)
 #   bash tools/smartcrop.sh test     try it on the phone as a root module (needs a restart)       bash tools/smartcrop.sh off   remove the module
 #   bash tools/smartcrop.sh add      put it into the ROM tree       bash tools/smartcrop.sh check   is it there?
-S=${S:-~/s26fe/sys17/system/system}; C=$(cd "$S/../.." 2>/dev/null && pwd)/config; K=${STOCK17:-~/SuperRs-Kitchen_Linux-64_v3.2.2.2/superr_android17}; R=${REMOVED:-~/s26fe/removed}; P=saiv/smartcropping_2.0; M=ur_smartcrop_test
+S=${S:-~/s26fe/sys17/system/system}; C=$(cd "$S/../.." 2>/dev/null && pwd)/config; K=${STOCK17:-~/SuperRs-Kitchen_Linux-64_v3.2.2.2/superr_android17}; R=${REMOVED:-~/s26fe/removed}; P=saiv/imageCropper; L=lib64/libsmart_cropping.camera.samsung.so; M=ur_smartcrop_test
 die(){ echo "!! STOPPED: $*"; exit 1; }
-src(){ find "$K" "$R" -type d -path "*/$P" 2>/dev/null | while read -r d; do [ -n "$(find "$d/db" -type f 2>/dev/null | head -1)" ] && echo "$d"; done | head -1; }
-okrom(){ [ -n "$(find "$S/$P/db" -type f 2>/dev/null | head -1)" ] || return 1; ( cd "$S" && find $P ) | while read -r f; do grep -qF "system/$f " "$C/system_fs_config" || echo x; done | grep -q x && return 1; return 0; }
+src(){ find "$K" "$R" -type d -path "*/$P" 2>/dev/null | while read -r d; do [ -n "$(find "$d" -type f 2>/dev/null | head -1)" ] && echo "$d"; done | head -1; }
+okrom(){ [ -n "$(find "$S/$P" -type f 2>/dev/null | head -1)" ] || return 1; ( cd "$S" && find $P ) | while read -r f; do grep -qF "system/$f " "$C/system_fs_config" || echo x; done | grep -q x && return 1; return 0; }
+why(){ python3 - "$S" "$K" "$L" "$P" <<'Y'
+import os, re, sys, glob, hashlib
+S, K, L, P = sys.argv[1:]; a = os.path.join(S, L); st = [x for x in glob.glob(K + "/**/" + os.path.basename(L), recursive=True) if "lib64" in x]
+d = open(a, "rb").read(); print("library: %d bytes, %s" % (len(d), "same as stock" if any(hashlib.md5(open(x, "rb").read()).digest() == hashlib.md5(d).digest() for x in st) else "NOT the stock one" if st else "no stock copy found"))
+n = sorted({m.decode() for m in re.findall(rb"[ -~]{6,160}", d) if re.search(rb"saiv|imageCropper|sce_|\.tflite|\.caffemodel|\.prototxt|\.snf|\.sni", m)}); print("names in it:"); print("\n".join("  " + x for x in n[:25]) or "  none")
+hits = set(); 
+for root in ("lib64", "framework", "system_ext/lib64", "system_ext/priv-app/SystemUI"):
+    for x in glob.glob(os.path.join(S, root, "*")):
+        if os.path.isfile(x) and not os.path.islink(x) and x.endswith((".so", ".jar")):
+            b = open(x, "rb").read()
+            for m in re.findall(rb"/system/saiv/[A-Za-z0-9_./-]*", b): hits.add((m.decode(), os.path.basename(x)))
+print("who looks in /system/saiv:"); print("\n".join("  %-58s %s" % h for h in sorted(hits)[:45]))
+Y
+}
 phone(){ [ "$(adb get-state 2>/dev/null)" = device ] || die "phone not connected (adb) - unlock it, or unplug and plug it in again"; [ "$(su_ id -u | tail -1)" = 0 ] || die "no root for Shell - allow it in your root manager"; }
 su_(){ adb shell "su -c '$*'" </dev/null 2>&1 | tr -d '\r'; }
 case "$1" in
-look) echo "stock or removed copy: $(src || true)"; X=$(src); [ -n "$X" ] && { find "$X" -type f -printf '  %s %P\n'; du -sh "$X" | cut -f1 | sed 's/^/  size: /'; }
+look) why; echo "stock or removed copy: $(src || true)"; X=$(src); [ -n "$X" ] && { find "$X" -type f -printf '  %s %P\n'; du -sh "$X" | cut -f1 | sed 's/^/  size: /'; }
   echo "in our ROM tree: $(find "$S/$P" -type f 2>/dev/null | wc -l) files"; echo "== the whole saiv folder: in stock, not in our ROM"
   T=$(find "$K" -type d -name saiv -not -path '*vendor*' 2>/dev/null | head -1); echo "  stock folder: ${T:-not found}"; [ -n "$T" ] && ( cd "$T" && find . -type f ) | while read -r f; do [ -e "$S/saiv/$f" ] || echo "  $(stat -c %s "$T/$f") $f"; done | head -60
   echo "== in the removed files"; find "$R" -ipath '*saiv*' 2>/dev/null | head -10 | sed 's/^/  /'
