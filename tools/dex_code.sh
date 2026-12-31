@@ -9,7 +9,7 @@ if [ "$(adb get-state 2>/dev/null)" = device ]; then P=$(adb shell pm path com.s
 A=$(find $S -path '*TouchWizHome*' -name '*.apk' | head -1); [ -n "$A" ] || A=$(find $S -name '*.apk' -size +20M | grep -iE 'launcher|home' | head -1); [ -n "$A" ] || die "launcher apk not found"
 case "$P" in /data/*) adb pull "$P" ~/s26fe/tmp_launcher.apk </dev/null >/dev/null 2>&1 && A=~/s26fe/tmp_launcher.apk;; esac
 echo "reading $(basename "$A") ..."; rm -rf $W; java -Xmx3g -jar $J d -r -f -o $W "$A" >/dev/null 2>&1; ls -d $W/smali* >/dev/null 2>&1 || die "taking the launcher apart failed"
-( cd $W && grep -rlE 'Lcom/honeyspace/dexservice/|Lcom/sec/android/desktopmode/' --include='*.smali' . | grep -E 'dexservice|desktopmode' | python3 -c "
+( cd $W && grep -rlE 'Lcom/honeyspace/dexservice/|Lcom/sec/android/desktopmode/' --include='*.smali' . | python3 -c "
 import sys, zipfile
 z = zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED); n = 0
 for l in sys.stdin: l = l.strip(); z.write(l, l); n += 1
