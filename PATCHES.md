@@ -697,3 +697,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   "Multitask" memory profile (default 100): more compressing. Not planned now; first measure what we have.
 - Memory settings to question (config/v2.3/ur_mem.sh, lecilo_system.prop, made on Android 12 ideas): 128 cached processes on 4 GB, high free-memory targets (min_free 40960, extra_free 24576, watermark_scale 60) that make kswapd clean earlier,
   cached_apps_freezer off (this kernel has no cgroup v2 freezer, so Android's app freezer could not work anyway: a backport is a real kernel idea for battery). Measure: tools/mem_check.sh.
+- Shade, Vector off, phone up 57 min (Dec 30, 17:15): 191 slow of 472 (268 of 449 with Vector), average 31 ms; updateChildren pure work 10.6 ms (about 15-16 with Vector); 191 of 606 frames need over 17 ms of pure work, middle frame 14.5 ms.
+  So Vector is about a third of it; the rest is SystemUI being heavy for the A73 cores. Next idea: the blur code in every notification (updateBlurBackgroundGradient, setBlurAlphaFromParent): try Accessibility > reduce transparency and blur.
+  Disturbance in that run: thread SessionManager of com.android.vending:background (Play Store) 92% of a small core for all 21 s, half of it disk waits: installing updates, or stuck. Check whether it ends.
