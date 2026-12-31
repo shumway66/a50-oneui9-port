@@ -3,7 +3,7 @@ Ultimate ROM v2.7.3 for Samsung Galaxy A50 (One UI 9 / Android 17)
 - Fixed: battery drain while the phone lies still. Android's deep sleep (Doze) was switched off in the ROM, so apps kept working all night.
 - Fixed: the touch boost never took effect. The screen reacts to touches a bit sooner now.
 - Fixed: the CPU profile in the Ultimate ROM app said "Root denied" although root was fine (app 1.4.2).
-- Fixed: Wi-Fi not working on the Canadian A50 (SM-A505W) since 2.6.4. Thanks to Faud, who found the cause and the fix.
+- Fixed: Wi-Fi not working on the Canadian A50 (SM-A505W) since 2.6.4. Thanks to Fuad, who found the cause and the fix.
 - Restored more Google settings that were lost in the port (notifications, public Wi-Fi sign-in, speech, Quick Share, Fast Pair, time zone).
 - Fixed: the phone screen went black while DeX was on the TV (System UI kept crashing).
 - Fixed: the DeX button in the quick panel (needs the kernel that comes with this ROM version).
