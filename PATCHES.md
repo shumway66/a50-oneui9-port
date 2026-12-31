@@ -746,3 +746,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   Settings then shows the full DeX page), DexController in services (reads the state, writes fail and are logged); telephony only bw_code. Test after the flash: button, DeX from Settings, black screen, calls, Doze.
 - A505W Wi-Fi: Fuad Hasan reports "Wifi is good on Canadian model" (Dec 31, 12:58). Version he installed still to be confirmed (2.7.3 or 2.7.2 with his own fix).
 - App 1.4.3 (not built yet): bug report with "Attach system logs" box, Add file (5 MB at most, sent as it is), works without root. Reports are on the server in /var/www/rom_reports; tools/reports.py lists them. The final 2.7.3 build must be made after updater/build.sh.
+- Tester (Dec 31): Bluetooth 5.2 mouse not found in the search. Not reproduced; version unknown. tools/bt_mouse.sh checks bluetooth.profile.hid.host.enabled and the stock profile list, and can watch a search.
