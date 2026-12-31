@@ -16,7 +16,13 @@ ok "Google app is a system app" "$(sh_ dumpsys package com.google.android.google
 ok "default assistant" "$(sh_ cmd role get-role-holders android.app.role.ASSISTANT)" com.google.android.googlequicksearchbox
 ok "assistant service set" "$(sh_ settings get secure voice_interaction_service | grep -c googlequicksearchbox)" 1
 ok "deep sleep (Doze)" "$(sh_ dumpsys deviceidle enabled deep)$(sh_ dumpsys deviceidle enabled light)" 11
-for o in URNotch URDoze URScreen URAssistant URCircleSearch URGmsLocation URGmsPasswords; do ok "$o" "$(sh_ "ls /system/system_ext/overlay/$o/$o.apk /system_ext/overlay/$o/$o.apk 2>/dev/null" | grep -c "^/")" "$(sh_ "ls -d /system/system_ext/overlay /system_ext/overlay 2>/dev/null" | grep -c "^/")"; done
+for o in URNotch URDoze URGoogleMore URScreen URAssistant URCircleSearch URGmsLocation URGmsPasswords; do ok "$o" "$(sh_ "ls /system/system_ext/overlay/$o/$o.apk /system_ext/overlay/$o/$o.apk 2>/dev/null" | grep -c "^/")" "$(sh_ "ls -d /system/system_ext/overlay /system_ext/overlay 2>/dev/null" | grep -c "^/")"; done
+lk(){ sh_ cmd overlay lookup android "android:$1/$2" | head -1; }
+ok "notification assistant" "$(lk string config_defaultAssistantAccessComponent)" com.google.android.ext.services/android.ext.services.notification.Assistant
+ok "public Wi-Fi sign-in" "$(lk string config_defaultCaptivePortalLoginPackageName)" com.google.android.captiveportallogin; ok "time zone from location" "$(lk bool config_enablePrimaryLocationTimeZoneProvider)" true
+ok "touch boost path" "$(sh_ "grep -oE 'input_booster/(touch|multitouch)/freq' /system/etc/ur_touch.sh | sort -u | wc -l")" 2
+echo "  info  A505W Wi-Fi label (want vendor_configs_file): $(sh_ ls -Z /system/etc/ur_wifi/dualfem/mx140_wlan.hcf | cut -c1-110)"
+echo "  info  app: $(sh_ dumpsys package com.ultimaterom.updater | grep -m1 versionName | tr -d ' ') (want 1.4.2)"
 ok "QR button" "$(sh_ grep -c 'SHOOTING_MODE_QR\"' /system/cameradata/camera-feature.xml)" 1
 ok "ringtone name" "$(sh_ getprop ro.config.ringtone)" Galaxy_Bells.ogg; ok "ringtone set" "$(sh_ settings get system ringtone | grep -c content:)" 1; ok "notification sound set" "$(sh_ settings get system notification_sound | grep -c content:)" 1
 ok "Google backup" "$(sh_ settings get secure backup_transport)" com.google.android.gms/.backup.BackupTransportService

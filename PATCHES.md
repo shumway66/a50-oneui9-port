@@ -717,3 +717,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - gms_left.sh result (Dec 31): 72 compared, 23 already right. Swipe-gesture overlays are all present. Taken over in URGoogleMore (tools/gms_more.sh, 2.7.3): notification assistant (ours named a package that is not in the ROM), captive portal
   login, incident report approver, activity recognizer, speech recognizer, companion device provider, Nearby sharing + Fast Pair pages, primary location time zone provider. Not yet tested on the phone.
   Left alone on purpose: persistentDataPackageName (reset protection), userTypePackageWhitelistMode, power key settings, adaptive sleep, supervision and work-phone settings, Android System Intelligence roles, lpp assist.
+- 2.7.3 (274) built Dec 31: 4069112791 bytes, md5 b2575d9b207408d3885e72273bac7524, check_build ALL IN; app 1.4.2 tested on the phone (CPU profile, no "Root denied"). To flash after the night test with Doze on (2.7.2).
