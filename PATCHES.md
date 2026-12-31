@@ -547,7 +547,7 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   With no saved type, the default is assistant if InputRune.PWM_SIDE_KEY_DIGITAL_ASSISTANT is on, otherwise Bixby. power_button_long_press is not involved.
 - Face unlock clue: Dynamic Island's log says "unlock: face accepted" at 07:55:03 on Dec 29, between the brightness 70 and 170 rounds of the low light test (setting still 70).
   Not in our capture. Ask Gordon if the light was the same. Also seen: "require open eyes" is on.
-- DeX (reported Dec 29 2026, confirmed by Gordon): wireless DeX runs but the quick panel does not open there. Log test: tools/dex_log.sh. Not looked into yet.
+- DeX (reported Dec 29 2026): DeX itself works. Dec 31, Gordon: it does not start from its button in the PHONE quick panel (I had read it as "quick panel does not open in DeX", and the 2.7.2 posts say so: correct in 2.7.3). Test: tools/dex_tile.sh (dex_log.sh is for the TV side).
 - Power button after a restart (Gordon, Dec 29): switched to assistant by the script, restarted, holding power opens nothing. framework.jar: InputRune.PWM_SIDE_KEY_DIGITAL_ASSISTANT is on only if
   floating feature SEC_FLOATING_FEATURE_COMMON_SUPPORT_AI_AGENT is TRUE. If off, type 2 gives no action at all at startup, while a choice made in Settings still works until then.
   Likely the cause of OMID's report. To confirm: tools/ff_check.sh (stock, build folder, phone).
