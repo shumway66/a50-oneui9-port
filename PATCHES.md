@@ -711,3 +711,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - **CONFIRMED (Dec 31 2026): Doze is off in our ROM for everybody.** dumpsys deviceidle: mLightEnabled=false mDeepEnabled=false; our framework-res has config_enableAutoPowerModes=false. "dumpsys deviceidle enable all" turned it on and force-idle
   reached deep=IDLE at once, so nothing else is in the way. Every version of the ROM so far must have this. Fix for 2.7.3: tools/doze.sh add (overlay URDoze), build and after-flash checks. "doze.sh stock" lists what else the stock
   non-generated overlays set (lost_values.sh only read the auto_generated ones). Second night with Doze switched on: to be measured against 2.19% an hour.
+- Doze, source proven (Dec 31): stock S26 FE product/overlay/GmsConfigOverlayCommon.apk has config_enableAutoPowerModes = true. The other settings of the Google overlays are in ~/lost_overlays.txt on the laptop; tools/gms_left.sh compares
+  them with the running phone. The NavigationBarMode overlays (swipe gestures) come from the product partition too: checked by the same script.
+- OMID(?)'s daily module, Dec 31: schedutil, clamp_min 384, bbr, GPU 949000/65, swappiness 180, min_ttl 25000. Nothing taken over; told that rooted testers can add "dumpsys deviceidle enable all" after boot.
