@@ -708,3 +708,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 ## Overnight battery (Dec 30-31 2026, 2.7.2, Gordon's A50, unplugged 11 h, screen off, energy_adaptive): 24% = 2.19% an hour, about twice what it should be
 - The Play Store's background job (PhoneskyJobServiceBackground) held the phone awake 3 h 50 min: 48 job endings, 45 of them timeouts, 26 min of CPU.
 - **All 23 battery steps say device-idle-off: Doze (light and deep) never started.** Suspect: config_enableAutoPowerModes, false in plain Android, set by the stock product overlay that our ROM lost. Check and live switch: tools/doze_check.sh [on].
+- **CONFIRMED (Dec 31 2026): Doze is off in our ROM for everybody.** dumpsys deviceidle: mLightEnabled=false mDeepEnabled=false; our framework-res has config_enableAutoPowerModes=false. "dumpsys deviceidle enable all" turned it on and force-idle
+  reached deep=IDLE at once, so nothing else is in the way. Every version of the ROM so far must have this. Fix for 2.7.3: tools/doze.sh add (overlay URDoze), build and after-flash checks. "doze.sh stock" lists what else the stock
+  non-generated overlays set (lost_values.sh only read the auto_generated ones). Second night with Doze switched on: to be measured against 2.19% an hour.

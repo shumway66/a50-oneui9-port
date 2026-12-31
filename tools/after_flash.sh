@@ -9,13 +9,14 @@ if [ "$1" = prep ]; then
   for m in $(sh_ "su -c 'ls /data/adb/modules'" | grep -E '^ur_.*_test$'); do sh_ "su -c 'touch /data/adb/modules/$m/remove'" >/dev/null; echo "marked for removal: $m"; done; echo "OK, ready to flash"; exit 0; fi
 R=$(cd "$(dirname "$0")/.." && pwd); bad=0; ok(){ if [ "$2" = "$3" ]; then echo "  OK    $1"; else echo "  !!    $1: [$2]"; bad=1; fi; }
 echo "ROM $(sh_ getprop ro.ur.version)   security $(sh_ getenforce)   up $(sh_ cut -d. -f1 /proc/uptime) s   kernel $(sh_ uname -r)"
-ok "version" "$(sh_ getprop ro.ur.version)" 2.7.2; ok "security on" "$(sh_ getenforce)" Enforcing
+ok "version" "$(sh_ getprop ro.ur.version)" "${WANT:-2.7.3}"; ok "security on" "$(sh_ getenforce)" Enforcing
 sys(){ sh_ pm path $1 | grep -c '^package:/system/'; }
 ok "Smart Manager" "$(sys com.samsung.android.sm_cn)" 1; ok "App Lock" "$(sys com.samsung.android.applock)" 1; ok "old Device Care gone" "$(sh_ pm path com.samsung.android.lool | grep -c package:)" 0
 ok "Google app is a system app" "$(sh_ dumpsys package com.google.android.googlequicksearchbox | grep -m1 -E '^ *(pkgF|f)lags=\[' | grep -cw SYSTEM)" 1
 ok "default assistant" "$(sh_ cmd role get-role-holders android.app.role.ASSISTANT)" com.google.android.googlequicksearchbox
 ok "assistant service set" "$(sh_ settings get secure voice_interaction_service | grep -c googlequicksearchbox)" 1
-for o in URNotch URScreen URAssistant URCircleSearch URGmsLocation URGmsPasswords; do ok "$o" "$(sh_ "ls /system/system_ext/overlay/$o/$o.apk /system_ext/overlay/$o/$o.apk 2>/dev/null" | grep -c "^/")" "$(sh_ "ls -d /system/system_ext/overlay /system_ext/overlay 2>/dev/null" | grep -c "^/")"; done
+ok "deep sleep (Doze)" "$(sh_ dumpsys deviceidle enabled deep)$(sh_ dumpsys deviceidle enabled light)" 11
+for o in URNotch URDoze URScreen URAssistant URCircleSearch URGmsLocation URGmsPasswords; do ok "$o" "$(sh_ "ls /system/system_ext/overlay/$o/$o.apk /system_ext/overlay/$o/$o.apk 2>/dev/null" | grep -c "^/")" "$(sh_ "ls -d /system/system_ext/overlay /system_ext/overlay 2>/dev/null" | grep -c "^/")"; done
 ok "QR button" "$(sh_ grep -c 'SHOOTING_MODE_QR\"' /system/cameradata/camera-feature.xml)" 1
 ok "ringtone name" "$(sh_ getprop ro.config.ringtone)" Galaxy_Bells.ogg; ok "ringtone set" "$(sh_ settings get system ringtone | grep -c content:)" 1; ok "notification sound set" "$(sh_ settings get system notification_sound | grep -c content:)" 1
 ok "Google backup" "$(sh_ settings get secure backup_transport)" com.google.android.gms/.backup.BackupTransportService

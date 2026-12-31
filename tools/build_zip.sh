@@ -45,6 +45,7 @@ bash "$R/tools/gms_location.sh" check 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/gms_passwords.sh" check 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/gms_assistant.sh" check 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/notch.sh" check 2>&1 | tee -a $LOG || exit 1
+bash "$R/tools/doze.sh" check 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/a50_screen.sh" check 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/face_add.sh" check "$WHAT" 2>&1 | tee -a $LOG || exit 1
 bash "$R/tools/sync_google.sh" "$S" 2>&1 | tee -a $LOG || exit 1
