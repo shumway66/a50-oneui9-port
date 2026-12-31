@@ -730,3 +730,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - DeX button, CAUSE FOUND (Dec 31): the launcher (18.0.07.8) checks File("/sys/class/dp_sec/dex").exists(), Samsung's sign for USB-C video output. The A50 has none, so the tap calls shell IDesktopMode (DeX on the phone's own
   screen), which does nothing on a phone. Wireless DeX itself needs no such output. The right window is ConnectivityDialogHostActivity (fromTile). TV problem: solved by unplugging the TV; Smart View and DeX from Settings work.
   Fix idea: let our kernel create the class entry (drivers/video/fbdev/exynos/dpu20/displayport_drv.c has the original, not built for the 9610); first check who else reads it (tools/dex_button.sh).
+- DeX window opened directly (ConnectivityDialogHostActivity): works, connects to the TV; Gordon: the phone screen goes black. Check: tools/dex_black.sh while it is black.
