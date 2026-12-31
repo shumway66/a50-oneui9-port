@@ -722,3 +722,8 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   open Settings' PrivateSpaceAuthenticationActivity. Check first: tools/private_check.sh. Idea: the app sets a property of our own type, an init trigger opens the screen as ur_script.
 - DeX button, test 1 (Dec 31): tile = com.sec.android.app.launcher/com.honeyspace.dexservice.DesktopModeTile. onClick runs, asks isDexDisabled and isMultiWindowModeAllowedAsUser, then nothing opens. Settings opens
   desktopmode ConnectivityActivity, but DeX did not start on the TV this time (it did before). Default home was Victoria Launcher; One UI Home as default: same result. Next: tools/dex_code.sh.
+- DeX, log read (Dec 31), two separate things:
+  1. TV: Smart View and DeX both fail before any picture. The TV (Wi-Fi Direct name "Screencast") answers the phone's connection request with "GO Negotiation rejected: status 1" = not ready / waiting for someone to accept on the TV,
+     never comes back, and the phone gives up after 30 s. So our libstagefright patches are not reached. Not proven yet whether another phone gets in: test with the S23.
+  2. Button: the tile never logs "isWifiOn", so its own check "phone has the new DeX on an external screen" says no and it takes the tablet path (switch DeX on the phone's own screen), which does nothing here.
+     The check = SUPPORT_DESKTOP_WINDOWING and a cached yes/no in the launcher class de/a. Next: tools/dex_code2.sh reads that check and the stock desktop settings (product overlay suspected again).
