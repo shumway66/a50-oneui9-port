@@ -718,3 +718,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   login, incident report approver, activity recognizer, speech recognizer, companion device provider, Nearby sharing + Fast Pair pages, primary location time zone provider. Not yet tested on the phone.
   Left alone on purpose: persistentDataPackageName (reset protection), userTypePackageWhitelistMode, power key settings, adaptive sleep, supervision and work-phone settings, Android System Intelligence roles, lpp assist.
 - 2.7.3 (274) built Dec 31: 4069112791 bytes, md5 b2575d9b207408d3885e72273bac7524, check_build ALL IN; app 1.4.2 tested on the phone (CPU profile, no "Root denied"). To flash after the night test with Doze on (2.7.2).
+- Secure Folder / KnoxPatch (Dec 31): asked for by many users. Decided: not in the ROM (it fakes Samsung's security check; FAQ says we don't). Instead: make Private space set up without root (after 2.7.3). The app only uses root to
+  open Settings' PrivateSpaceAuthenticationActivity. Check first: tools/private_check.sh. Idea: the app sets a property of our own type, an init trigger opens the screen as ur_script.
