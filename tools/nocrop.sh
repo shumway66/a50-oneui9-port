@@ -2,6 +2,7 @@
 # DeX black phone screen: our libsmart_cropping.camera.samsung.so is not in the stock S26 FE and its data exists nowhere. Does everything run without it, like stock?
 #   bash tools/nocrop.sh who      who uses it, and what does stock have instead? (laptop, only reads)
 #   bash tools/nocrop.sh test     hide it on the phone until the next restart (root, no restart needed)       bash tools/nocrop.sh undo   show it again
+#   bash tools/nocrop.sh remove   take it out of the ROM tree (a copy goes to ~/s26fe/removed)       bash tools/nocrop.sh check   is it out?
 #   bash tools/nocrop.sh result   after starting DeX: did SystemUI crash?
 S=${S:-~/s26fe/sys17/system/system}; K=${STOCK17:-~/SuperRs-Kitchen_Linux-64_v3.2.2.2/superr_android17}; L=libsmart_cropping.camera.samsung.so; F=/system/lib64/$L; E=/data/local/tmp/ur_empty.so
 die(){ echo "!! STOPPED: $*"; exit 1; }; su_(){ adb shell "su -c '$*'" </dev/null 2>&1 | tr -d '\r'; }; sh_(){ adb shell "$@" </dev/null 2>/dev/null | tr -d '\r'; }
@@ -34,5 +35,15 @@ undo) phone; su_ "nsenter -t 1 -m -- umount $F; rm -f $E" | grep .; sysui; echo 
 result) [ "$(adb get-state 2>/dev/null)" = device ] || die "phone not connected (adb)"; T=$(mktemp); adb logcat -b main,system,crash -d -v time </dev/null | tr -d '\r' > $T
   echo "SystemUI crashes: $(grep -aE 'Fatal signal.*systemui|FATAL EXCEPTION' $T | wc -l)"; grep -aE "Fatal signal|FATAL EXCEPTION|smart_cropping|UnsatisfiedLink|ImageSmartCropper|Process: " $T | cut -c1-210 | awk '{k=substr($0,20); gsub(/[0-9]+/,"#",k)} !s[k]++' | head -25
   echo "screens now: $(sh_ dumpsys display | grep -oE 'DisplayDeviceInfo\{"[^"]*"' | cut -d'"' -f2 | sort -u | paste -sd,)"; rm -f $T;;
-*) sed -n 3,5p "$0";;
+remove) n=$(find "$K" -name '*.camera.samsung.so' -path '*lib64*' 2>/dev/null | wc -l); [ "$n" -gt 5 ] || die "the stock S26 FE dump was not found, cannot compare ($n)"; [ -z "$(find "$K" -name $L 2>/dev/null | head -1)" ] || die "the stock S26 FE does have this library - paste this"
+  C=$(cd "$S/../.." && pwd)/config; R=${REMOVED:-~/s26fe/removed}; mkdir -p "$R/smartcrop"; if [ -f "$S/lib64/$L" ]; then cp "$S/lib64/$L" "$R/smartcrop/" && rm -f "$S/lib64/$L" || die "removing failed"; fi
+  python3 - "$C/system_fs_config" "$C/system_file_contexts" $L <<'Y'
+import sys
+for f in sys.argv[1:3]:
+    L = open(f).read().split("\n"); k = [l for l in L if "/lib64/" + sys.argv[3] + " " not in l.replace("\\", "") + " "]
+    if len(k) != len(L): open(f, "w").write("\n".join(k))
+Y
+  bash "$0" check;;
+check) [ ! -e "$S/lib64/$L" ] && echo "smart crop library: out of the ROM (as stock)" || die "the library that crashes SystemUI in DeX is still in the ROM - run: bash tools/nocrop.sh remove";;
+*) sed -n 3,6p "$0";;
 esac

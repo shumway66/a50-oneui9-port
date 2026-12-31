@@ -740,3 +740,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Correction (Dec 31): imageCropper is not it. libsmart_cropping.camera.samsung.so does not exist in the stock S26 FE; ours is from 2021 (probably the A50 camera set) and wants /system/saiv/smartcropping_2.0/db/
   smartcrop_saliency_deploy.prototxt, which was not copied along. smartcrop.sh now takes the folder from the stock A50 dump. If the data does not stop the crash: try without the library, as the stock S26 FE runs.
 - The data is not in the stock A50 dump either, nor is the library: it came from a third phone's files. tools/smartcrop.sh is a dead end (build checks taken out again). Next: tools/nocrop.sh hides the library on the running phone.
+- **DeX crash fixed (Dec 31):** with the library hidden (tools/nocrop.sh test) SystemUI catches the LinkageError, skips smart cropping, 0 crashes. Permanent: nocrop.sh remove (2.7.3), checked by build_zip, check_build and after_flash.

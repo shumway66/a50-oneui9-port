@@ -20,6 +20,7 @@ for o in URNotch URDoze URGoogleMore URScreen URAssistant URCircleSearch URGmsLo
 lk(){ sh_ cmd overlay lookup android "android:$1/$2" | head -1; }
 ok "notification assistant" "$(lk string config_defaultAssistantAccessComponent)" com.google.android.ext.services/android.ext.services.notification.Assistant
 ok "public Wi-Fi sign-in" "$(lk string config_defaultCaptivePortalLoginPackageName)" com.google.android.captiveportallogin; ok "time zone from location" "$(lk bool config_enablePrimaryLocationTimeZoneProvider)" true
+ok "DeX crash library gone" "$(sh_ "ls /system/lib64/ | grep -c smart_cropping")" 0
 ok "touch boost path" "$(sh_ "grep -oE 'input_booster/(touch|multitouch)/freq' /system/etc/ur_touch.sh | sort -u | wc -l")" 2
 echo "  info  A505W Wi-Fi label (want vendor_configs_file): $(sh_ ls -Z /system/etc/ur_wifi/dualfem/mx140_wlan.hcf | cut -c1-110)"
 echo "  info  app: $(sh_ dumpsys package com.ultimaterom.updater | grep -m1 versionName | tr -d ' ') (want 1.4.2)"
