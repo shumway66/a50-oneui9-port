@@ -7,3 +7,4 @@ Ultimate ROM v2.7.3 for Samsung Galaxy A50 (One UI 9 / Android 17)
 - Restored more Google settings that were lost in the port (notifications, public Wi-Fi sign-in, speech, Quick Share, Fast Pair, time zone).
 - Fixed: the phone screen went black while DeX was on the TV (System UI kept crashing).
 - Fixed: the DeX button in the quick panel (needs the kernel that comes with this ROM version).
+- App 1.4.3: bug reports can include a screenshot or a file, and also work without root (then without system logs).

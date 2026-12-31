@@ -1,18 +1,43 @@
 package com.ultimaterom.updater;
 
 import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.OpenableColumns;
+import android.util.Base64;
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.zip.GZIPOutputStream;
 
-/** Collects logs with root, removes obvious personal data, uploads to the ROM server, returns the report ID. */
+/** Collects logs with root (without root: ROM info only), removes obvious personal data, adds an optional file the user picked, uploads to the ROM server. */
 public class BugReport {
     static final String URL_REPORT = "https://www.revenuerocketpro.com/api/rom/report";
 
-    static String run(Context c, String note) throws Exception {
+    static final int MAX_FILE = 5 * 1024 * 1024;
+    /** true if the last report went out without system logs although they were wanted (no root) */
+    static volatile boolean noLogs;
+
+    static String fileName(Context c, Uri u) {
+        try (Cursor q = c.getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (q != null && q.moveToFirst() && q.getString(0) != null) return q.getString(0).replaceAll("[^\\w. ()-]", "_");
+        } catch (Exception e) { }
+        return "file";
+    }
+
+    private static byte[] readFile(Context c, Uri u) throws Exception {
+        try (InputStream in = c.getContentResolver().openInputStream(u)) {
+            if (in == null) throw new Exception("the file could not be opened");
+            ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[1 << 16]; int n;
+            while ((n = in.read(b)) > 0) { o.write(b, 0, n); if (o.size() > MAX_FILE) throw new Exception("the file is too big (5 MB at most)"); }
+            return o.toByteArray();
+        }
+    }
+
+    static String run(Context c, String note, boolean logs, Uri file) throws Exception {
+        byte[] extra = file == null ? null : readFile(c, file);
         File f = new File(c.getCacheDir(), "br.txt");
         String p = f.getAbsolutePath();
         String cmd = "( echo '== note'; cat " + p + ".note 2>/dev/null; echo; "
@@ -24,7 +49,14 @@ public class BugReport {
             + "echo '== logcat'; logcat -d -b main,system,crash,events -t 12000 ) > " + p + " 2>&1; chmod 644 " + p;
         try (FileOutputStream o = new FileOutputStream(p + ".note")) { o.write(note.getBytes(StandardCharsets.UTF_8)); }
         new File(p + ".note").setReadable(true, false);
-        if (Ota.su(cmd) != 0 || !f.exists()) throw new Exception("root denied - allow Ultimate ROM in your root manager");
+        boolean root = logs && Ota.su(cmd) == 0 && f.exists() && f.length() > 0;
+        noLogs = logs && !root;
+        if (!root) {
+            f.delete();
+            String t = "== note\n" + note + "\n== rom\n" + Ota.prop("ro.ur.version") + "\n" + Build.VERSION.SECURITY_PATCH + "\nLinux localhost " + System.getProperty("os.version")
+                + "\n== choices\n(" + (logs ? "no root" : "sent without logs") + ")\n== props\n[ro.boot.em.model]: [" + Ota.prop("ro.boot.em.model") + "]\n[ro.ur.versioncode]: [" + Ota.prop("ro.ur.versioncode") + "]\n== logcat\n";
+            try (FileOutputStream o = new FileOutputStream(f)) { o.write(t.getBytes(StandardCharsets.UTF_8)); }
+        }
 
         // scrub obvious personal data before upload
         StringBuilder sb = new StringBuilder();
@@ -39,6 +71,7 @@ public class BugReport {
             }
         }
         f.delete(); new File(p + ".note").delete();
+        if (extra != null) sb.append("== attachment ").append(fileName(c, file)).append('\n').append(Base64.encodeToString(extra, Base64.DEFAULT));
         ByteArrayOutputStream bo = new ByteArrayOutputStream();
         try (GZIPOutputStream gz = new GZIPOutputStream(bo)) { gz.write(sb.toString().getBytes(StandardCharsets.UTF_8)); }
 

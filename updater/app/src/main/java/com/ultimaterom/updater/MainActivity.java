@@ -437,7 +437,7 @@ public class MainActivity extends Activity {
         l.addView(section("SUPPORT"));
         LinearLayout s = card(); l.addView(s);
         s.addView(text("Found a bug?", 18, TEXT, BOLD));
-        s.addView(text("Send logs to the developer, then post your report ID in the Telegram group.", 14, SUB, null));
+        s.addView(text("Send your logs, and a screenshot if you like, to the developer. Then post your report ID in the Telegram group.", 14, SUB, null));
         Button br = pill("Send bug report", 0, TEXT, true); br.setOnClickListener(v -> askBugReport()); s.addView(br);
 
         l.addView(section("MORE FROM THE DEVELOPER"));
@@ -491,24 +491,48 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    private String brNote = ""; private boolean brLogs = true; private Uri brFile;
+
     private void askBugReport() {
-        EditText e = new EditText(this); e.setHint("What went wrong? What were you doing?"); e.setMinLines(3);
-        new AlertDialog.Builder(this).setTitle("Send bug report")
-            .setMessage("Sends recent system logs and ROM info to the Ultimate ROM developer. "
-                + "Emails, phone numbers, IMEI and Wi-Fi names are removed first, but logs can still contain app names and other details. Only send if you're OK with that.")
-            .setView(e)
+        LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(dp(24), dp(8), dp(24), 0);
+        EditText e = new EditText(this); e.setHint("What went wrong? What were you doing?"); e.setMinLines(3); e.setText(brNote); l.addView(e);
+        CheckBox k = new CheckBox(this); k.setText("Attach system logs (needs root)"); k.setChecked(brLogs); l.addView(k);
+        CheckBox a = new CheckBox(this);
+        if (brFile != null) { a.setText("Attach " + BugReport.fileName(this, brFile)); a.setChecked(true); l.addView(a); }
+        l.addView(text("Emails, phone numbers, IMEI and Wi-Fi names are removed from the logs, but they can still show app names and other details."
+            + (brFile != null ? " Your own file is sent as it is, so check it first." : ""), 13, SUB, null));
+        ScrollView sv = new ScrollView(this); sv.addView(l);
+        new AlertDialog.Builder(this).setTitle("Send bug report").setView(sv)
             .setPositiveButton("Send", (d, w) -> {
-                String note = e.getText().toString();
-                Toast.makeText(this, "Collecting logs…", Toast.LENGTH_SHORT).show();
+                String note = e.getText().toString(); boolean logs = k.isChecked(); Uri file = brFile != null && a.isChecked() ? brFile : null;
+                brNote = note; brLogs = logs;
+                Toast.makeText(this, logs ? "Collecting logs…" : "Sending…", Toast.LENGTH_SHORT).show();
                 new Thread(() -> {
-                    String msg;
-                    try { msg = "Report sent! Your report ID: " + BugReport.run(this, note) + "\nPost this ID in the Telegram group with your bug."; }
-                    catch (Exception ex) { msg = "Could not send report: " + ex.getMessage(); }
-                    String m = msg;
-                    ui.post(() -> new AlertDialog.Builder(this).setTitle("Bug report").setMessage(m).setPositiveButton("OK", null).show());
+                    String msg; boolean sent = false;
+                    try {
+                        msg = "Report sent! Your report ID: " + BugReport.run(this, note, logs, file) + "\nPost this ID in the Telegram group with your bug."; sent = true;
+                        if (BugReport.noLogs) msg += "\n\nIt was sent without system logs, because the app has no root access.";
+                    } catch (Exception ex) { msg = "Could not send report: " + ex.getMessage(); }
+                    String m = msg; boolean ok = sent;
+                    ui.post(() -> {
+                        if (ok) { brNote = ""; brFile = null; brLogs = true; }
+                        if (!isFinishing() && !isDestroyed()) new AlertDialog.Builder(this).setTitle("Bug report").setMessage(m).setPositiveButton("OK", null).show();
+                    });
                 }).start();
             })
+            .setNeutralButton("Add file", (d, w) -> {
+                brNote = e.getText().toString(); brLogs = k.isChecked();
+                try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), 77); }
+                catch (Exception ex) { Toast.makeText(this, "No file picker found", Toast.LENGTH_LONG).show(); }
+            })
             .setNegativeButton("Cancel", null).show();
+    }
+
+    @Override protected void onActivityResult(int rq, int rs, Intent d) {
+        super.onActivityResult(rq, rs, d);
+        if (rq != 77) return;
+        if (rs == RESULT_OK && d != null && d.getData() != null) brFile = d.getData();
+        askBugReport();
     }
 
     /** Segmented chips (like the app's filter pills) instead of plain radio buttons. */
