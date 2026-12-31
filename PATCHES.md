@@ -714,3 +714,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Doze, source proven (Dec 31): stock S26 FE product/overlay/GmsConfigOverlayCommon.apk has config_enableAutoPowerModes = true. The other settings of the Google overlays are in ~/lost_overlays.txt on the laptop; tools/gms_left.sh compares
   them with the running phone. The NavigationBarMode overlays (swipe gestures) come from the product partition too: checked by the same script.
 - OMID(?)'s daily module, Dec 31: schedutil, clamp_min 384, bbr, GPU 949000/65, swappiness 180, min_ttl 25000. Nothing taken over; told that rooted testers can add "dumpsys deviceidle enable all" after boot.
+- gms_left.sh result (Dec 31): 72 compared, 23 already right. Swipe-gesture overlays are all present. Taken over in URGoogleMore (tools/gms_more.sh, 2.7.3): notification assistant (ours named a package that is not in the ROM), captive portal
+  login, incident report approver, activity recognizer, speech recognizer, companion device provider, Nearby sharing + Fast Pair pages, primary location time zone provider. Not yet tested on the phone.
+  Left alone on purpose: persistentDataPackageName (reset protection), userTypePackageWhitelistMode, power key settings, adaptive sleep, supervision and work-phone settings, Android System Intelligence roles, lpp assist.

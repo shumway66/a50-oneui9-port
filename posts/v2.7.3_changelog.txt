@@ -4,3 +4,4 @@ Ultimate ROM v2.7.3 for Samsung Galaxy A50 (One UI 9 / Android 17)
 - Fixed: the touch boost never took effect. The screen reacts to touches a bit sooner now.
 - Fixed: the CPU profile in the Ultimate ROM app said "Root denied" although root was fine (app 1.4.2).
 - Fixed: Wi-Fi not working on the Canadian A50 (SM-A505W) since 2.6.4. Thanks to Faud, who found the cause and the fix.
+- Restored more Google settings that were lost in the port (notifications, public Wi-Fi sign-in, speech, Quick Share, Fast Pair, time zone).
