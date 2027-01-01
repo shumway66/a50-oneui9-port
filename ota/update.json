@@ -1,13 +1,13 @@
 {
-  "version": "2.7.2",
-  "versionCode": 273,
-  "date": "2026-12-30",
+  "version": "2.7.3",
+  "versionCode": 277,
+  "date": "2027-01-01",
   "security_patch": "2026-09-05",
-  "filename": "Ultimate_Rom_OneUI9_A50_v2.7.2.zip",
-  "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.7.2.zip/download",
-  "md5": "be8e6df7022515b6eb6f70966446f193",
-  "size": 4069110078,
-  "changelog": "Ultimate ROM v2.7.2 for Samsung Galaxy A50 (One UI 9 / Android 17) - Fixed: incoming calls were silent if you never picked a ringtone. Calls and notifications now have a default sound. - Fixed: face unlock. It is fast and works in dim light too. Please add your face again after updating, for the best result. - Fixed: holding the power button opens your digital assistant (Gemini), also after a restart. - Fixed: automatic brightness uses Samsung's own A50 settings. Brighter in the sun, dimmer at night. - Fixed: status bar icons no longer hide behind the camera. - Fixed: Google backup. Phones were not backing up to Google. Check Settings > Google > Backup after updating. - Fixed: the \"Scan QR code\" button in quick settings crashed the camera. - New: Circle to Search. Hold the home button or the navigation bar. - New: Samsung's China Smart Manager with App Lock replaces Device Care. It has more features. Its cleaning and virus scan use parts from 360 and Tencent, and its call blocking is not included. - Removed to save space: Gmail, Bixby, Link to Windows and Open Camera. Gmail, Link to Windows and Open Camera can be installed from the Play Store. Modes and Routines stays. - Known issues: Gallery's generative AI edits don't work, and the quick panel doesn't open in DeX. - Updating from 2.6.x or 2.7.x: a dirty flash is fine. Restart once more after the first start. Flashing replaces the boot image, so APatch users need to patch it again.",
+  "filename": "Ultimate_Rom_OneUI9_A50_v2.7.3.zip",
+  "url": "https://sourceforge.net/projects/oneui9-a50-s26fe/files/a50-oneui9-s26fe-port/Ultimate_Rom_OneUI9_A50_v2.7.3.zip/download",
+  "md5": "5dae54600e9eaeeec75319a292334025",
+  "size": 4067435346,
+  "changelog": "Ultimate ROM v2.7.3 for Samsung Galaxy A50 (One UI 9 / Android 17) - Fixed: the phone screen went black while DeX was on the TV (System UI kept crashing). - Fixed: the DeX button in the quick panel did nothing. It needs the kernel that comes with this version. - Fixed: Wi-Fi on the Canadian A50 (SM-A505W), broken since 2.6.4. Thanks to Fuad, who found the cause and the fix. - Fixed: deep sleep (Doze) was switched off. Apps can no longer keep the phone awake all night. We are still working on battery use overnight. - Fixed: the touch boost never took effect. - Fixed: the CPU profile in the Ultimate ROM app said \"Root denied\" although root was fine. - New: bug reports in the Ultimate ROM app can include a screenshot or a file, and work without root too (then without system logs). - Restored more Google settings that were lost in the port: notifications, public Wi-Fi sign-in, speech, Quick Share, Fast Pair, time zone. - Known: on some phones the fingerprint is hard to add or doesn't unlock. We are looking into it.",
   "kernels": [
     {
       "id": "",
