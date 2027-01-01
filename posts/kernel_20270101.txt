@@ -1,0 +1,4 @@
+Ultimate Kernel A50 - Jan 1 2027
+- Fixed: the DeX button in the quick panel works (use it with Ultimate ROM 2.7.3)
+- Same kernels as in Ultimate ROM 2.7.3, in Enforcing (default) and Permissive
+- Already on 2.7.3? You have this kernel, unless you want the Permissive one
