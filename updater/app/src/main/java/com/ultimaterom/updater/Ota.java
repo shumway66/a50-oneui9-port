@@ -132,4 +132,36 @@ public class Ota {
             return p.waitFor();
         } catch (Exception e) { return -1; }
     }
+
+    /** First line a root command prints, or null when root is denied or the command fails. */
+    public static String suOut(String cmd) {
+        try {
+            Process p = Runtime.getRuntime().exec(new String[]{"su", "-c", cmd});
+            String line;
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
+                line = r.readLine(); while (r.readLine() != null) { }
+            }
+            return p.waitFor() == 0 ? line : null;
+        } catch (Exception e) { return null; }
+    }
+
+    static final String RECOVERY_PART = "/dev/block/platform/13520000.ufs/by-name/recovery";
+
+    /** Is the recovery image inside this zip the one on the phone now?
+     *  TRUE / FALSE, or null when it can't be told: no recovery.img in the zip (an add-on), or no root. */
+    public static Boolean recoveryInstalled(File zip) {
+        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(zip)) {
+            java.util.zip.ZipEntry e = z.getEntry("recovery.img");
+            if (e == null) return null;
+            MessageDigest d = MessageDigest.getInstance("MD5");
+            byte[] b = new byte[1 << 20]; long n = 0;
+            try (InputStream in = z.getInputStream(e)) { int r; while ((r = in.read(b)) > 0) { d.update(b, 0, r); n += r; } }
+            StringBuilder want = new StringBuilder();
+            for (byte x : d.digest()) want.append(String.format("%02x", x));
+            // the partition is larger than the image: compare only the image's length
+            String got = suOut("[ -e " + RECOVERY_PART + " ] && head -c " + n + " " + RECOVERY_PART + " | md5sum");
+            if (got == null || got.length() < 32) return null;
+            return got.substring(0, 32).equalsIgnoreCase(want.toString());
+        } catch (Exception ex) { return null; }
+    }
 }

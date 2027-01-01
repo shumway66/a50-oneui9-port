@@ -256,6 +256,7 @@ public class MainActivity extends Activity {
             if (o.kernel && o.bootUrl != null) {
                 Button bi = pill("boot.img for APatch", 0, ACCENT, true); bi.setOnClickListener(v -> bootImg()); c.addView(bi);
             }
+            if (o.recovery && key.equals(prefs().getString("rec_try", ""))) { prefs().edit().remove("rec_try").apply(); installResult(top); }
             if (DownloadService.active(key)) watch();
             else if (complete()) action.setText("Verify & install");
             else if (DownloadService.part(file()).length() > 0 && ota.size > 0)
@@ -343,6 +344,30 @@ public class MainActivity extends Activity {
                 .setNegativeButton("Later", null).show();
         }
 
+        /** After the restart: did the recovery from this zip really get installed? The recovery itself is only
+         *  on screen for seconds and says nothing, so compare the zip's image with the recovery partition. */
+        void installResult(LinearLayout top) {
+            if (!complete()) return;
+            new Thread(() -> {
+                Boolean ok = Ota.recoveryInstalled(file());
+                ui.post(() -> {
+                    if (ok == null || isFinishing() || isDestroyed()) return;   // an add-on zip, or no root: nothing to report
+                    if (ok) {
+                        top.addView(badge("INSTALLED", GREEN));
+                        new AlertDialog.Builder(MainActivity.this).setTitle(ota.label() + " is installed \u2713")
+                            .setMessage("It replaced your old recovery.\nTo see it: Tools > Reboot to recovery.")
+                            .setPositiveButton("OK", null).show();
+                    } else {
+                        String path = "/sdcard/Android/data/" + getPackageName() + "/files/" + file().getName();
+                        new AlertDialog.Builder(MainActivity.this).setTitle(ota.label() + " was not installed")
+                            .setMessage("The phone restarted, but your old recovery is still there.\n\nTry again, or flash the zip by hand in recovery:\n" + path)
+                            .setPositiveButton("Try again", (d, w) -> install())
+                            .setNegativeButton("Close", null).show();
+                    }
+                });
+            }).start();
+        }
+
         /** Root manager APK: hand it to Android's installer (no root or reboot needed). */
         void installApk() {
             Uri u = ApkProvider.uriFor(MainActivity.this, file());
@@ -367,8 +392,11 @@ public class MainActivity extends Activity {
                 ? ors + " && rm -f /cache/recovery/ur_ota && sync && reboot recovery"
                 : ors + " && echo 1 > /cache/recovery/ur_ota && (cp -f /data/ur_choices /cache/ur_choices 2>/dev/null; true) && sync && reboot recovery";
             action.setEnabled(false); action.setText("Rebooting to recovery…");
+            // the app is killed by the reboot: note the attempt now, the result is shown on the next start
+            if (ota.recovery) prefs().edit().putString("rec_try", key).commit();
             new Thread(() -> {
                 int rc = Ota.su(cmd);
+                if (rc != 0) prefs().edit().remove("rec_try").apply();
                 if (rc != 0) ui.post(() -> { action.setText("Root denied (" + rc + ") — tap to retry"); action.setEnabled(true);
                     Toast.makeText(MainActivity.this, "Allow Ultimate ROM in your root manager, or flash by hand:\n" + path, Toast.LENGTH_LONG).show(); });
             }).start();
