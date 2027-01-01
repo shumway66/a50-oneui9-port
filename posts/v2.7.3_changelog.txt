@@ -1,6 +1,6 @@
 Ultimate ROM v2.7.3 for Samsung Galaxy A50 (One UI 9 / Android 17)
 
-- Fixed: battery drain while the phone lies still. Android's deep sleep (Doze) was switched off in the ROM, so apps kept working all night.
+- Fixed: deep sleep (Doze) was switched off since the first version. It works now, so apps can no longer keep the phone awake all night. Battery use overnight is still being worked on.
 - Fixed: the touch boost never took effect. The screen reacts to touches a bit sooner now.
 - Fixed: the CPU profile in the Ultimate ROM app said "Root denied" although root was fine (app 1.4.2).
 - Fixed: Wi-Fi not working on the Canadian A50 (SM-A505W) since 2.6.4. Thanks to Fuad, who found the cause and the fix.

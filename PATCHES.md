@@ -750,3 +750,7 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Bug report 1210-FDD91F (2.5, SM-A505F) checked Dec 31. Item 8, "long-pressing text in a Gallery picture finds nothing", fits the missing /system/saiv/textrecognition/stride data (libStride looks there; about 130 MB, Latin part much
   less). To look at after 2.7.3.
 - Now bar on the lock screen reported not working (Dec 31, tester; version and app unknown). Check: tools/nowbar_check.sh try. Notes had nothing on it before.
+## Second night (Dec 31 2026 - Jan 1 2027, 2.7.2 with Doze switched on, 8.3 h, screen off): 28% = 3.39% an hour, WORSE than the 2.19% without Doze
+- Doze itself worked: deep idle 91% of the time, apps kept it awake only 11 min. But the phone woke up 4463 times (every 7 s) and was awake 1 h 30 min; 1049 mAh = 127 mA on average.
+- Busiest: wlan_mlme 3021x 39 min, 14a50000.abox 4461x 25 min (once per wake-up, so probably a result), wlan_ma 2551x 15 min, hip4_wake_lock 71435x; 215 Google pushes. Suspect: Wi-Fi traffic waking the phone; not proven. One night each, so
+  other differences (signal, messages, DeX the same day) are possible. Next: tools/battery_why.sh. Do NOT promise better battery life in the 2.7.3 posts until measured.
