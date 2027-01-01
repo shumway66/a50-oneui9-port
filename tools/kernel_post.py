@@ -45,7 +45,7 @@ Also in the Ultimate ROM app, under kernels.
 [B]How to install[/B]
 [LIST]
 [*]KernelSU, SukiSU and main: flash the zip in recovery, or install it from the Ultimate ROM app.
-[*]APatch: download the main kernel's boot.img (MD5 [CODE]{main['boot_img']['md5']}[/CODE]), patch it in the APatch app with "Select a boot image to patch", then flash the patched image to Boot in recovery.
+[*]APatch: download the main kernel's boot.img (MD5 [CODE]{main['boot_img']['md5']}[/CODE]), patch it in the APatch app with "Select a boot image to patch", then flash the patched image to Boot in recovery. In the Ultimate ROM app, tap "boot.img for APatch" once and wait until the download has finished. If your Download folder has copies ending in -1 or -2, delete them and use the one without.
 [/LIST]
 Check which one you're on: [CODE]getenforce[/CODE]
 
@@ -59,7 +59,7 @@ tg = f"""⚙️ Ultimate Kernel A50 {ver} is out!
 Already on 2.7.3? You have this kernel, unless you want the Permissive one.
 
 📦 Main, KernelSU and SukiSU, each in Enforcing and Permissive: in the Ultimate ROM app or on https://ultimaterom.ca
-💡 APatch: use the main kernel's boot.img, patch it in the APatch app and flash it to Boot.
+💡 APatch: use the main kernel's boot.img, patch it in the APatch app and flash it to Boot. Tap "boot.img for APatch" only once and wait for the download to finish. Delete any copies ending in -1 or -2.
 """
 for name, text in (("xda", xda), ("telegram", tg)):
     path = f"posts/kernel_{name}_{ver}.txt"

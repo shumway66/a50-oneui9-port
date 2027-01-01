@@ -1,0 +1,8 @@
+⚙️ Ultimate Kernel A50 20270101 is out!
+
+🖥 Fixed: the DeX button in the quick panel works (use it with Ultimate ROM 2.7.3).
+
+Already on 2.7.3? You have this kernel, unless you want the Permissive one.
+
+📦 Main, KernelSU and SukiSU, each in Enforcing and Permissive: in the Ultimate ROM app or on https://ultimaterom.ca
+💡 APatch: use the main kernel's boot.img, patch it in the APatch app and flash it to Boot. Tap "boot.img for APatch" only once and wait for the download to finish. Delete any copies ending in -1 or -2.
