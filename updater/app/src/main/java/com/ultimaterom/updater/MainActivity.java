@@ -254,7 +254,7 @@ public class MainActivity extends Activity {
             if (o.manager || o.recovery || (o.kernel && !o.isNewer())) { Button sec = pill(action.getText().toString(), 0, TEXT, true); sec.setOnClickListener(v -> onAction()); swap(sec); }
             c.addView(action);
             if (o.kernel && o.bootUrl != null) {
-                Button bi = pill("boot.img for APatch", 0, ACCENT, true); bi.setOnClickListener(v -> bootImg()); c.addView(bi);
+                Button bi = pill("boot.img for APatch", 0, ACCENT, true); bi.setOnClickListener(v -> bootImg(bi)); c.addView(bi);
             }
             if (o.recovery && key.equals(prefs().getString("rec_try", ""))) { prefs().edit().remove("rec_try").apply(); installResult(top); }
             if (DownloadService.active(key)) watch();
@@ -266,19 +266,65 @@ public class MainActivity extends Activity {
         /** Secondary entries (reinstall / other variants / apps) get the outline pill instead of the cyan one. */
         private void swap(Button sec) { action = sec; }
 
-        /** APatch users patch the plain boot.img in the APatch app - save it to Downloads where its file picker looks. */
-        void bootImg() {
-            try {
-                DownloadManager.Request r = new DownloadManager.Request(Uri.parse(ota.bootUrl))
-                    .setTitle(ota.bootFile).setDescription("Ultimate Kernel boot.img for APatch")
-                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                    .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, ota.bootFile);
-                ((DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(r);
-                new AlertDialog.Builder(MainActivity.this).setTitle("Downloading boot.img")
-                    .setMessage("Saving " + ota.bootFile + " to your Download folder.\n\nWhen it's done:\n1. Open APatch \u2192 Patch \u2192 select the boot image\n"
-                        + "2. Pick " + ota.bootFile + " from Download\n3. Flash the patched image (apatch_patched_*.img) to boot in recovery")
-                    .setPositiveButton("OK", null).show();
-            } catch (Exception e) { Toast.makeText(MainActivity.this, "Download failed: " + e.getMessage(), Toast.LENGTH_LONG).show(); }
+        /** APatch users patch the plain boot.img in the APatch app. It is downloaded here first (resumes, MD5 checked) and only
+         *  then copied to the Download folder. Up to 1.4.3 Android's DownloadManager wrote straight into Download: a second tap
+         *  made "boot-1.img", and a file that was still downloading could be picked in APatch, which then failed to patch it. */
+        void bootImg(Button b) {
+            final String k = key + "_boot", label = b.getText().toString();
+            final File f = new File(getExternalFilesDir(null), ota.bootFile);
+            if (DownloadService.active(k)) { Toast.makeText(MainActivity.this, "Still downloading\u2026", Toast.LENGTH_SHORT).show(); return; }
+            b.setEnabled(false); b.setText("Getting boot.img\u2026");
+            new Thread(() -> {
+                String err = null;
+                try {
+                    if (!f.exists() || !bootOk(f)) {
+                        f.delete(); DownloadService.part(f).delete();
+                        DownloadService.PROGRESS.remove(k);
+                        ui.post(() -> DownloadService.start(MainActivity.this, k, ota.bootUrl, f, 0, ota.bootFile));
+                        long t0 = System.currentTimeMillis();
+                        while (!DownloadService.active(k) && DownloadService.PROGRESS.get(k) == null && System.currentTimeMillis() - t0 < 15000) Thread.sleep(200);
+                        while (DownloadService.active(k)) {
+                            long[] p = DownloadService.PROGRESS.get(k); final long mb = p == null ? 0 : p[0] / 1048576;
+                            ui.post(() -> b.setText("Downloading boot.img\u2026 " + mb + " MB"));
+                            Thread.sleep(700);
+                        }
+                        if (!f.exists()) err = "Download failed. Check your connection and tap again.";
+                        else if (!bootOk(f)) { f.delete(); err = "The file arrived damaged. Tap to download it again."; }
+                    }
+                    if (err == null) { ui.post(() -> b.setText("Saving to Download\u2026")); toDownloads(f, ota.bootFile); }
+                } catch (Exception e) { err = "Could not save the file: " + e.getMessage(); }
+                final String e2 = err;
+                ui.post(() -> {
+                    b.setEnabled(true); b.setText(label);
+                    if (isFinishing() || isDestroyed()) return;
+                    if (e2 != null) { Toast.makeText(MainActivity.this, e2, Toast.LENGTH_LONG).show(); return; }
+                    new AlertDialog.Builder(MainActivity.this).setTitle("boot.img is ready")
+                        .setMessage(ota.bootFile + " is in your Download folder, complete and checked.\n\n1. Open APatch \u2192 Patch \u2192 select the boot image\n"
+                            + "2. Pick " + ota.bootFile + " from Download\n3. Flash the patched image (apatch_patched_*.img) to Boot in recovery")
+                        .setPositiveButton("OK", null).show();
+                });
+            }).start();
+        }
+
+        boolean bootOk(File f) throws Exception { return ota.bootMd5.isEmpty() ? f.length() > (1 << 20) : Ota.md5(f, null).equalsIgnoreCase(ota.bootMd5); }
+
+        /** Copy a finished file into the public Download folder. It stays hidden there until it is complete. */
+        void toDownloads(File src, String name) throws Exception {
+            ContentResolver cr = getContentResolver(); Uri col = android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+            String dot = name.contains(".") ? name.substring(name.lastIndexOf('.')) : "", base = name.substring(0, name.length() - dot.length());
+            // our own earlier copies, also the "name-1" ones; files of other apps are not touched
+            try { cr.delete(col, android.provider.MediaStore.MediaColumns.DISPLAY_NAME + " LIKE ?", new String[]{base + "%" + dot}); } catch (Exception ignored) { }
+            ContentValues v = new ContentValues();
+            v.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+            v.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "application/octet-stream");
+            v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+            v.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 1);
+            Uri u = cr.insert(col, v);
+            if (u == null) throw new java.io.IOException("no access to the Download folder");
+            try (java.io.InputStream in = new java.io.FileInputStream(src); java.io.OutputStream out = cr.openOutputStream(u)) {
+                byte[] buf = new byte[1 << 18]; int r; while ((r = in.read(buf)) > 0) out.write(buf, 0, r);
+            } catch (Exception e) { cr.delete(u, null, null); throw e; }
+            v.clear(); v.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 0); cr.update(u, v, null, null);
         }
 
         File file() { return new File(getExternalFilesDir(null), ota.file); }

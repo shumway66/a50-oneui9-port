@@ -19,7 +19,7 @@ public class Ota {
     /** Kernels: "enforcing" or "permissive" (SELinux flavour of the build). */
     public String selinux = "permissive";
     public java.util.List<Ota> managers = new java.util.ArrayList<>();    // "managers" (root manager APKs)
-    public String bootUrl, bootFile;   // kernels: plain boot.img for patching in APatch (main kernel only)
+    public String bootUrl, bootFile, bootMd5 = "";   // kernels: plain boot.img for patching in APatch (main kernel only)
     public java.util.List<Ota> kernels = new java.util.ArrayList<>();     // on the ROM entry: "kernels" in update.json
     public java.util.List<Ota> recoveries = new java.util.ArrayList<>();  // "recoveries" (flashable zips)
 
@@ -49,7 +49,7 @@ public class Ota {
             x.size = k.optLong("size"); x.changelog = k.optString("changelog");
             x.file = k.optString("filename", "Ultimate_Kernel_A50_" + (x.id.isEmpty() ? "" : x.id + "_") + x.version + ".zip");
             JSONObject bi = k.optJSONObject("boot_img");
-            if (bi != null && !bi.optString("url").isEmpty()) { x.bootUrl = bi.optString("url"); x.bootFile = bi.optString("filename", "boot.img"); }
+            if (bi != null && !bi.optString("url").isEmpty()) { x.bootUrl = bi.optString("url"); x.bootFile = bi.optString("filename", "boot.img"); x.bootMd5 = bi.optString("md5", ""); }
             o.kernels.add(x);
         }
         for (String list : new String[]{"recoveries", "managers"}) {
