@@ -754,3 +754,9 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Doze itself worked: deep idle 91% of the time, apps kept it awake only 11 min. But the phone woke up 4463 times (every 7 s) and was awake 1 h 30 min; 1049 mAh = 127 mA on average.
 - Busiest: wlan_mlme 3021x 39 min, 14a50000.abox 4461x 25 min (once per wake-up, so probably a result), wlan_ma 2551x 15 min, hip4_wake_lock 71435x; 215 Google pushes. Suspect: Wi-Fi traffic waking the phone; not proven. One night each, so
   other differences (signal, messages, DeX the same day) are possible. Next: tools/battery_why.sh. Do NOT promise better battery life in the 2.7.3 posts until measured.
+- **CAUSE of most wake-ups (battery_why.sh, Jan 1): packets on the home Wi-Fi.** Until 23:30 about 200 wake-ups and 1.1% an hour (44 mA); from about 23:45 on 530-580 wake-ups and 4-5% an hour (120 mA). Each wake-up costs about 1.2 s.
+  Kernel log (only the last 30 s survive, 9 packets, all Wi-Fi): 5 data frames (router neighbour checks, ICMPv6; NetBIOS name queries, UDP 137, from .101) and 4 MLME 0x230d frames = IGMP reports for mDNS (224.0.0.251) and SSDP
+  (239.255.255.250) from .102. What started at 23:45 is not in the log.
+  Driver (scsc/mgt.c slsi_set_multicast_packet_filters): registered multicast addresses are let through in sleep too (OPT_IN | OPT_IN_SLEEP). CONFIG_SCSC_WLAN_ENHANCED_PKT_FILTER (off) would let them through only while awake, but
+  it also blocks everything except TCP, which would break Wi-Fi calling (UDP 4500) and QUIC in sleep. Plan for the 2.7.4 test kernel: multicast OPT_IN only while awake, plus an opt-out for UDP 137; then measure a night.
+- Also seen: system_server asks for the missing kg30 service over and over (175 times in 3 min awake). Not touched (KnoxGuard).
