@@ -13,17 +13,17 @@
       "id": "",
       "selinux": "enforcing",
       "name": "Ultimate Kernel",
-      "version": "20261219",
-      "date": "2026-12-19",
-      "filename": "Ultimate_Kernel_A50_Enforcing_20261219.zip",
-      "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_Enforcing_20261219.zip",
-      "md5": "4f09ce34ebdb5dbb678bc3922d480c61",
-      "size": 21546009,
-      "changelog": "Ultimate Kernel A50 - Dec 19 2026 - Now in two flavours for every root option (main/APatch, KernelSU, SukiSU): Enforcing (default, shipped in Ultimate ROM 2.6.4) and Permissive (if a module or app needs it) - SELinux: removed the forced-permissive override; Enforcing kernels run a fully enforcing system - SIO is the default I/O scheduler from boot (faster small-file reads on the A50's UFS) - SuSFS v2.4.0 kept in KernelSU and SukiSU",
+      "version": "20270101",
+      "date": "2027-01-01",
+      "filename": "Ultimate_Kernel_A50_Enforcing_20270101.zip",
+      "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_Enforcing_20270101.zip",
+      "md5": "6d1067409196d03d87ebb009ce5b138b",
+      "size": 21548479,
+      "changelog": "Ultimate Kernel A50 - Jan 1 2027 - Fixed: the DeX button in the quick panel works (use it with Ultimate ROM 2.7.3) - Same kernels as in Ultimate ROM 2.7.3, in Enforcing (default) and Permissive - Already on 2.7.3? You have this kernel, unless you want the Permissive one",
       "boot_img": {
-        "filename": "Ultimate_Kernel_A50_Enforcing_20261219_boot.img",
-        "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_Enforcing_20261219_boot.img",
-        "md5": "560674d519d5e4316c760c45df1b5daf"
+        "filename": "Ultimate_Kernel_A50_Enforcing_20270101_boot.img",
+        "url": "https://www.revenuerocketpro.com/rom/Ultimate_Kernel_A50_Enforcing_20270101_boot.img",
+        "md5": "6d582518739dc7df6cd3db9a273363b6"
       }
     },
     {
