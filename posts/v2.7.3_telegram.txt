@@ -1,0 +1,21 @@
+🚀 Ultimate ROM v2.7.3 is out! Happy New Year! 🎉 (One UI 9 / Android 17 for Galaxy A50)
+
+📺 Fixed: the phone screen went black while DeX was on the TV.
+🖥 Fixed: the DeX button in the quick panel works.
+📶 Fixed: Wi-Fi on the Canadian A50 (SM-A505W). Thanks Fuad, who found the cause and the fix!
+😴 Fixed: deep sleep was switched off, so apps could keep the phone awake all night. We're still working on battery use overnight.
+👆 Fixed: the touch boost really works now.
+⚙️ Fixed: "Root denied" on the CPU profile in the Ultimate ROM app.
+🐞 New: bug reports in the app can include a screenshot or a file, and work without root too.
+🔧 Restored more Google settings: notifications, public Wi-Fi sign-in, speech, Quick Share, Fast Pair, time zone.
+
+💡 From 2.6.x or 2.7.x: dirty flash is fine. Restart once more after the first start.
+💡 APatch users: patch the boot image again after flashing. The DeX button needs the new kernel.
+💡 TV found but won't connect? Unplug the TV from the wall for a minute.
+⚠️ Known: on some phones the fingerprint is hard to add or doesn't unlock, we're looking into it. Gallery's generative AI edits don't work. Boot ~75 s longer than it should (harmless).
+
+📦 Download: https://ultimaterom.ca (or update from the Ultimate ROM app)
+md5 __MD5__
+
+Found a bug? Ultimate ROM app > Send bug report, then post the ID here.
+Thanks to Fuad, OMID, Amind and everyone who sent bug reports 🙏

@@ -1,10 +1,11 @@
 Ultimate ROM v2.7.3 for Samsung Galaxy A50 (One UI 9 / Android 17)
 
-- Fixed: deep sleep (Doze) was switched off since the first version. It works now, so apps can no longer keep the phone awake all night. Battery use overnight is still being worked on.
-- Fixed: the touch boost never took effect. The screen reacts to touches a bit sooner now.
-- Fixed: the CPU profile in the Ultimate ROM app said "Root denied" although root was fine (app 1.4.2).
-- Fixed: Wi-Fi not working on the Canadian A50 (SM-A505W) since 2.6.4. Thanks to Fuad, who found the cause and the fix.
-- Restored more Google settings that were lost in the port (notifications, public Wi-Fi sign-in, speech, Quick Share, Fast Pair, time zone).
 - Fixed: the phone screen went black while DeX was on the TV (System UI kept crashing).
-- Fixed: the DeX button in the quick panel (needs the kernel that comes with this ROM version).
-- App 1.4.3: bug reports can include a screenshot or a file, and also work without root (then without system logs).
+- Fixed: the DeX button in the quick panel did nothing. It needs the kernel that comes with this version.
+- Fixed: Wi-Fi on the Canadian A50 (SM-A505W), broken since 2.6.4. Thanks to Fuad, who found the cause and the fix.
+- Fixed: deep sleep (Doze) was switched off. Apps can no longer keep the phone awake all night. We are still working on battery use overnight.
+- Fixed: the touch boost never took effect.
+- Fixed: the CPU profile in the Ultimate ROM app said "Root denied" although root was fine.
+- New: bug reports in the Ultimate ROM app can include a screenshot or a file, and work without root too (then without system logs).
+- Restored more Google settings that were lost in the port: notifications, public Wi-Fi sign-in, speech, Quick Share, Fast Pair, time zone.
+- Known: on some phones the fingerprint is hard to add or doesn't unlock. We are looking into it.

@@ -1,0 +1,207 @@
+[CENTER][SIZE=7][B]Ultimate ROM[/B][/SIZE]
+[SIZE=5]One UI 9 / Android 17 for the Galaxy A50 (SM-A505)[/SIZE]
+[SIZE=4]Ported from the Galaxy S26 FE[/SIZE]
+
+[SIZE=5][B]Current version: 2.7.3[/B][/SIZE]
+[URL=https://ultimaterom.ca][B]ultimaterom.ca[/B][/URL][/CENTER]
+
+[SIZE=5][B]About[/B][/SIZE]
+Ultimate ROM brings the Galaxy S26 FE system (One UI 9.0, Android 17) to the Galaxy A50, on the 4.14 [B]Ultimate Kernel A50[/B]. The vendor is built only from official Samsung firmware (Galaxy A50, A51, M21 and S26 FE) and checked file by file against it. The audit scripts are public in the repo.
+
+[SIZE=5][B]Highlights[/B][/SIZE]
+[LIST]
+[*][B]One UI 9 / Android 17[/B]: smooth, fast app launches, smoother than stock A50
+[*][B]SELinux Enforcing[/B] by default (a few core system services still run in permissive mode while the port is finished)
+[*][B]Calls[/B]: VoLTE with HD+ (EVS) voice, Wi-Fi calling, dual SIM, proximity sensor working
+[*][B]Camera[/B]: Samsung Camera with Photo, Pro, Single Take, Night, Panorama, Slow-mo, Super Slow-mo, Hyperlapse, Live Focus, front, ultra-wide (photo), video, Portrait, filters and Face effects
+[*][B]Adaptive Clock[/B]: the lock screen clock stretches around the person or animal in your photo
+[*][B]Gallery[/B]: Samsung Photo Editor, and touch and hold to cut a subject out of a photo
+[*][B]Root of your choice[/B]: KernelSU, SukiSU-Ultra or APatch, all tested under Enforcing with modules (SuSFS, Tricky Store, Zygisk, ihateads)
+[*][B]Kernels[/B]: every kernel in Enforcing (default) and Permissive flavours, SIO I/O scheduler, MGLRU memory management
+[*][B]Ultimate ROM app[/B]: OTA updates, kernel downloads, Ultimate Settings (memory profile and more), Dual apps for any app, Private space setup, reboot menu, Network mode (every 2G/3G/4G combination), bug reports
+[*][B]Smart Manager with App Lock[/B]: Samsung's China version, instead of Device Care
+[*][B]Circle to Search[/B] and [B]Gemini[/B] on the power button
+[*][B]Private space[/B]: a locked, hidden area for private apps and second accounts (see FAQ)
+[*]Bluetooth, Wi-Fi, GPS, fingerprint, face unlock, Smart View, Quick Share, Dolby, SD card, USB OTG
+[*]S26 FE CSC with carrier features and call recording
+[*]Google apps and Play Store built in
+[/LIST]
+
+[SIZE=5][B]What's new in 2.7.3[/B][/SIZE]
+[LIST]
+[*][B]Fixed: DeX on the TV[/B] turned the phone's own screen black (System UI kept crashing)
+[*][B]Fixed: the DeX button[/B] in the quick panel works. It needs the kernel that comes with this version
+[*][B]Fixed: Wi-Fi on the Canadian A50 (SM-A505W)[/B], broken since 2.6.4. Thanks to Fuad, who found the cause and the fix
+[*][B]Fixed: deep sleep (Doze)[/B] was switched off, so apps could keep the phone awake all night. Battery use overnight is still being worked on
+[*][B]Fixed: the touch boost[/B] never took effect
+[*][B]Fixed: "Root denied"[/B] on the CPU profile in the Ultimate ROM app, although root was fine
+[*][B]New: bug reports[/B] in the app can include a screenshot or a file, and work without root too
+[*][B]Restored more Google settings[/B]: notifications, public Wi-Fi sign-in, speech, Quick Share, Fast Pair, time zone
+[/LIST]
+
+[SIZE=5][B]2.7.2[/B][/SIZE]
+[LIST]
+[*][B]Fixed: silent incoming calls[/B] if you never picked a ringtone. Calls and notifications now have a default sound
+[*][B]Fixed: face unlock.[/B] Fast, and works in dim light too. Add your face again after updating for the best result
+[*][B]Fixed: holding the power button[/B] opens Gemini, also after a restart
+[*][B]Fixed: automatic brightness[/B] uses Samsung's own A50 settings. Brighter in the sun, dimmer at night
+[*][B]Fixed: status bar icons[/B] no longer hide behind the camera
+[*][B]Fixed: Google backup.[/B] Phones were not backing up to Google. Check Settings > Google > Backup after updating
+[*][B]Fixed: the Scan QR code button[/B] crashed the camera
+[*][B]New: Samsung's China Smart Manager with App Lock[/B] replaces Device Care. Its cleaning and virus scan use parts from 360 and Tencent, and its call blocking is not included
+[*][B]New: Circle to Search.[/B] Hold the home button or the navigation bar
+[*][B]Removed to save space:[/B] Gmail, Bixby, Link to Windows and Open Camera. All but Bixby can be installed from the Play Store. Modes and Routines stays
+[/LIST]
+
+[SIZE=5][B]2.7.1[/B][/SIZE]
+[LIST]
+[*][B]Fixed: Bluetooth calls.[/B] Calls on a headset had no sound and went back to the phone. Now they work both ways
+[*][B]Fixed: videos inside Telegram and Messenger[/B] play in the app
+[*][B]Fixed: Google passwords, passkeys and autofill.[/B] Google is the default like on a stock phone. Another password app is left alone
+[*][B]Fixed: *#2263#[/B] (Band Selection) opens from the Samsung dialer, no root needed
+[/LIST]
+
+[SIZE=5][B]2.7.0[/B][/SIZE]
+[LIST]
+[*][B]New: Adaptive Clock[/B] on the lock screen
+[*][B]New: cut a person or animal out of a photo[/B] in Gallery (touch and hold the subject)
+[*][B]Fixed: Video mode[/B] crashing the camera (2.6.8 and 2.6.9)
+[*][B]Fixed: Portrait[/B] crashing the camera
+[*][B]Fixed: Filters[/B] freezing, and Effects > Face closing the camera on the first tap
+[*][B]Fixed: Gallery Photo Editor[/B] closing when you tap Edit
+[*][B]Fixed: location[/B]. Google Play Services had no location access, so Google Maps and other apps could fail to find you
+[/LIST]
+
+[SIZE=5][B]2.6.9[/B][/SIZE]
+[LIST]
+[*][B]Fixed: Chrome opened but pages stayed blank.[/B] It now works with SELinux enforcing, on the current Chrome version
+[*][B]Fixed: Wi-Fi dropping with "waiting for a better connection".[/B] Switch to mobile data is now off by default (you can turn it back on)
+[/LIST]
+
+[SIZE=5][B]2.6.8[/B][/SIZE]
+[LIST]
+[*][B]Camera config rebuilt 100% from official Samsung firmware[/B] (stock Galaxy A50, plus Single Take from stock Galaxy A51) — every mode and value is Samsung's own, nothing from any other ROM
+[*][B]Single Take[/B] and [B]Pro[/B] modes working
+[*]Build-pipeline hardening (a release can never ship a truncated image)
+[/LIST]
+
+[SIZE=5][B]2.6.7[/B][/SIZE]
+[LIST]
+[*]Restored: System tracing (Developer options > System tracing)
+[/LIST]
+
+[SIZE=5][B]2.6.6[/B][/SIZE]
+[LIST]
+[*]Fixed: Settings crashed when opening Developer options (thanks Amind)
+[*]Security: the system is no longer marked as debuggable (as on stock)
+[*]New: Private space setup in the Ultimate ROM app (1.4.1)
+[/LIST]
+
+[SIZE=5][B]2.6.5 / 2.6.4[/B][/SIZE]
+[LIST]
+[*]SELinux Enforcing by default; Enforcing and Permissive kernels for main, KernelSU and SukiSU
+[*]APatch works under Enforcing
+[*]Calls: the screen no longer stays black during calls (real proximity sensor)
+[*]SIO is the default I/O scheduler
+[*]More reliable first boot
+[*]Vendor: Bluetooth HAL from official A51 stock firmware, unused radio libs removed (full provenance audit)
+[*]New charging screen by Gollo99, release artwork by Amind
+[/LIST]
+
+[SIZE=5][B]Requirements[/B][/SIZE]
+[LIST]
+[*]Galaxy A50 (SM-A505F/G/FN/GN...) with an [B]unlocked bootloader[/B]
+[*]For the recovery zip: a custom recovery (OrangeFox for A50 is included in the Odin tars)
+[*]A backup of your data. A fresh install formats data.
+[/LIST]
+
+[SIZE=5][B]Install[/B][/SIZE]
+[B]Option 1: Odin (easiest, fresh install)[/B]
+[LIST=1]
+[*]Download one Odin tar (below). The [B]ksu_wipe[/B] tar also formats data for a clean install.
+[*]Phone in Download mode, Odin: put the tar in [B]AP[/B] only, leave BL/CP/CSC empty, Auto Reboot on.
+[*]Never flash another vbmeta on a set-up phone.
+[*]If you didn't use the wipe tar: boot to recovery and Format Data (type yes), then reboot.
+[*]First boot takes several minutes. Let it finish.
+[/LIST]
+
+[B]Option 2: Recovery zip[/B]
+[LIST=1]
+[*]Boot to recovery, flash the zip and choose your root in the installer (KernelSU, SukiSU or APatch).
+[*]Fresh install / coming from another ROM: Format Data (ext4 or F2FS both work).
+[*]Updating from 2.6.x or 2.7.x: a dirty flash is fine, or update from the Ultimate ROM app. Restart once more after the first start.
+[/LIST]
+
+[SIZE=5][B]Downloads[/B][/SIZE]
+Grab everything — ROM, kernels, recoveries and the APatch boot image — from the official site and hit Download there:
+[CENTER][SIZE=4][URL=https://ultimaterom.ca][B]» ultimaterom.ca «[/B][/URL][/SIZE][/CENTER]
+
+MD5s for verification:
+[B]Recovery zip 2.7.3[/B] — md5 __MD5__
+
+[B]Odin tars 2.6.5[/B] (Enforcing kernels; update to 2.7.3 from the Ultimate ROM app afterwards):
+[LIST]
+[*]KernelSU — md5 86c6f91dae97a08d4982f096d8bde2e1
+[*]KernelSU + clean install ([B]formats data, everything on the phone is erased[/B]) — md5 ff666156c9d1ac7919ed4ca0cce11ce1
+[*]SukiSU — md5 ce2d04d4b746eca9b10334fc413207e0
+[*]APatch (main kernel, patch it yourself) — md5 a6ca5f53f456f4d86f07b85f5b4e698c
+[/LIST]
+
+[SIZE=5][B]Kernels[/B][/SIZE]
+Ultimate Kernel A50: main (for APatch), KernelSU and SukiSU-Ultra (with SuSFS), each in [B]Enforcing[/B] (default, more secure) and [B]Permissive[/B] (only if a module or app needs it). Download and switch them in the Ultimate ROM app or on the website.
+APatch: patch the main kernel's boot.img in the APatch app ("Select a boot image to patch"), then flash the patched image in recovery.
+
+[SIZE=5][B]Known issues[/B][/SIZE]
+[LIST]
+[*]Boot takes about 75 s longer than it should (KnoxGuard waits on a secure component the A50 lacks). Harmless.
+[*]Gallery's generative AI edits don't work.
+[*]Fingerprint: on some phones it is hard to add a finger, or unlocking doesn't work. Being looked into.
+[*]GPS: the first fix after a while can take a minute or two outdoors; normal accuracy once locked.
+[*]Secure Folder: not available (see FAQ).
+[*]Motion smoothness is shown but has no effect (the A50 screen is 60 Hz).
+[*]Ultra-wide works for photos, not video recording.
+[/LIST]
+
+[SIZE=5][B]FAQ / Tips[/B][/SIZE]
+[LIST]
+[*][B]Secure Folder?[/B] Samsung blocks it on every unlocked phone ("Unauthorized software is installed"). Ultimate ROM doesn't fake Samsung's security check. Use [B]Private space[/B] instead: Ultimate ROM app > Tools > Set up Private space (root needed once). Afterwards open it from the bottom of the app drawer. Apps there are hidden and stopped when it's locked.
+[*][B]DeX or Smart View finds the TV but won't connect?[/B] Unplug the TV from the wall for a minute, open its screen mirroring app and try again.
+[*][B]Power button still doesn't open Gemini?[/B] Restart the phone once more after updating.
+[*][B]Adaptive Clock not showing?[/B] Use a Gallery photo with one clear person or animal, wait about 5 seconds, then Settings > Wallpaper and style > Lock screen > Clock > Font and color > second font.
+[*][B]Lost signal after using Band Selection (*#2263#)?[/B] Open it again and choose automatic.
+[*][B]Turned Google autofill off on purpose?[/B] Check it once after updating to 2.7.1 or newer, it may be back on.
+[*][B]No VoLTE icon after a dirty flash?[/B] Settings > General management > Reset > Reset network settings.
+[*][B]Chrome stuck on a blank page?[/B] Update to 2.6.9 or newer, which fixes it.
+[*][B]Play Store asks you to sign in or shows blank pages?[/B] Sign in to your Google account again (Settings > Accounts and backup > Manage accounts).
+[*][B]Wi-Fi says "waiting for a better connection"?[/B] Fixed in 2.6.9. On older versions: Settings > Connections > Wi-Fi > Intelligent Wi-Fi > turn off Switch to mobile data.
+[*][B]Ad-block module broke internet[/B] right after enabling it? Reboot once.
+[*][B]A root module misbehaves under Enforcing?[/B] Switch to the Permissive kernel in the Ultimate ROM app.
+[*][B]Faster GPS[/B]: keep Settings > Location > Location services > Google Location Accuracy on.
+[*][B]Found a bug?[/B] Ultimate ROM app > Send bug report (personal data is removed from the logs; your own files are sent as they are), or post in the Telegram group.
+[/LIST]
+
+[SIZE=5][B]Source[/B][/SIZE]
+[LIST]
+[*]Port kit, patches, tools and audit scripts: [URL=https://github.com/shumway66/a50-oneui9-port]github.com/shumway66/a50-oneui9-port[/URL] (all changes documented in PATCHES.md)
+[*]Kernel: [URL=https://github.com/shumway66/android_kernel_samsung_exynos9610_mint]github.com/shumway66/android_kernel_samsung_exynos9610_mint[/URL] (branches ultimate-a50, kernelsu, sukisu)
+[/LIST]
+
+[SIZE=5][B]Credits[/B][/SIZE]
+[LIST]
+[*][B]Gollo99[/B]: charging screen and param work. In memory of Gollo99, my partner in building ROMs for every A-series phone since the A20.
+[*][B]Amind[/B]: release artwork, testing and bug reports
+[*][B]rammaster[/B]: boot logo, app icon and testing
+[*][B]Easy Send[/B] and [B]Ahmad Sharif[/B] — tireless testing and bug reports; Vijaykailash and every tester who sent logs
+[*][B]SOVR Technologies[/B]: MGLRU backport (GPL)
+[*][B]Eureka development[/B] and [B]LineageOS[/B]: their public device code for this chip pointed to the Bluetooth call fix
+[*][B]Fuad[/B]: found and tested the Wi-Fi fix for the Canadian A50
+[*][B]OMID[/B]: testing and bug reports
+[*][B]toastinitiatives[/B] (MR.Moslem): collected the China Smart Manager apps for One UI 9
+[*]KernelSU, SukiSU-Ultra, APatch, SuSFS and OrangeFox developers
+[*]Samsung for One UI
+[/LIST]
+
+[SIZE=5][B]Telegram[/B][/SIZE]
+Updates, support and test builds: https://t.me/ultimate_Pie2
+
+[SIZE=2][I]Flashing custom firmware is at your own risk. Back up your data first. This ROM is not affiliated with Samsung.[/I][/SIZE]
