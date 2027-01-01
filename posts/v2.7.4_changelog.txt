@@ -1,0 +1,5 @@
+Ultimate ROM v2.7.4
+- New: Private space sets up without root. Ultimate ROM app > Tools > Set up Private space. It is the locked, hidden area for private apps, our answer to Secure Folder
+- App 1.4.4: after installing a recovery from the app, it tells you whether it really got installed
+- App 1.4.4: "boot.img for APatch" is checked before it appears in Download, and tapping twice no longer makes broken copies
+- Kernels of Jan 1 2027 (same as the separate kernel downloads)
