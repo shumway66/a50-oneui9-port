@@ -15,7 +15,7 @@
 ⚠️ Known: on some phones the fingerprint is hard to add or doesn't unlock, we're looking into it. Gallery's generative AI edits don't work. Boot ~75 s longer than it should (harmless).
 
 📦 Download: https://ultimaterom.ca (or update from the Ultimate ROM app)
-md5 __MD5__
+md5 5dae54600e9eaeeec75319a292334025
 
 Found a bug? Ultimate ROM app > Send bug report, then post the ID here.
 Thanks to Fuad, OMID, Amind and everyone who sent bug reports 🙏

@@ -768,3 +768,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   (13 + 3) with "Cover the entire fingerprint sensor". So it is a quality problem on his phone (finger position, screen protector, or our A51 fingerprint service / light spot), not a dead sensor as in parmak.log. Not a blocker for
   2.7.3, which changes nothing there. To do: how well "Fingerprint 1" unlocks; whether an earlier version was better.
 - DeX button CONFIRMED on the phone with 2.7.3 (276), Jan 1: the window opens from the quick panel. after_flash: ALL ACTIVE. Fingerprint unlock: does not work for Gordon (still open, see above).
+- **2.7.3 final (277) built Jan 1 2027: 4067435346 bytes, md5 5dae54600e9eaeeec75319a292334025**, all three kernels with the DeX file, app 1.4.3. Tested on Gordon's A50 with 276 (same system): DeX button, DeX and Smart View from Connected devices, phone
+  screen normal during DeX, calls, bug report with a file. KernelSU and SukiSU kernels not started on a phone yet.

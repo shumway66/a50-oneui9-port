@@ -137,7 +137,7 @@ Grab everything — ROM, kernels, recoveries and the APatch boot image — from 
 [CENTER][SIZE=4][URL=https://ultimaterom.ca][B]» ultimaterom.ca «[/B][/URL][/SIZE][/CENTER]
 
 MD5s for verification:
-[B]Recovery zip 2.7.3[/B] — md5 __MD5__
+[B]Recovery zip 2.7.3[/B] — md5 5dae54600e9eaeeec75319a292334025
 
 [B]Odin tars 2.6.5[/B] (Enforcing kernels; update to 2.7.3 from the Ultimate ROM app afterwards):
 [LIST]
