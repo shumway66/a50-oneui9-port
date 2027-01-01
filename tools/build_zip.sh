@@ -62,6 +62,7 @@ G=$S/lib64/libgui.so; python3 "$R/tools/gui_fix.py" "$G" | grep -q "needs the fi
 python3 "$R/tools/gui_fix.py" "$G" "$G" 2>&1 | tee -a $LOG || exit 1
 # Bluetooth calls: 16-bit call audio unit size
 bash "$R/tools/sync_bt.sh" "$S" 2>&1 | tee -a $LOG || exit 1
+bash "$R/tools/sync_private.sh" "$S" 2>&1 | tee -a $LOG || exit 1
 # stray backup files in the tree break the image build (no fs_config entry)
 find $S -name '*.bak' -o -name '*.orig' -o -name '*~' | while read f; do echo "removing stray $f"; rm -f "$f"; done
 echo "ROM v$VER ($CODE): building in the background - follow with: tail -f ~/build_zip.log"

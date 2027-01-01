@@ -75,3 +75,15 @@
 ; policy has no hal_face_default. Tested live on the A50, enforcing (Dec 30 2026).
 (optional ur_face_copy
     (allow hal_face_default tmpfs (file (read write getattr map))))
+
+; ---- Private space setup without root (2.7.4) ----
+; Settings has the Private space setup screen, but Samsung does not export it: only root or the system can open it.
+; The Ultimate ROM app sets ur.private_space=1 and init opens the screen (etc/init/ur_private.rc, as ur_script).
+; Every app may set this one property. All it does is show Settings' own screen, which asks for the screen lock first.
+(type ur_ps_prop)
+(typeattributeset property_type (ur_ps_prop))
+(allow untrusted_app_all property_socket (sock_file (write)))
+(allow untrusted_app_all init (unix_stream_socket (connectto)))
+(allow untrusted_app_all ur_ps_prop (property_service (set)))
+(allow untrusted_app_all ur_ps_prop (file (read open getattr map)))
+(allow ur_script activity_service (service_manager (find)))

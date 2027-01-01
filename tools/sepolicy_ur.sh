@@ -6,6 +6,7 @@ set -e
 H=$(cd "$(dirname "$0")/.." && pwd)
 S=${S:-~/s26fe/sys17/system/system}; V=${V:-~/cmp/v17}
 SE=$S/etc/selinux; INIT=$S/etc/init
+[ -f $SE/plat_property_contexts ] || { echo "!! $SE/plat_property_contexts not found - nothing changed, tell Claude"; exit 1; }
 # SKIP_COMPILE=1: only when ur.cil is unchanged since the last successful compile (labels-only change)
 [ "$SKIP_COMPILE" = 1 ] || adb shell su -c "'ls /system/bin/secilc'" >/dev/null 2>&1 || { echo "connect the phone (adb + root) - its secilc does the test compile (or SKIP_COMPILE=1 if only labels changed)"; exit 1; }
 # strip any earlier copy of our block (always appended at the end) so this re-applies cleanly
@@ -33,14 +34,16 @@ if true; then
   fi
   echo "compile OK"
   B=~/s26fe/removed/sepolicy_bak_$(date +%Y%m%d_%H%M); mkdir -p $B
-  cp $SE/plat_sepolicy.cil $SE/plat_service_contexts $INIT/ur_perf.rc $INIT/zz-bootlog.rc $INIT/odsign.rc $B/
+  cp $SE/plat_sepolicy.cil $SE/plat_service_contexts $SE/plat_property_contexts $INIT/ur_perf.rc $INIT/zz-bootlog.rc $INIT/odsign.rc $B/
   cp $T/plat.cil $SE/plat_sepolicy.cil
   strip $SE/plat_service_contexts "# Ultimate ROM: S26 services" > $T/sc; cat $H/config/sepolicy/ur_service_contexts >> $T/sc
   cp $T/sc $SE/plat_service_contexts
   strip $SE/plat_file_contexts "# Ultimate ROM: S26 binaries" > $T/fc; cat $H/config/sepolicy/ur_file_contexts >> $T/fc
   cp $T/fc $SE/plat_file_contexts
   strip $SE/plat_seapp_contexts "# Ultimate ROM: S26 apps with OEM uids" > $T/sa; cat $H/config/sepolicy/ur_seapp_contexts >> $T/sa
-  cp $T/sa $SE/plat_seapp_contexts; rm -rf $T
+  cp $T/sa $SE/plat_seapp_contexts
+  strip $SE/plat_property_contexts "# Ultimate ROM: properties" > $T/pc; cat $H/config/sepolicy/ur_property_contexts >> $T/pc
+  cp $T/pc $SE/plat_property_contexts; rm -rf $T
   echo "backup in $B"
 fi
 # the image builder stamps labels from its own file_contexts list (SCTX in build_rom.sh)

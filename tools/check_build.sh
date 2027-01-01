@@ -42,6 +42,8 @@ get lib64/libgui.so && python3 $R/tools/gui_fix.py "$T/f" | grep -q "already fix
 [ $K = erofs ] && for a in $(bash $R/tools/drop_apps.sh list); do for d in app priv-app; do [ -d "$T/fs$P/$d/$a" ] && echo "  note     still in the ROM: $a"; done; done
 chk "Bluetooth calls" etc/ur_bt/libbluetooth_jni.so 8652560d
 chk "Bluetooth calls" etc/init/ur_bt.rc "$(m $R/config/ur_bt.rc)"
+chk "Private space" etc/init/ur_private.rc "$(m $R/config/ur_private.rc)"
+get etc/selinux/plat_sepolicy.cil && grep -q "(type ur_ps_prop)" "$T/f" && get etc/selinux/plat_property_contexts && grep -q "^ur.private_space u:object_r:ur_ps_prop:s0" "$T/f" && echo "  OK       Private space: policy" || { echo "  !! MISSING Private space: policy"; bad=1; }
 python3 - "$T/fs$P" $R <<'X' 2>/dev/null && echo "  OK       Dialer codes: *#2263#" || { [ $K = ext4 ] && echo "  (dialer codes not checked on ext4)" || { echo "  !! WRONG Dialer codes"; bad=1; }; }
 import sys, runpy; r = sys.argv[2]; sys.argv = ['k', sys.argv[1], '--check']; runpy.run_path(r + '/tools/keystrings_fix.py', run_name='__main__')
 X

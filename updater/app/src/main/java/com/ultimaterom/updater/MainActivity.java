@@ -442,11 +442,14 @@ public class MainActivity extends Activity {
         Button da = pill("Choose apps", ACCENT, 0xFF000000, false); da.setOnClickListener(v -> dualApps()); t.addView(da);
         t.addView(divider());
         t.addView(text("Private space", 18, TEXT, BOLD));
-        t.addView(text("Locked, hidden area for private apps and second accounts - the alternative to Secure Folder, which Samsung blocks on unlocked phones. Set it up once here (root needed), then open it from the app drawer.", 14, SUB, null));
+        t.addView(text("Locked, hidden area for private apps and second accounts - the alternative to Secure Folder, which Samsung blocks on unlocked phones. Set it up once here, then open it from the app drawer.", 14, SUB, null));
         Button ps = pill("Set up Private space", 0, TEXT, true);
         ps.setOnClickListener(v -> new Thread(() -> {
-            int rc = Ota.su("am start --user 0 -n com.android.settings/.privatespace.PrivateSpaceAuthenticationActivity");
-            if (rc != 0) ui.post(() -> Toast.makeText(this, "Root denied - allow Ultimate ROM in your root manager", Toast.LENGTH_LONG).show());
+            // Ultimate ROM 2.7.4+: the ROM opens the screen when this property is set (etc/init/ur_private.rc). No root needed.
+            // Older ROMs refuse the property; there, root opens the screen as before.
+            int rc = Ota.sh("setprop ur.private_space 1");
+            if (rc != 0) rc = Ota.su("am start --user 0 -n com.android.settings/.privatespace.PrivateSpaceAuthenticationActivity");
+            if (rc != 0) ui.post(() -> Toast.makeText(this, "On this ROM version this needs root. Update Ultimate ROM, or allow the app in your root manager.", Toast.LENGTH_LONG).show());
         }).start());
         t.addView(ps);
         t.addView(divider());

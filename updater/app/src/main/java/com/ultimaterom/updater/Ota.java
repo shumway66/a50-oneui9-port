@@ -133,6 +133,11 @@ public class Ota {
         } catch (Exception e) { return -1; }
     }
 
+    /** Run a command as the app itself (no root). Returns exit code. */
+    public static int sh(String cmd) {
+        try { return Runtime.getRuntime().exec(new String[]{"sh", "-c", cmd}).waitFor(); } catch (Exception e) { return -1; }
+    }
+
     /** First line a root command prints, or null when root is denied or the command fails. */
     public static String suOut(String cmd) {
         try {
