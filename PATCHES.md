@@ -764,3 +764,6 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   What he sees when adding a finger is still open. tools/fp_check.sh. Settle before 2.7.3 goes out.
 - Fingerprint cannot be added (Turkish-language tester, parmak.log, Jan 1; no ROM version in it): bauth "BAuthDeviceOpen open failed ... 29", no TEE session, getSensorStatus 513 -> enrolment closes. The sensor cannot be opened at all (kernel
   driver et7xx, /dev/esfp0), before any finger is read. First suspect: replaced screen without the sensor or a loose/other sensor; then kernel. Asked: screen replaced, worked on stock/2.7.1, kernel, sysfs type_check.
+- Fingerprint, fp_check.sh on Gordon's A50 (Jan 1): Egis ET713, sensor and trusted app answer, light spot goes to 319, no SELinux denials, same with Permissive. "Fingerprint 1" was already saved. Adding a finger: 2 presses accepted, 16 rejected
+  (13 + 3) with "Cover the entire fingerprint sensor". So it is a quality problem on his phone (finger position, screen protector, or our A51 fingerprint service / light spot), not a dead sensor as in parmak.log. Not a blocker for
+  2.7.3, which changes nothing there. To do: how well "Fingerprint 1" unlocks; whether an earlier version was better.
