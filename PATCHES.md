@@ -760,3 +760,5 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
   Driver (scsc/mgt.c slsi_set_multicast_packet_filters): registered multicast addresses are let through in sleep too (OPT_IN | OPT_IN_SLEEP). CONFIG_SCSC_WLAN_ENHANCED_PKT_FILTER (off) would let them through only while awake, but
   it also blocks everything except TCP, which would break Wi-Fi calling (UDP 4500) and QUIC in sleep. Plan for the 2.7.4 test kernel: multicast OPT_IN only while awake, plus an opt-out for UDP 137; then measure a night.
 - Also seen: system_server asks for the missing kg30 service over and over (175 times in 3 min awake). Not touched (KnoxGuard).
+- Fingerprint cannot be added (Turkish-language tester, parmak.log, Jan 1; no ROM version in it): bauth "BAuthDeviceOpen open failed ... 29", no TEE session, getSensorStatus 513 -> enrolment closes. The sensor cannot be opened at all (kernel
+  driver et7xx, /dev/esfp0), before any finger is read. First suspect: replaced screen without the sensor or a loose/other sensor; then kernel. Asked: screen replaced, worked on stock/2.7.1, kernel, sysfs type_check.
