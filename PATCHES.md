@@ -767,3 +767,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - Fingerprint, fp_check.sh on Gordon's A50 (Jan 1): Egis ET713, sensor and trusted app answer, light spot goes to 319, no SELinux denials, same with Permissive. "Fingerprint 1" was already saved. Adding a finger: 2 presses accepted, 16 rejected
   (13 + 3) with "Cover the entire fingerprint sensor". So it is a quality problem on his phone (finger position, screen protector, or our A51 fingerprint service / light spot), not a dead sensor as in parmak.log. Not a blocker for
   2.7.3, which changes nothing there. To do: how well "Fingerprint 1" unlocks; whether an earlier version was better.
+- DeX button CONFIRMED on the phone with 2.7.3 (276), Jan 1: the window opens from the quick panel. after_flash: ALL ACTIVE. Fingerprint unlock: does not work for Gordon (still open, see above).
