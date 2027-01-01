@@ -770,3 +770,4 @@ Earlier notes saying the phone lists only SBC, aptX and SSC are wrong. That list
 - DeX button CONFIRMED on the phone with 2.7.3 (276), Jan 1: the window opens from the quick panel. after_flash: ALL ACTIVE. Fingerprint unlock: does not work for Gordon (still open, see above).
 - **2.7.3 final (277) built Jan 1 2027: 4067435346 bytes, md5 5dae54600e9eaeeec75319a292334025**, all three kernels with the DeX file, app 1.4.3. Tested on Gordon's A50 with 276 (same system): DeX button, DeX and Smart View from Connected devices, phone
   screen normal during DeX, calls, bug report with a file. KernelSU and SukiSU kernels not started on a phone yet.
+- **2.7.3 (277) RELEASED Jan 1 2027, 08:58.** KernelSU and SukiSU kernels started and tested on the A50 before the release (root + DeX button). The separate kernel downloads in the app are still the Dec 19 ones (no DeX button file).
