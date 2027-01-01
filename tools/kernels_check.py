@@ -9,11 +9,14 @@ good = 0
 
 
 def config(img):
+    """The kernel's own build settings (IKCONFIG), or "" if they can't be read."""
     a = img.find(b"IKCFG_ST")
-    try:
-        return zlib.decompressobj(31).decompress(img[a + 8:]).decode(errors="replace") if a >= 0 else ""
-    except zlib.error:
-        return ""
+    while a >= 0:
+        try:
+            return zlib.decompressobj(31).decompress(img[a + 8:]).decode(errors="replace")
+        except zlib.error:
+            a = img.find(b"IKCFG_ST", a + 1)
+    return ""
 
 
 def check(img, se, tag):
@@ -28,8 +31,9 @@ def check(img, se, tag):
     if b"dp_sec\0" not in img:
         bad.append("no DeX file")
     c = config(img)
-    flavour = "Enforcing" if "CONFIG_ALWAYS_ENFORCE=y" in c else \
-        "Permissive" if "CONFIG_ALWAYS_PERMIT=y" in c else "unknown"
+    # Permissive = ALWAYS_PERMIT. Enforcing kernels use SELINUX_SWITCH: the system turns enforcing on.
+    flavour = "Permissive" if "CONFIG_ALWAYS_PERMIT=y" in c else \
+        "Enforcing" if re.search("CONFIG_(SECURITY_SELINUX_SWITCH|ALWAYS_ENFORCE)=y", c) else "unreadable"
     if flavour != se:
         bad.append(f"SELinux is {flavour}")
     return bad, date
