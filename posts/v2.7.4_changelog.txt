@@ -3,3 +3,4 @@ Ultimate ROM v2.7.4
 - App 1.4.4: after installing a recovery from the app, it tells you whether it really got installed
 - App 1.4.4: "boot.img for APatch" is checked before it appears in Download, and tapping twice no longer makes broken copies
 - Kernels of Jan 1 2027 (same as the separate kernel downloads)
+- Device care is the normal one again. The China Smart Manager used too many resources on the A50, so it is out, and its App Lock with it. To lock apps away, use Private space

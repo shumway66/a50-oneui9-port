@@ -34,9 +34,12 @@ get lib64/libsmart_cropping.camera.samsung.so && { echo "  !! STILL IN: libsmart
 O=system_ext/overlay/URScreen/URScreen.apk; chk "A50 screen brightness" $O "$(m $S/$O)"
 O=system_ext/overlay/URCircleSearch/URCircleSearch.apk; chk "Circle to Search" $O "$(m $S/$O)"
 get build.prop && grep -q "^ro.com.google.cdb.spa1=." "$T/f" && echo "  OK       Circle to Search: Home button" || { echo "  !! MISSING Circle to Search: Home button"; bad=1; }
-while read -r h f; do chk "Smart Manager" $f "$(m $S/$f)"; done < <(bash $R/tools/sync_smcn.sh $S list | grep apk)
-get etc/floating_feature.xml && [ "$(grep -cE 'NAME>com.samsung.android.(sm_cn|sm.devicesecurity.tcm)<' "$T/f")" = 2 ] && echo "  OK       Smart Manager: settings" || { echo "  !! WRONG Smart Manager: settings"; bad=1; }
-[ $K = erofs ] && [ -n "$(find "$T/fs$P" -maxdepth 4 -type d -iname 'SmartManager*' ! -name '*CN')" ] && { echo "  !! WRONG Smart Manager: the old Device care is still in the ROM"; bad=1; }
+# 2.7.4: back to the normal Device care; the China Smart Manager with App Lock (2.7.2 - 2.7.3) is out
+get etc/floating_feature.xml && [ "$(grep -cE 'PACKAGE_NAME>com.samsung.android.(lool|sm.devicesecurity)<' "$T/f")" = 2 ] && echo "  OK       Device care: settings" || { echo "  !! WRONG Device care: settings"; bad=1; }
+if [ $K = erofs ]; then
+  [ -z "$(find "$T/fs$P" -maxdepth 4 \( -type d \( -name 'SmartManagerCN' -o -name 'AppLock' -o -name '*DeviceSecurity_CN' \) -o -name '*com.samsung.android.sm_cn.xml' -o -name '*com.samsung.android.applock.xml' \))" ] && echo "  OK       Device care: China Smart Manager is out" || { echo "  !! WRONG Device care: China Smart Manager is still in the ROM"; bad=1; }
+  [ "$(find "$T/fs$P" -maxdepth 4 -type f \( -name 'SmartManager_v5.apk' -o -name 'SmartManager_v6_DeviceSecurity.apk' \) | wc -l)" = 2 ] && echo "  OK       Device care: both apps" || { echo "  !! MISSING Device care: SmartManager_v5 / SmartManager_v6_DeviceSecurity"; bad=1; }
+fi
 chk Location etc/ur_firstboot.sh "$(m $R/installer/options/ur_firstboot.sh)"
 get lib64/libgui.so && python3 $R/tools/gui_fix.py "$T/f" | grep -q "already fixed" && echo "  OK       In-app video: libgui.so" || { echo "  !! WRONG In-app video: libgui.so"; bad=1; }
 [ $K = erofs ] && for a in $(bash $R/tools/drop_apps.sh list); do for d in app priv-app; do [ -d "$T/fs$P/$d/$a" ] && echo "  note     still in the ROM: $a"; done; done
