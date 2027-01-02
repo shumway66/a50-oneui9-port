@@ -6,7 +6,7 @@
 die(){ echo "!! STOPPED: $*"; exit 1; }; sh_(){ adb shell "$@" </dev/null 2>&1 | tr -d '\r'; }
 [ "$(adb get-state 2>/dev/null)" = device ] || die "phone not connected (adb) - unlock it, or unplug and plug it in again"
 lv(){ sh_ dumpsys battery | grep -m1 'level:' | tr -dc 0-9; }; S=~/.ur_battery_start
-if [ "$1" = start ]; then sh_ dumpsys batterystats --reset | tail -1; echo "$(date +%s) $(lv) $(sh_ cut -d. -f1 /proc/uptime)" > $S
+if [ "$1" = start ]; then sh_ dumpsys batterystats --reset | tail -1; adb shell "su -c 'echo 1 > /sys/module/scsc_wlan/parameters/wake_pkts'" </dev/null >/dev/null 2>&1; echo "$(date +%s) $(lv) $(sh_ cut -d. -f1 /proc/uptime)" > $S
   echo "Started at $(lv)%. Unplug the phone NOW, turn the screen off and leave it. In the morning: bash tools/battery_night.sh"; exit 0; fi
 O=~/battery_night.txt; sh_ dumpsys batterystats --charged > $O; sh_ dumpsys batterystats --history > ~/battery_night_history.txt; L1=$(lv)
 echo "ROM $(sh_ getprop ro.ur.version)   $(sh_ uname -r)   governor $(sh_ cat /sys/devices/system/cpu/cpufreq/policy4/scaling_governor)"

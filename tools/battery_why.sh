@@ -4,7 +4,7 @@
 die(){ echo "!! STOPPED: $*"; exit 1; }; [ "$(adb get-state 2>/dev/null)" = device ] || die "phone not connected (adb) - unlock it, or unplug and plug it in again"
 su_(){ adb shell "su -c '$*'" </dev/null 2>/dev/null | tr -d '\r'; }; sh_(){ adb shell "$@" </dev/null 2>/dev/null | tr -d '\r'; }; [ "$(su_ id -u | tail -1)" = 0 ] || die "no root for Shell - allow it in your root manager"
 O=~/battery_why; rm -rf $O ~/battery_why.zip; mkdir -p $O; cl(){ sed -E 's/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/<mac>/g; s/SSID[=:] *"?[^",]*/SSID=<hidden>/g'; }
-su_ dmesg | cl > $O/dmesg.txt; su_ "cat /sys/kernel/debug/wakeup_sources || cat /d/wakeup_sources" > $O/wakeup_sources.txt; su_ "cat /sys/kernel/debug/suspend_stats || cat /d/suspend_stats" > $O/suspend_stats.txt; su_ cat /proc/interrupts > $O/interrupts.txt
+su_ dmesg | cl > $O/dmesg.txt; su_ "cat /sys/module/scsc_wlan/parameters/wake_pkts" > $O/wake_pkts.txt; su_ "cat /sys/module/scsc_wlan/parameters/mc_ipv4_awake_only" > $O/mc_ipv4.txt; su_ "cat /sys/kernel/debug/wakeup_sources || cat /d/wakeup_sources" > $O/wakeup_sources.txt; su_ "cat /sys/kernel/debug/suspend_stats || cat /d/suspend_stats" > $O/suspend_stats.txt; su_ cat /proc/interrupts > $O/interrupts.txt
 cp ~/battery_night.txt ~/battery_night_history.txt $O/ 2>/dev/null; sh_ dumpsys wifi | cl > $O/wifi.txt; sh_ dumpsys wifip2p | cl > $O/p2p.txt; sh_ dumpsys bluetooth_manager | cl > $O/bt.txt; sh_ dumpsys media.audio_flinger > $O/audio.txt; sh_ dumpsys deviceidle > $O/idle.txt; sh_ dumpsys alarm > $O/alarm.txt; sh_ dumpsys telephony.registry | grep -iE "signal|service" | head -20 > $O/radio.txt
 { echo "up for $(sh_ uptime)"; python3 - $O <<'P'
 import re, sys, collections
@@ -49,4 +49,5 @@ for n, k in sorted(r, reverse=True)[:14]: print("  %10d %s" % (n, k))
 P
 echo "== hardware at rest"; for f in /sys/class/power_supply/battery/current_avg /sys/class/power_supply/battery/current_now /sys/class/power_supply/battery/temp /sys/class/power_supply/battery/batt_temp; do echo "  ${f##*/}: $(su_ cat $f)"; done
 echo "  Wi-Fi Direct: $(grep -iE 'mState|curState|mNetworkInfo' $O/p2p.txt | head -3 | tr -s ' ' | paste -sd' ' | cut -c1-200)"; echo "  signal: $(grep -oE 'rsrp=-?[0-9]+|level=[0-9]' $O/radio.txt | head -6 | paste -sd' ')"; } 2>&1 | tee $O/result.txt
-python3 -c "import shutil,os; h=os.path.expanduser('~'); shutil.make_archive(h+'/battery_why','zip',h+'/battery_why')"; echo "== done: ~/battery_why.zip ($(du -h ~/battery_why.zip | cut -f1))"
+python3 -c "import shutil,os; h=os.path.expanduser('~'); shutil.make_archive(h+'/battery_why','zip',h+'/battery_why')"; [ "$(wc -l < $O/wake_pkts.txt)" -gt 1 ] && { echo "== what woke it over Wi-Fi (test kernel; IPv4 group filter: $(cat $O/mc_ipv4.txt))"; python3 "$(dirname "$0")/wifi_wake.py" $O/wake_pkts.txt | tee -a $O/result.txt; }
+echo "== done: ~/battery_why.zip ($(du -h ~/battery_why.zip | cut -f1))"

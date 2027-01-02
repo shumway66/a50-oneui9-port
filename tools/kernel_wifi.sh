@@ -13,6 +13,7 @@ ok=no; [ -f out/boot.img ] && [ "$(stat -c %Y out/boot.img)" -ge $t0 ] && ok=yes
 [ $ok = yes ] && cp -f out/boot.img ~/boot_wifi_test.img; [ -f $K/boot.img ] && cp -pf $K/boot.img out/boot.img; rm -rf $K
 [ $ok = yes ] || { grep -nE "error:|Error [0-9]|E: " $L | head -6; die "the kernel build failed - see $L"; }
 grep -qa "mc_ipv4_awake_only" ~/boot_wifi_test.img || die "the Wi-Fi change is not in the kernel that was built"
+grep -qa "wake_pkts" ~/boot_wifi_test.img || die "the wake-up recorder is not in the kernel that was built"
 grep -qa "dp_sec" ~/boot_wifi_test.img || die "the DeX file is missing in the kernel that was built"
 echo "OK in $(( ($(date +%s)-t0)/60 )) min: ~/boot_wifi_test.img ($(stat -c %s ~/boot_wifi_test.img) bytes, $(grep -ao 'Ultimate Kernel A50 [A-Z ]*[0-9]\{8\}' ~/boot_wifi_test.img | head -1))"
 [ "$(adb get-state 2>/dev/null)" = device ] && adb push ~/boot_wifi_test.img /sdcard/Download/boot_wifi_test.img 2>&1 | tail -1 || echo "phone not connected: copy it later with  adb push ~/boot_wifi_test.img /sdcard/Download/"
