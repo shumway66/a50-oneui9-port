@@ -20,37 +20,47 @@ if bad:
     sys.exit("!! not ready, no post written:\n   " + "\n   ".join(bad))
 
 ver = max(k["version"] for k in ks.values())
+d = f"{ver[:4]}-{ver[4:6]}-{ver[6:]}"
+md5 = lambda i, se: ks[i, se]["md5"]
 rows = "\n".join(
-    f"[*][B]{n}[/B]: Enforcing MD5 [CODE]{ks[i, 'enforcing']['md5']}[/CODE] Permissive MD5 [CODE]{ks[i, 'permissive']['md5']}[/CODE]"
-    for i, n in names)
-xda = f"""[B]Ultimate Kernel A50 - {ver}[/B]
+    f"[*]{n} — Enforcing MD5: [CODE]{md5(i, 'enforcing')}[/CODE] · Permissive MD5: [CODE]{md5(i, 'permissive')}[/CODE]"
+    for i, n in (("", "Main (patch with APatch)"), ("KSU", "KernelSU"), ("SUKISU", "SukiSU")))
+xda = f"""[B]Ultimate Kernel A50 — {ver}[/B]
 Galaxy A50 (SM-A505), Linux 4.14.357 (OpenELA). For Ultimate ROM One UI 9 / Android 17.
 
 [B]What's new[/B]
 [LIST]
-[*][B]Fixed: the DeX button[/B] in the quick panel works. Use it with Ultimate ROM 2.7.3, because older versions can turn the phone screen black while DeX is on.
-[*]These are the same kernels that come with Ultimate ROM 2.7.3. Already on 2.7.3? You have this kernel, unless you want the Permissive one.
+[*][B]DeX button fixed[/B]: the DeX button in the quick panel now opens wireless DeX. Use it with Ultimate ROM 2.7.3 or newer; on older versions the phone screen can go black while DeX is on.
+[*]These are the kernels that ship in [B]Ultimate ROM 2.7.3[/B]. Already on 2.7.3? You have this kernel, unless you want the Permissive one.
+[*]Every kernel still comes in two flavours:
+[LIST]
+[*][B]Enforcing[/B] (default) — a properly locked-down system.
+[*][B]Permissive[/B] — for anyone whose root module or app needs it.
 [/LIST]
+[*]SIO stays the default I/O scheduler, and SuSFS v2.4.0 stays in the KernelSU and SukiSU builds.
+[/LIST]
+Tested on Ultimate ROM 2.7.3 under Enforcing: the DeX button with the main, KernelSU and SukiSU kernels, DeX and Smart View from Connected devices, phone calls, installing from the Ultimate ROM app, and root with APatch, KernelSU and SukiSU.
 
-[B]Downloads[/B]
-Every kernel comes in [B]Enforcing[/B] (default, more secure) and [B]Permissive[/B] (only if a module or app needs it).
+Check which you're on: [CODE]getenforce[/CODE] or Settings > About phone > Software information > SE for Android status.
+
+[B]Variants[/B]
 [LIST]
 {rows}
 [/LIST]
-SuSFS v2.4.0 is in the KernelSU and SukiSU builds.
+APatch: a ready boot.img of the Enforcing main kernel is on the download page (MD5 [CODE]{main['boot_img']['md5']}[/CODE]). Patch it in the APatch app with "Select a boot image to patch", then flash the patched image to Boot in recovery. In the Ultimate ROM app, tap "boot.img for APatch" once and wait until the download has finished. If your Download folder has copies ending in -1 or -2, delete them and use the one without.
 
 [URL=https://ultimaterom.ca][B]Download Ultimate Kernel A50[/B][/URL]
-Also in the Ultimate ROM app, under kernels.
-
-[B]How to install[/B]
-[LIST]
-[*]KernelSU, SukiSU and main: flash the zip in recovery, or install it from the Ultimate ROM app.
-[*]APatch: download the main kernel's boot.img (MD5 [CODE]{main['boot_img']['md5']}[/CODE]), patch it in the APatch app with "Select a boot image to patch", then flash the patched image to Boot in recovery. In the Ultimate ROM app, tap "boot.img for APatch" once and wait until the download has finished. If your Download folder has copies ending in -1 or -2, delete them and use the one without.
-[/LIST]
-Check which one you're on: [CODE]getenforce[/CODE]
+Also in the Ultimate ROM app, which shows Enforcing and Permissive sections and updates you within your flavour.
 
 [B]Source[/B]
-[URL=https://github.com/shumway66/android_kernel_samsung_exynos9610_mint]github.com/shumway66/android_kernel_samsung_exynos9610_mint[/URL] (branches ultimate-a50, kernelsu, sukisu)
+[URL=https://github.com/shumway66/android_kernel_samsung_exynos9610_mint]github.com/shumway66/android_kernel_samsung_exynos9610_mint[/URL] (branches ultimate-a50, kernelsu, sukisu). Enforcing = default build, Permissive = build.sh -p.
+
+[B]Credits[/B]
+Mint kernel base, KernelSU, SukiSU, APatch developers
+
+Flash at your own risk. Back up your boot partition first.
+
+Telegram [URL]https://t.me/ultimate_Pie2[/URL]
 """
 tg = f"""⚙️ Ultimate Kernel A50 {ver} is out!
 
